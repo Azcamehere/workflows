@@ -54,6 +54,7 @@ jobs:
           cp demo/index.html site/index.html
           cp demo/mechanisms.html site/mechanisms.html
           cp demo/style.html site/style.html
+          cp demo/inventions-c1.html site/inventions-c1.html
           cp demo/inventions-c2.html site/inventions-c2.html
           cp demo/inventions-c4.html site/inventions-c4.html
           cp demo/inventions-c3.html site/inventions-c3.html
