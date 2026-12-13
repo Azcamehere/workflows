@@ -58,6 +58,7 @@ jobs:
           cp demo/states.html site/states.html
           cp demo/slider.html site/slider.html
           cp demo/inputs.html site/inputs.html
+          cp demo/navigation.html site/navigation.html
           cp demo/overlays.html site/overlays.html
           cp demo/inventions-c5.html site/inventions-c5.html
           cp demo/inventions-c1.html site/inventions-c1.html
