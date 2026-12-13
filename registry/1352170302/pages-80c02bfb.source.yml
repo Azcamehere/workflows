@@ -1,3 +1,4 @@
+# Publishes demo/index.html (and demo/mechanisms.html, demo/style.html, demo/states.html and demo/inputs.html beside it) as the repo's GitHub Pages site, alongside the built library
 # Publishes demo/index.html (and demo/mechanisms.html, demo/style.html and demo/inventions-c3.html beside it) as the repo's GitHub Pages site, alongside the built library
 # Publishes demo/index.html (and demo/mechanisms.html, demo/style.html and demo/states.html beside it) as the repo's GitHub Pages site, alongside the built library
 # (dist/convey-web.js + convey-web.css, plus the kinetic-typography entry point and its
@@ -54,6 +55,8 @@ jobs:
           cp demo/index.html site/index.html
           cp demo/mechanisms.html site/mechanisms.html
           cp demo/style.html site/style.html
+          cp demo/states.html site/states.html
+          cp demo/inputs.html site/inputs.html
           cp demo/inventions-c5.html site/inventions-c5.html
           cp demo/inventions-c1.html site/inventions-c1.html
           cp demo/inventions-c2.html site/inventions-c2.html
