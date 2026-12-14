@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T07:58:25+00:00",
+  "last_sync_at": "2026-12-14T10:16:46+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/CueDetat",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-ci.yml": {
       "blockers": [
@@ -18,7 +18,7 @@
       "registry_source": "registry/988574413/android-ci-3798bddf.source.yml",
       "source_sha256": "e8a68d1249f2d21f6c20b2768a1e7d7c4fa5ec6a9cd62302f152b6ac55ccf308",
       "status": "local",
-      "updated_at": "2026-12-14T07:58:21+00:00"
+      "updated_at": "2026-12-14T10:16:41+00:00"
     },
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -28,7 +28,7 @@
       "registry_source": "registry/988574413/android-github-release-57374b22.source.yml",
       "source_sha256": "cfe3be78c9ec54d03bd41fc0798ba444749746cb398380dd4e160d40e7c3d88b",
       "status": "active",
-      "updated_at": "2026-12-14T07:58:22+00:00"
+      "updated_at": "2026-12-14T10:16:42+00:00"
     },
     ".github/workflows/android-release-aab.yml": {
       "name": "Build & Publish AAB (Play)",
@@ -64,7 +64,7 @@
       "registry_source": "registry/988574413/android_debug_apk_release-be731378.source.yml",
       "source_sha256": "bfea55006bcfd18de154355d87dfc52c1f35ed549696d07f2bebb76658d4d9bf",
       "status": "local",
-      "updated_at": "2026-12-14T07:58:22+00:00"
+      "updated_at": "2026-12-14T10:16:43+00:00"
     },
     ".github/workflows/android_release.yml": {
       "blockers": [
@@ -94,7 +94,7 @@
       "registry_source": "registry/988574413/capture-relay-deploy-91fd2ce3.source.yml",
       "source_sha256": "cc3b3d2f63a2ff31d475af991e561c7ff8003b432b51c8b1c41a084ad82c0171",
       "status": "active",
-      "updated_at": "2026-12-14T07:58:23+00:00"
+      "updated_at": "2026-12-14T10:16:44+00:00"
     },
     ".github/workflows/clear_cache.yml": {
       "binding": "curated",
@@ -157,12 +157,12 @@
       "registry_source": "registry/988574413/jekyll-gh-pages-5de61e74.source.yml",
       "source_sha256": "bc38315952dc5a20fa874a45475051dd81a7cdde23084779920690407903ba63",
       "status": "local",
-      "updated_at": "2026-12-14T07:58:23+00:00"
+      "updated_at": "2026-12-14T10:16:44+00:00"
     },
     ".github/workflows/jules-dispatch.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "🔀 Jules Dispatch",
+      "name": "\ud83d\udd00 Jules Dispatch",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/988574413/jules-dispatch-800d0b01.source.yml",
       "source_sha256": "17c13d04cfa6d1e55af692790eaab5608a1b4b511a1f66e56ec133a8803eb5da",
@@ -172,7 +172,7 @@
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/988574413/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -182,7 +182,7 @@
     ".github/workflows/jules-invoke.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "▶️ Jules Invoke",
+      "name": "\u25b6\ufe0f Jules Invoke",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/988574413/jules-invoke-b23fc002.source.yml",
       "source_sha256": "cb2a978450da9b6dc82f8527a4ff2dbcde9af37e4e88d99e4409f217826572f0",
@@ -200,7 +200,7 @@
     },
     ".github/workflows/jules-review.yml": {
       "binding": "repository",
-      "name": "🔎 Jules Review",
+      "name": "\ud83d\udd0e Jules Review",
       "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/988574413/jules-review-9f7b6ce5.source.yml",
       "source_sha256": "b170093ab22ff75431fb6ea62d3e4ff1a254c5ba7352ee150e59e8dfa4b6f416",
@@ -210,7 +210,7 @@
     ".github/workflows/jules-scheduled-triage.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-scheduled-triage.yml",
-      "name": "📋 Jules Scheduled Issue Triage",
+      "name": "\ud83d\udccb Jules Scheduled Issue Triage",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/988574413/jules-scheduled-triage-7b36475f.source.yml",
       "source_sha256": "c5795302751261681062afb2384c0a30807517ee87a9246fcc46f874d0b0f7f1",
@@ -228,7 +228,7 @@
     },
     ".github/workflows/jules-triage.yml": {
       "binding": "repository",
-      "name": "🔀 Jules Triage",
+      "name": "\ud83d\udd00 Jules Triage",
       "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/988574413/jules-triage-5c552504.source.yml",
       "source_sha256": "bb9bbb7f43322a405c7b6b9e69af715543747de6c6584641fb977f42f139611c",
@@ -243,7 +243,7 @@
       "registry_source": "registry/988574413/label-04cea97c.source.yml",
       "source_sha256": "9e4ca08e0ce167c9f1ee6c3add108323047fe6af5cecbde30037314360a8c7da",
       "status": "local",
-      "updated_at": "2026-12-14T07:58:24+00:00"
+      "updated_at": "2026-12-14T10:16:45+00:00"
     },
     ".github/workflows/play_publish.yml": {
       "binding": "curated",
@@ -253,7 +253,7 @@
       "registry_source": "registry/988574413/play_publish-153f786b.source.yml",
       "source_sha256": "c99c3eed02d6deb557eaba891c904d3fcdabde1c27a518dee8c7e8e422b92b98",
       "status": "active",
-      "updated_at": "2026-12-14T07:58:25+00:00"
+      "updated_at": "2026-12-14T10:16:46+00:00"
     },
     ".github/workflows/release.yml": {
       "binding": "repository",
