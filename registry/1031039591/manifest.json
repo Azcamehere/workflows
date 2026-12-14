@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T08:09:23+00:00",
+  "last_sync_at": "2026-12-14T10:24:43+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/aive",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/aive-opencode-agent.yml": {
       "binding": "repository",
@@ -27,7 +27,7 @@
       "required_secrets": [],
       "source_sha256": "811ddc7ff09560fe956942aa38ca50951688f7ed5456eab1f9c8ca5eb09eb23e",
       "status": "local",
-      "updated_at": "2026-12-14T08:09:18+00:00"
+      "updated_at": "2026-12-14T10:24:39+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -37,7 +37,7 @@
       "registry_source": "registry/1031039591/android-play-release-900abeb1.source.yml",
       "source_sha256": "241b4583d7885007973042f4012d5599162d3846fda0fe5daf018446ab496e76",
       "status": "active",
-      "updated_at": "2026-12-14T08:09:19+00:00"
+      "updated_at": "2026-12-14T10:24:39+00:00"
     },
     ".github/workflows/azp-package-release.yml": {
       "binding": "curated",
@@ -67,7 +67,7 @@
       "required_secrets": [],
       "source_sha256": "1c6c66c8f113281eefd1bb3ad08572b3009e671d7464949f853c1c4d9002f1f8",
       "status": "local",
-      "updated_at": "2026-12-14T08:09:19+00:00"
+      "updated_at": "2026-12-14T10:24:39+00:00"
     },
     ".github/workflows/bitnet-benchmark.yml": {
       "binding": "repository",
@@ -98,7 +98,7 @@
       "registry_source": "registry/1031039591/connector-deploy-753f2607.source.yml",
       "source_sha256": "461ba61a5837a98e8984f1c7850afb54c2fb7a9293956e982646ed815401a9ee",
       "status": "active",
-      "updated_at": "2026-12-14T08:09:20+00:00"
+      "updated_at": "2026-12-14T10:24:40+00:00"
     },
     ".github/workflows/dependency-submission.yml": {
       "ci": true,
@@ -110,7 +110,7 @@
       ],
       "source_sha256": "09972507e9abf0f69371f6f6828b5c6e5a1e2088082ecf1e065dea277090393c",
       "status": "local",
-      "updated_at": "2026-12-14T08:09:20+00:00"
+      "updated_at": "2026-12-14T10:24:40+00:00"
     },
     ".github/workflows/distributed-compute.yml": {
       "binding": "repository",
@@ -137,7 +137,7 @@
     ".github/workflows/jules-dispatch.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "🔀 Jules Dispatch",
+      "name": "\ud83d\udd00 Jules Dispatch",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1031039591/jules-dispatch-800d0b01.source.yml",
       "source_sha256": "17c13d04cfa6d1e55af692790eaab5608a1b4b511a1f66e56ec133a8803eb5da",
@@ -147,7 +147,7 @@
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1031039591/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -157,7 +157,7 @@
     ".github/workflows/jules-invoke.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "▶️ Jules Invoke",
+      "name": "\u25b6\ufe0f Jules Invoke",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1031039591/jules-invoke-b23fc002.source.yml",
       "source_sha256": "cb2a978450da9b6dc82f8527a4ff2dbcde9af37e4e88d99e4409f217826572f0",
@@ -166,7 +166,7 @@
     },
     ".github/workflows/jules-review.yml": {
       "binding": "repository",
-      "name": "🔎 Jules Review",
+      "name": "\ud83d\udd0e Jules Review",
       "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1031039591/jules-review-9f7b6ce5.source.yml",
       "source_sha256": "d4d14f85bd0f2522a7c40463f782a80876395683824bb1e15fac087592ef3bb7",
@@ -176,7 +176,7 @@
     ".github/workflows/jules-scheduled-triage.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-scheduled-triage.yml",
-      "name": "📋 Jules Scheduled Issue Triage",
+      "name": "\ud83d\udccb Jules Scheduled Issue Triage",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1031039591/jules-scheduled-triage-7b36475f.source.yml",
       "source_sha256": "417422c330b5c2c0b37ef35eb18ec3c5424671bffa96288d868e69202fef8327",
@@ -185,7 +185,7 @@
     },
     ".github/workflows/jules-triage.yml": {
       "binding": "repository",
-      "name": "🔀 Jules Triage",
+      "name": "\ud83d\udd00 Jules Triage",
       "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1031039591/jules-triage-5c552504.source.yml",
       "source_sha256": "916ba7427d971e0e61e67b091819d76d5022482f8756f8c1a690d238f73f9c85",
@@ -201,7 +201,7 @@
       "registry_source": "registry/1031039591/live-runtime-verification-914e86e3.source.yml",
       "source_sha256": "6d56e1f0d040e3b6e35198399a19a784ba0957ccd118709b29126540cd690057",
       "status": "active",
-      "updated_at": "2026-12-14T08:09:21+00:00"
+      "updated_at": "2026-12-14T10:24:41+00:00"
     },
     ".github/workflows/multiplatform.yml": {
       "ci": true,
@@ -223,7 +223,7 @@
       ],
       "source_sha256": "1884258ca19003805b1657575aab7d5821baccbf2adb8521a58a266b0576a74e",
       "status": "local",
-      "updated_at": "2026-12-14T08:09:21+00:00"
+      "updated_at": "2026-12-14T10:24:41+00:00"
     },
     ".github/workflows/node-creature-engine.yml": {
       "binding": "repository",
@@ -244,7 +244,7 @@
       "registry_source": "registry/1031039591/orchestration-specialist-training-4ea3762d.source.yml",
       "source_sha256": "8d6665414985e370ab0f1227d15102696a92757585ddbb4266b5a4fe1f5c105b",
       "status": "active",
-      "updated_at": "2026-12-14T08:09:22+00:00"
+      "updated_at": "2026-12-14T10:24:42+00:00"
     },
     ".github/workflows/play-store-assets.yml": {
       "binding": "repository",
@@ -265,7 +265,7 @@
       "registry_source": "registry/1031039591/relay-deploy-880d418a.source.yml",
       "source_sha256": "ee3f8edad7ea0ac0b65b3c568c130a957692c7bbf94feb09c2439c50e99e67c8",
       "status": "active",
-      "updated_at": "2026-12-14T08:09:22+00:00"
+      "updated_at": "2026-12-14T10:24:42+00:00"
     },
     ".github/workflows/security-review.yml": {
       "binding": "curated",
@@ -275,7 +275,7 @@
       "registry_source": "registry/1031039591/security-review-b21b9f89.source.yml",
       "source_sha256": "55f030125ce375812f93a4a36b512a7be7d7ddab055ee120c7f1148f9ad8273d",
       "status": "active",
-      "updated_at": "2026-12-14T08:09:23+00:00"
+      "updated_at": "2026-12-14T10:24:43+00:00"
     },
     ".github/workflows/sign-azp.yml": {
       "binding": "curated",
@@ -306,7 +306,7 @@
       "required_secrets": [],
       "source_sha256": "3d533b61d54f7e4787df1c209dfc11eb0b05ec206b681b511d5a8f3074a95a97",
       "status": "local",
-      "updated_at": "2026-12-14T08:09:23+00:00"
+      "updated_at": "2026-12-14T10:24:43+00:00"
     },
     ".github/workflows/terrarium-visual-proof.yml": {
       "binding": "repository",
