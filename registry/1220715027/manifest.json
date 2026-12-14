@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T07:57:35+00:00",
+  "last_sync_at": "2026-12-14T10:14:28+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/CleanUnderwear",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-ci.yml": {
       "binding": "repository",
@@ -19,7 +19,7 @@
       "registry_source": "registry/1220715027/android-ci-3798bddf.source.yml",
       "source_sha256": "d769951d5244ba47dafebf77fd433d8f68b15fe628ef430e45f37983400b1aba",
       "status": "active",
-      "updated_at": "2026-12-14T07:57:31+00:00"
+      "updated_at": "2026-12-14T10:14:25+00:00"
     },
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -29,7 +29,7 @@
       "registry_source": "registry/1220715027/android-github-release-57374b22.source.yml",
       "source_sha256": "8480e31ce0d826d69298f8fe2d1ba17d4c5860bd8384a80c1bd0ec625ba61e7c",
       "status": "active",
-      "updated_at": "2026-12-14T07:57:32+00:00"
+      "updated_at": "2026-12-14T10:14:26+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -39,7 +39,7 @@
       "registry_source": "registry/1220715027/android-play-release-900abeb1.source.yml",
       "source_sha256": "e02a72a6cc15e9eee828c04ba812cca236b4326e471c55c67816e18d0940ecba",
       "status": "active",
-      "updated_at": "2026-12-14T07:57:33+00:00"
+      "updated_at": "2026-12-14T10:14:27+00:00"
     },
     ".github/workflows/android-release-aab.yml": {
       "binding": "curated",
@@ -109,7 +109,7 @@
     },
     ".github/workflows/gemini-dispatch.yml": {
       "binding": "repository",
-      "name": "🔀 Gemini Dispatch",
+      "name": "\ud83d\udd00 Gemini Dispatch",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1220715027/gemini-dispatch-b7ca9237.source.yml",
       "source_sha256": "3a3184f894de3084e8dabc8c7dce8d185ab243cdcbb0248112ac565232f920c4",
@@ -118,7 +118,7 @@
     },
     ".github/workflows/gemini-invoke.yml": {
       "binding": "repository",
-      "name": "▶️ Gemini Invoke",
+      "name": "\u25b6\ufe0f Gemini Invoke",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1220715027/gemini-invoke-12affba2.source.yml",
       "source_sha256": "e7edecd7117c0765411e44b0902ae85ab44a8e340324b9955724e5c086e851da",
@@ -127,7 +127,7 @@
     },
     ".github/workflows/gemini-review.yml": {
       "binding": "repository",
-      "name": "🔎 Gemini Review",
+      "name": "\ud83d\udd0e Gemini Review",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1220715027/gemini-review-a68afd01.source.yml",
       "source_sha256": "e0a313beeb9f9da8051dffce7eb62c557fd33cef2d639ea72d5ff3894fc90b29",
@@ -136,7 +136,7 @@
     },
     ".github/workflows/gemini-scheduled-triage.yml": {
       "binding": "repository",
-      "name": "📋 Gemini Scheduled Issue Triage",
+      "name": "\ud83d\udccb Gemini Scheduled Issue Triage",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1220715027/gemini-scheduled-triage-cdff38b9.source.yml",
       "source_sha256": "dd31a1eed859a91b3ea1c3afb02a2c4ef23c9dd54697413b8b9639aab3352534",
@@ -145,7 +145,7 @@
     },
     ".github/workflows/gemini-triage.yml": {
       "binding": "repository",
-      "name": "🔀 Gemini Triage",
+      "name": "\ud83d\udd00 Gemini Triage",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1220715027/gemini-triage-734cf9ba.source.yml",
       "source_sha256": "1e0e5353754d1c5a3d31e48b3e46a9a97bed840ecfe16d25bb15f143aa19e9c9",
@@ -161,7 +161,7 @@
       "registry_source": "registry/1220715027/jekyll-gh-pages-5de61e74.source.yml",
       "source_sha256": "bc38315952dc5a20fa874a45475051dd81a7cdde23084779920690407903ba63",
       "status": "local",
-      "updated_at": "2026-12-14T07:57:34+00:00"
+      "updated_at": "2026-12-14T10:14:27+00:00"
     },
     ".github/workflows/jules-agent.yml": {
       "name": "Jules Agent",
@@ -182,7 +182,7 @@
     ".github/workflows/jules-dispatch.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "🔀 Jules Dispatch",
+      "name": "\ud83d\udd00 Jules Dispatch",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1220715027/jules-dispatch-800d0b01.source.yml",
       "source_sha256": "17c13d04cfa6d1e55af692790eaab5608a1b4b511a1f66e56ec133a8803eb5da",
@@ -192,7 +192,7 @@
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1220715027/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -202,7 +202,7 @@
     ".github/workflows/jules-invoke.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "▶️ Jules Invoke",
+      "name": "\u25b6\ufe0f Jules Invoke",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1220715027/jules-invoke-b23fc002.source.yml",
       "source_sha256": "cb2a978450da9b6dc82f8527a4ff2dbcde9af37e4e88d99e4409f217826572f0",
@@ -211,7 +211,7 @@
     },
     ".github/workflows/jules-review.yml": {
       "binding": "repository",
-      "name": "🔎 Jules Review",
+      "name": "\ud83d\udd0e Jules Review",
       "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1220715027/jules-review-9f7b6ce5.source.yml",
       "source_sha256": "e365debb0a378499dcab91654387d09e0efc7241d2863d6fe13cf9f676287d35",
@@ -221,7 +221,7 @@
     ".github/workflows/jules-scheduled-triage.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-scheduled-triage.yml",
-      "name": "📋 Jules Scheduled Issue Triage",
+      "name": "\ud83d\udccb Jules Scheduled Issue Triage",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1220715027/jules-scheduled-triage-7b36475f.source.yml",
       "source_sha256": "c5795302751261681062afb2384c0a30807517ee87a9246fcc46f874d0b0f7f1",
@@ -230,7 +230,7 @@
     },
     ".github/workflows/jules-triage.yml": {
       "binding": "repository",
-      "name": "🔀 Jules Triage",
+      "name": "\ud83d\udd00 Jules Triage",
       "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1220715027/jules-triage-5c552504.source.yml",
       "source_sha256": "dd3c04d1b62501e2260474da42dff9fb083431b27c1b21c47b20a0dc8cb8a09c",
@@ -245,7 +245,7 @@
       "registry_source": "registry/1220715027/label-04cea97c.source.yml",
       "source_sha256": "33bb70d04f68b061f5c30a61e8ab173c4a47e5af8aa97dc8440982161834a9ff",
       "status": "local",
-      "updated_at": "2026-12-14T07:57:35+00:00"
+      "updated_at": "2026-12-14T10:14:27+00:00"
     },
     ".github/workflows/merged-build.yml": {
       "binding": "repository",
