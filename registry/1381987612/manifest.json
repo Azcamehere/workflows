@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T06:45:24+00:00",
+  "last_sync_at": "2026-12-14T08:03:58+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/MeatPiety",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1381987612/android-github-release-57374b22.source.yml",
       "source_sha256": "3cd23c10466cf2e39495201851059130cebe05892298fbaa7fc1f996fc910c39",
       "status": "active",
-      "updated_at": "2026-12-14T06:45:22+00:00"
+      "updated_at": "2026-12-14T08:03:57+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1381987612/android-play-release-900abeb1.source.yml",
       "source_sha256": "d6b05a5e8890cf72879a0e5347ae9f3b5b1f125e8df667ae48b0d1c9b2157a9f",
       "status": "active",
-      "updated_at": "2026-12-14T06:45:23+00:00"
+      "updated_at": "2026-12-14T08:03:58+00:00"
     },
     ".github/workflows/worker-deploy.yml": {
       "binding": "curated",
@@ -38,7 +38,7 @@
       "registry_source": "registry/1381987612/worker-deploy-9d5d1c95.source.yml",
       "source_sha256": "da493be094cc21116b49dd988a62ba66d89c803681a5b1c7d6f3bbb5e3664a58",
       "status": "active",
-      "updated_at": "2026-12-14T06:45:24+00:00"
+      "updated_at": "2026-12-14T08:03:58+00:00"
     }
   }
 }
