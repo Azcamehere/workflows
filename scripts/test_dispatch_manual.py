@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from dispatch_manual import _push_on_default_branch, _resolve_workflows
+from dispatch_manual import _push_on_default_branch, _resolve_workflows, _missing_dispatches
 from sync_repository_catalog import load_yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,5 +46,12 @@ for bad in ("", "missing"):
         assert "deploy.yml" in str(exc) and "release.yml" in str(exc), exc
     else:
         raise AssertionError(f"expected a choice error for {bad!r}")
+
+# Tracker success is not a central commit status. Existing central contexts are
+# never replayed by catch-up, including pending and failed attempts.
+assert _missing_dispatches(["a.yml", "b.yml"], []) == ["a.yml", "b.yml"]
+assert _missing_dispatches(["a.yml", "b.yml"], [{"context": "a.yml", "state": "pending"}]) == ["b.yml"]
+assert _missing_dispatches(["a.yml"], [{"context": "a.yml", "state": "failure"}]) == []
+assert _missing_dispatches(["a.yml"], [{"context": "other", "state": "success"}]) == ["a.yml"]
 
 print("dispatch_manual regression test passed")

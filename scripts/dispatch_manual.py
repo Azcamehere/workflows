@@ -48,6 +48,12 @@ def _resolve_workflows(active: dict, requested: str) -> list[str]:
     return matches
 
 
+def _missing_dispatches(selected: list[str], statuses: list[dict]) -> list[str]:
+    """Catch up only contexts without a recorded dispatch for this commit."""
+    recorded = {status.get("context") for status in statuses}
+    return [path for path in selected if path not in recorded]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Manually invoke registered centralized workflows.")
     parser.add_argument("--repository", required=True, help="name or owner/name")
@@ -97,6 +103,14 @@ def main() -> int:
             return 0
     else:
         selected = _resolve_workflows(active, args.source_workflow_path)
+
+    if args.catch_up:
+        # Pin the selection and status check to the same default-branch commit.
+        commit = gh.json("GET", f"/repos/{repository}/commits/{default_branch}")
+        sha = str(commit["sha"])
+        statuses = gh.json("GET", f"/repos/{repository}/commits/{sha}/status")
+        selected = _missing_dispatches(selected, statuses.get("statuses", []))
+        args.target_ref = sha
 
     results = [
         _run_one(gh, repo, repository, repository_id, path, active[path], args.target_ref, supplied_inputs)

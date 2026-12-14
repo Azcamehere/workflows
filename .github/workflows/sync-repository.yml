@@ -124,6 +124,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           TARGETS: ${{ steps.targets.outputs.targets }}
+          INPUT_REPOSITORY: ${{ inputs.repository }}
         shell: bash
         run: |
           set -euo pipefail
@@ -167,10 +168,16 @@ jobs:
             sync_args=(--repository "$repository" --worker-url "$WORKER_URL")
             [[ "${DRY_RUN}" == "true" ]] && sync_args+=(--dry-run)
 
-            # Remember whether this is the repository's first registration: its pushes so
-            # far never reached the gateway, so its push workflows are run once afterwards.
+            # A manifest can be created by account-wide sync before webhook activation.
+            # Catch up incomplete onboarding as well as newly registered repositories.
+            # Explicit single-repository sync also recovers missed dispatches.
             first_registration="false"
-            [[ -f "registry/${repository_id}/manifest.json" ]] || first_registration="true"
+            manifest="registry/${repository_id}/manifest.json"
+            if [[ ! -f "$manifest" ]] || ! jq -e '.worker_url_configured == true' "$manifest" >/dev/null; then
+              first_registration="true"
+            elif [[ -n "$INPUT_REPOSITORY" ]]; then
+              first_registration="true"
+            fi
 
             if python scripts/retry_repository_sync.py "${sync_args[@]}" --json-output "$out"; then
               [[ -f "$out" ]] && cat "$out"
