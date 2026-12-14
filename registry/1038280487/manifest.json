@@ -223,6 +223,20 @@
       "status": "local",
       "updated_at": "2026-11-23T12:46:17+00:00"
     },
+    ".github/workflows/publish-android-update-compat.yml": {
+      "binding": "repository",
+      "name": "publish-android-update-compat",
+      "reason": "Retired: unadmitted specialized workflow; new capabilities must be submitted to HereLiesAz/workflows. Never re-registered; the file is removed from the target whenever it appears.",
+      "status": "retired",
+      "updated_at": "2026-12-14T10:36:57+00:00"
+    },
+    ".github/workflows/publish-android-updates.yml": {
+      "binding": "repository",
+      "name": "publish-android-updates",
+      "reason": "Retired: unadmitted specialized workflow; new capabilities must be submitted to HereLiesAz/workflows. Never re-registered; the file is removed from the target whenever it appears.",
+      "status": "retired",
+      "updated_at": "2026-12-14T10:36:57+00:00"
+    },
     ".github/workflows/publish-npm.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/node-package-publish.yml",
@@ -232,6 +246,13 @@
       "source_sha256": "70516095978d4884e183505d261e2485f1b35c7b8835e69d13a726da077ca285",
       "status": "obsolete",
       "updated_at": "2026-09-22T17:04:23+00:00"
+    },
+    ".github/workflows/publish-play-reviews.yml": {
+      "binding": "repository",
+      "name": "publish-play-reviews",
+      "reason": "Retired: unadmitted specialized workflow; new capabilities must be submitted to HereLiesAz/workflows. Never re-registered; the file is removed from the target whenever it appears.",
+      "status": "retired",
+      "updated_at": "2026-12-14T10:36:57+00:00"
     },
     ".github/workflows/static.yml": {
       "name": "Deploy static content to Pages",

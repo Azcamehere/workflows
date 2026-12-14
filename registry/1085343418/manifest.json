@@ -192,6 +192,13 @@
       "status": "local",
       "updated_at": "2026-12-01T08:03:14+00:00"
     },
+    ".github/workflows/prune-releases.yml": {
+      "binding": "repository",
+      "name": "prune-releases",
+      "reason": "Retired: unadmitted specialized workflow; new capabilities must be submitted to HereLiesAz/workflows. Never re-registered; the file is removed from the target whenever it appears.",
+      "status": "retired",
+      "updated_at": "2026-12-14T10:36:57+00:00"
+    },
     ".github/workflows/publish-play.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/android-play-release.yml",
