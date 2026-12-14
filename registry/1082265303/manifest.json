@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T06:48:18+00:00",
+  "last_sync_at": "2026-12-14T10:34:17+00:00",
   "repository": {
     "default_branch": "master",
     "full_name": "HereLiesAz/pwnagotchiOnAndroid",
@@ -85,7 +85,7 @@
       "registry_source": "registry/1082265303/label-04cea97c.source.yml",
       "source_sha256": "9e4ca08e0ce167c9f1ee6c3add108323047fe6af5cecbde30037314360a8c7da",
       "status": "local",
-      "updated_at": "2026-12-14T06:48:18+00:00"
+      "updated_at": "2026-12-14T10:34:16+00:00"
     },
     ".github/workflows/merged-build.yml": {
       "blockers": [
@@ -95,7 +95,7 @@
       "registry_source": "registry/1082265303/merged-build-7328551a.source.yml",
       "source_sha256": "2b887f80de97cf5cb7106ecd59204020dae83da8e97dd7df7dffd07bef0fa453",
       "status": "local",
-      "updated_at": "2026-12-14T06:48:18+00:00"
+      "updated_at": "2026-12-14T10:34:17+00:00"
     },
     ".github/workflows/python-package.yml": {
       "binding": "curated",
