@@ -2,6 +2,8 @@
 # Trigger contract only; the controller replaces this file with a tracker.
 name: Android GitHub Release
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions: {}
 jobs:
