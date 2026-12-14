@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T08:00:58+00:00",
+  "last_sync_at": "2026-12-14T09:49:49+00:00",
   "repository": {
     "default_branch": "master",
     "full_name": "HereLiesAz/HG2Gui",
@@ -8,14 +8,14 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/_reusable-build.yml": {
       "name": "Reusable Build",
       "registry_source": "registry/1148245553/_reusable-build-6c1544d2.source.yml",
       "source_sha256": "f7912d5d6e16c6670254d1645853b77175674acaaa82cb7ba8d36f0dcf2e92f8",
       "status": "library",
-      "updated_at": "2026-12-14T08:00:56+00:00"
+      "updated_at": "2026-12-14T09:49:48+00:00"
     },
     ".github/workflows/android-ci.yml": {
       "binding": "repository",
@@ -85,7 +85,7 @@
       "required_secrets": [],
       "source_sha256": "d5f4431a4042f2a0a29038fba6ffca8003f8cd5bf5445707f9c20e31e6577a86",
       "status": "local",
-      "updated_at": "2026-12-14T08:00:57+00:00"
+      "updated_at": "2026-12-14T09:49:48+00:00"
     },
     ".github/workflows/clear_cache.yml": {
       "binding": "curated",
@@ -126,12 +126,12 @@
       "registry_source": "registry/1148245553/jekyll-gh-pages-5de61e74.source.yml",
       "source_sha256": "bc38315952dc5a20fa874a45475051dd81a7cdde23084779920690407903ba63",
       "status": "local",
-      "updated_at": "2026-12-14T08:00:57+00:00"
+      "updated_at": "2026-12-14T09:49:48+00:00"
     },
     ".github/workflows/jules-dispatch.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "🔀 Jules Dispatch",
+      "name": "\ud83d\udd00 Jules Dispatch",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1148245553/jules-dispatch-800d0b01.source.yml",
       "source_sha256": "17c13d04cfa6d1e55af692790eaab5608a1b4b511a1f66e56ec133a8803eb5da",
@@ -141,7 +141,7 @@
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1148245553/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -151,7 +151,7 @@
     ".github/workflows/jules-invoke.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "▶️ Jules Invoke",
+      "name": "\u25b6\ufe0f Jules Invoke",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1148245553/jules-invoke-b23fc002.source.yml",
       "source_sha256": "cb2a978450da9b6dc82f8527a4ff2dbcde9af37e4e88d99e4409f217826572f0",
@@ -160,7 +160,7 @@
     },
     ".github/workflows/jules-review.yml": {
       "binding": "repository",
-      "name": "🔎 Jules Review",
+      "name": "\ud83d\udd0e Jules Review",
       "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1148245553/jules-review-9f7b6ce5.source.yml",
       "source_sha256": "095ccdd376c8104c6cec057a3063277d7bebf959dea52e771fb6954a1dad87f1",
@@ -170,7 +170,7 @@
     ".github/workflows/jules-scheduled-triage.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-scheduled-triage.yml",
-      "name": "📋 Jules Scheduled Issue Triage",
+      "name": "\ud83d\udccb Jules Scheduled Issue Triage",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1148245553/jules-scheduled-triage-7b36475f.source.yml",
       "source_sha256": "417422c330b5c2c0b37ef35eb18ec3c5424671bffa96288d868e69202fef8327",
@@ -179,7 +179,7 @@
     },
     ".github/workflows/jules-triage.yml": {
       "binding": "repository",
-      "name": "🔀 Jules Triage",
+      "name": "\ud83d\udd00 Jules Triage",
       "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1148245553/jules-triage-5c552504.source.yml",
       "source_sha256": "666dc0356afc3367ddf728d28ee0ae07d65f852d81d86813a510f071921a2026",
@@ -194,7 +194,7 @@
       "registry_source": "registry/1148245553/label-04cea97c.source.yml",
       "source_sha256": "ef659612eaf9616c22557d05db95a200d1daf95bd74f98a7666250fc6b88b68b",
       "status": "local",
-      "updated_at": "2026-12-14T08:00:58+00:00"
+      "updated_at": "2026-12-14T09:49:49+00:00"
     },
     ".github/workflows/materialize-animation-boundaries.yml": {
       "binding": "repository",
