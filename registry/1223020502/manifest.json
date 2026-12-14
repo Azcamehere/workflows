@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T09:47:23+00:00",
+  "last_sync_at": "2026-12-14T06:44:01+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/hahapewpew",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/aive-opencode-agent.yml": {
       "binding": "repository",
@@ -19,12 +19,12 @@
       "registry_source": "registry/1223020502/aive-opencode-agent-e9106c40.source.yml",
       "source_sha256": "35b45b03d5295b17e7e02d587df83037788a40ab9dc3ca72dcc4c2159fd6938c",
       "status": "active",
-      "updated_at": "2026-12-10T09:47:21+00:00"
+      "updated_at": "2026-12-14T06:43:59+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1223020502/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -39,7 +39,7 @@
       "required_secrets": [],
       "source_sha256": "061594443e973e5dc892b19e488acfa1e1225287a460395582c1ce079a8c8e4d",
       "status": "local",
-      "updated_at": "2026-12-10T09:47:22+00:00"
+      "updated_at": "2026-12-14T06:44:00+00:00"
     },
     ".github/workflows/tab-asset-build.yml": {
       "blockers": [
@@ -49,7 +49,7 @@
       "registry_source": "registry/1223020502/tab-asset-build-c1100cc8.source.yml",
       "source_sha256": "10c7076d44f662b4a3198fe9e55d5a0aaaa2c851c269ca1c69b6235f3fdef594",
       "status": "local",
-      "updated_at": "2026-12-10T09:47:22+00:00"
+      "updated_at": "2026-12-14T06:44:00+00:00"
     },
     ".github/workflows/tab-victoria-source.yml": {
       "blockers": [
@@ -59,7 +59,7 @@
       "registry_source": "registry/1223020502/tab-victoria-source-7ddf6a05.source.yml",
       "source_sha256": "ba9c27ccb991705ac81b98c5ba4f69fa29cb07c3656b4644e524c1964d7235fa",
       "status": "local",
-      "updated_at": "2026-12-10T09:47:23+00:00"
+      "updated_at": "2026-12-14T06:44:01+00:00"
     }
   }
 }

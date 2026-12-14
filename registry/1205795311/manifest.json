@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T06:10:23+00:00",
+  "last_sync_at": "2026-12-14T06:34:11+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/PaperPlanes",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/deploy.yml": {
       "blockers": [
@@ -19,12 +19,12 @@
       "registry_source": "registry/1205795311/deploy-f130ad0d.source.yml",
       "source_sha256": "3ca214ddd473c445faff57649f3cd47981adcf7442ddd5711527f16f45bd16cb",
       "status": "local",
-      "updated_at": "2026-12-10T06:10:22+00:00"
+      "updated_at": "2026-12-14T06:34:11+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1205795311/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",

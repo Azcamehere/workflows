@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T09:44:35+00:00",
+  "last_sync_at": "2026-12-14T06:43:44+00:00",
   "repository": {
     "default_branch": "master",
     "full_name": "HereLiesAz/azrienoch",
@@ -8,12 +8,12 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1350968130/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -29,7 +29,7 @@
       "registry_source": "registry/1350968130/pages-80c02bfb.source.yml",
       "source_sha256": "8c1fe05f2160212731aef9575fe6c71a7ef265b2bad1d2735894e8c77b793688",
       "status": "local",
-      "updated_at": "2026-12-10T09:44:34+00:00"
+      "updated_at": "2026-12-14T06:43:42+00:00"
     },
     ".github/workflows/release.yml": {
       "binding": "curated",
@@ -39,7 +39,7 @@
       "registry_source": "registry/1350968130/release-16911b98.source.yml",
       "source_sha256": "3ee242e7f4214889ba314e70ef51aec8553ec25bfe5965b9bfb7a89ea08e4a9d",
       "status": "active",
-      "updated_at": "2026-12-10T09:44:35+00:00"
+      "updated_at": "2026-12-14T06:43:43+00:00"
     }
   }
 }

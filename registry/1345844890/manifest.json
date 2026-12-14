@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-11T09:18:19+00:00",
+  "last_sync_at": "2026-12-14T06:47:23+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/convey",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-ci.yml": {
       "binding": "repository",
@@ -29,7 +29,7 @@
       "required_secrets": [],
       "source_sha256": "fd56d7781fac5286440927e11553ba9e1b5c51781c28e9e4c5c3437f7f8902da",
       "status": "local",
-      "updated_at": "2026-12-11T09:18:16+00:00"
+      "updated_at": "2026-12-14T06:47:21+00:00"
     },
     ".github/workflows/jekyll-gh-pages.yml": {
       "blockers": [
@@ -40,12 +40,12 @@
       "registry_source": "registry/1345844890/jekyll-gh-pages-5de61e74.source.yml",
       "source_sha256": "100a3a4844d405ab4fe890972022a13f127dea0a151d1605255642b38edc01df",
       "status": "local",
-      "updated_at": "2026-12-11T09:18:17+00:00"
+      "updated_at": "2026-12-14T06:47:21+00:00"
     },
     ".github/workflows/jules-invoke.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "▶️ Jules Invoke",
+      "name": "\u25b6\ufe0f Jules Invoke",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1345844890/jules-invoke-b23fc002.source.yml",
       "source_sha256": "cb2a978450da9b6dc82f8527a4ff2dbcde9af37e4e88d99e4409f217826572f0",
@@ -53,7 +53,7 @@
       "updated_at": "2026-09-22T21:19:17+00:00"
     },
     ".github/workflows/jules-review.yml": {
-      "name": "🔎 Jules Review",
+      "name": "\ud83d\udd0e Jules Review",
       "registry_source": "registry/1345844890/jules-review-9f7b6ce5.source.yml",
       "source_sha256": "b170093ab22ff75431fb6ea62d3e4ff1a254c5ba7352ee150e59e8dfa4b6f416",
       "status": "library",
@@ -62,7 +62,7 @@
     ".github/workflows/jules-scheduled-triage.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-scheduled-triage.yml",
-      "name": "📋 Jules Scheduled Issue Triage",
+      "name": "\ud83d\udccb Jules Scheduled Issue Triage",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1345844890/jules-scheduled-triage-7b36475f.source.yml",
       "source_sha256": "c5795302751261681062afb2384c0a30807517ee87a9246fcc46f874d0b0f7f1",
@@ -70,7 +70,7 @@
       "updated_at": "2026-09-22T21:19:17+00:00"
     },
     ".github/workflows/jules-triage.yml": {
-      "name": "🔀 Jules Triage",
+      "name": "\ud83d\udd00 Jules Triage",
       "registry_source": "registry/1345844890/jules-triage-5c552504.source.yml",
       "source_sha256": "dd3c04d1b62501e2260474da42dff9fb083431b27c1b21c47b20a0dc8cb8a09c",
       "status": "library",
@@ -95,7 +95,7 @@
       "registry_source": "registry/1345844890/publish-packages-20eadf1a.source.yml",
       "source_sha256": "54e20a27d3b54321e8ae47fcb14aa5c6abf949635065a2cb5c94c2e7e8498685",
       "status": "active",
-      "updated_at": "2026-12-11T09:18:18+00:00"
+      "updated_at": "2026-12-14T06:47:22+00:00"
     },
     ".github/workflows/static.yml": {
       "blockers": [
@@ -116,7 +116,7 @@
       "registry_source": "registry/1345844890/vendor-azrienoch-17d43599.source.yml",
       "source_sha256": "3d2179ecb09110307bf536806f50f8e7bb02a25983cf615c2aefadc403ad0253",
       "status": "local",
-      "updated_at": "2026-12-11T09:18:19+00:00"
+      "updated_at": "2026-12-14T06:47:23+00:00"
     }
   }
 }

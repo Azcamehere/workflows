@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T09:50:27+00:00",
+  "last_sync_at": "2026-12-14T06:48:18+00:00",
   "repository": {
     "default_branch": "master",
     "full_name": "HereLiesAz/pwnagotchiOnAndroid",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/backup.yml": {
       "binding": "curated",
@@ -48,7 +48,7 @@
       "registry_source": "registry/1082265303/jules-agent-e0063890.source.yml",
       "source_sha256": "c70af099487391978aefb76ce818520a944c13219a2b3e7693014b8b17156f5c",
       "status": "local",
-      "updated_at": "2026-12-10T09:50:25+00:00"
+      "updated_at": "2026-12-14T06:48:16+00:00"
     },
     ".github/workflows/jules-auto-merge.yml": {
       "blockers": [
@@ -58,12 +58,12 @@
       "registry_source": "registry/1082265303/jules-auto-merge-9008b8c6.source.yml",
       "source_sha256": "782286d4c59457bc50331f9f0b9c8fc4898f0328b28eb4f945ed3d0e469003d3",
       "status": "local",
-      "updated_at": "2026-12-10T09:50:26+00:00"
+      "updated_at": "2026-12-14T06:48:16+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1082265303/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -78,7 +78,7 @@
       "registry_source": "registry/1082265303/jules-issue-handler-f9e1d4df.source.yml",
       "source_sha256": "054b614a9d2ee730100b644a3c9dcd350c2e39999ff33cb3d676287d1dcde3c1",
       "status": "local",
-      "updated_at": "2026-12-10T09:50:26+00:00"
+      "updated_at": "2026-12-14T06:48:17+00:00"
     },
     ".github/workflows/label.yml": {
       "blockers": [
@@ -88,7 +88,7 @@
       "registry_source": "registry/1082265303/label-04cea97c.source.yml",
       "source_sha256": "9e4ca08e0ce167c9f1ee6c3add108323047fe6af5cecbde30037314360a8c7da",
       "status": "local",
-      "updated_at": "2026-12-10T09:50:27+00:00"
+      "updated_at": "2026-12-14T06:48:18+00:00"
     },
     ".github/workflows/merged-build.yml": {
       "blockers": [
@@ -98,7 +98,7 @@
       "registry_source": "registry/1082265303/merged-build-7328551a.source.yml",
       "source_sha256": "2b887f80de97cf5cb7106ecd59204020dae83da8e97dd7df7dffd07bef0fa453",
       "status": "local",
-      "updated_at": "2026-12-10T09:50:27+00:00"
+      "updated_at": "2026-12-14T06:48:18+00:00"
     },
     ".github/workflows/python-package.yml": {
       "binding": "curated",

@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T06:00:26+00:00",
+  "last_sync_at": "2026-12-14T06:34:04+00:00",
   "repository": {
     "default_branch": "master",
     "full_name": "HereLiesAz/All504",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/deploy.yml": {
       "blockers": [
@@ -19,12 +19,12 @@
       "registry_source": "registry/1026853139/deploy-f130ad0d.source.yml",
       "source_sha256": "77df2f9addb640aee0ef00541687c9cf0c3f2ab6e4f4761aa1ed699980f948d9",
       "status": "local",
-      "updated_at": "2026-12-10T06:00:26+00:00"
+      "updated_at": "2026-12-14T06:34:04+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1026853139/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",

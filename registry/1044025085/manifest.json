@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T09:48:31+00:00",
+  "last_sync_at": "2026-12-14T06:36:05+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/kFizzix",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/jules.yml": {
       "blockers": [
@@ -18,7 +18,7 @@
       "registry_source": "registry/1044025085/jules-f6e68594.source.yml",
       "source_sha256": "75d7cb943dd6427157dcf9dffaabb48368f1f28b0fd66b4b877694078da4a812",
       "status": "local",
-      "updated_at": "2026-12-10T09:48:30+00:00"
+      "updated_at": "2026-12-14T06:36:05+00:00"
     }
   }
 }

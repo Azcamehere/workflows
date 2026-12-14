@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T06:13:13+00:00",
+  "last_sync_at": "2026-12-14T06:37:54+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/SphereSLAM",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/ci.yml": {
       "ci": true,
@@ -18,7 +18,7 @@
       "required_secrets": [],
       "source_sha256": "95561c69e28baf6d74196ecebffb553093e2d3d418e6049945085b82a6fefd62",
       "status": "local",
-      "updated_at": "2026-12-10T06:13:13+00:00"
+      "updated_at": "2026-12-14T06:37:53+00:00"
     },
     ".github/workflows/testapp.yml": {
       "ci": true,
@@ -28,7 +28,7 @@
       "required_secrets": [],
       "source_sha256": "0bba0fb46dcbeb74356d619689f730cf8f89267e585d09291bc25dd12d5b0689",
       "status": "local",
-      "updated_at": "2026-12-10T06:13:13+00:00"
+      "updated_at": "2026-12-14T06:37:54+00:00"
     }
   }
 }

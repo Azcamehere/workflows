@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T09:43:40+00:00",
+  "last_sync_at": "2026-12-14T06:35:32+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/azphalt-whisper",
@@ -8,12 +8,12 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1305373490/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -29,7 +29,7 @@
       "registry_source": "registry/1305373490/release-16911b98.source.yml",
       "source_sha256": "fc946029efec82017cc08ca2a930e3a83db228b23f47637a5b5ee42e5b9c1085",
       "status": "active",
-      "updated_at": "2026-12-10T09:43:39+00:00"
+      "updated_at": "2026-12-14T06:35:31+00:00"
     },
     ".github/workflows/sign-azp.yml": {
       "binding": "repository",
@@ -40,7 +40,7 @@
       "registry_source": "registry/1305373490/sign-azp-fcd21605.source.yml",
       "source_sha256": "53a30fc588220b48e074b00664131f24db2c18eacab7d37325b292fe6afad994",
       "status": "active",
-      "updated_at": "2026-12-10T09:43:39+00:00"
+      "updated_at": "2026-12-14T06:35:31+00:00"
     }
   }
 }

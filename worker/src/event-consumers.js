@@ -1802,5 +1802,18 @@ export const EVENT_CONSUMERS = {
       "push",
       "workflow_dispatch"
     ]
+  },
+  "1495600748": {
+    "repository": "HereLiesAz/rifling",
+    "events": [
+      "push",
+      "workflow_dispatch"
+    ],
+    "ci": [
+      {
+        "path": ".github/workflows/android-ci.yml",
+        "name": "Android CI"
+      }
+    ]
   }
 };

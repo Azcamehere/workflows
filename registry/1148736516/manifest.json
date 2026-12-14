@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T09:47:37+00:00",
+  "last_sync_at": "2026-12-14T06:43:40+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/hereliesaz.github.io",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-ci.yml": {
       "binding": "curated",
@@ -91,7 +91,7 @@
       "registry_source": "registry/1148736516/dedup_scan-ef9cdf45.source.yml",
       "source_sha256": "64ee29958462a0b479fe133d5ca5f507e4700a988fc60d36a30382dd50e2b48d",
       "status": "active",
-      "updated_at": "2026-12-10T09:47:32+00:00"
+      "updated_at": "2026-12-14T06:43:36+00:00"
     },
     ".github/workflows/dependency-submission-disable.yml": {
       "name": "Disable Dependency Submission",
@@ -121,7 +121,7 @@
       "registry_source": "registry/1148736516/deploy-f130ad0d.source.yml",
       "source_sha256": "a0bc703a6f9f7ec36aaa2ede4d07c918d81b5fa8da073a1624ed40960bd4b267",
       "status": "local",
-      "updated_at": "2026-12-10T09:47:33+00:00"
+      "updated_at": "2026-12-14T06:43:37+00:00"
     },
     ".github/workflows/jekyll-gh-pages.yml": {
       "name": "Deploy Jekyll with GitHub Pages dependencies preinstalled",
@@ -134,7 +134,7 @@
     ".github/workflows/jules-dispatch.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "🔀 Jules Dispatch",
+      "name": "\ud83d\udd00 Jules Dispatch",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1148736516/jules-dispatch-800d0b01.source.yml",
       "source_sha256": "17c13d04cfa6d1e55af692790eaab5608a1b4b511a1f66e56ec133a8803eb5da",
@@ -144,7 +144,7 @@
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1148736516/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -154,7 +154,7 @@
     ".github/workflows/jules-invoke.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "▶️ Jules Invoke",
+      "name": "\u25b6\ufe0f Jules Invoke",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1148736516/jules-invoke-b23fc002.source.yml",
       "source_sha256": "cb2a978450da9b6dc82f8527a4ff2dbcde9af37e4e88d99e4409f217826572f0",
@@ -162,16 +162,16 @@
       "updated_at": "2026-09-22T21:15:14+00:00"
     },
     ".github/workflows/jules-review.yml": {
-      "name": "🔎 Jules Review",
+      "name": "\ud83d\udd0e Jules Review",
       "registry_source": "registry/1148736516/jules-review-9f7b6ce5.source.yml",
       "source_sha256": "81b84547b66b20a65476491f777100d5a5ef3f42bce877b8f29c075b00daefa7",
       "status": "library",
-      "updated_at": "2026-12-10T09:47:33+00:00"
+      "updated_at": "2026-12-14T06:43:37+00:00"
     },
     ".github/workflows/jules-scheduled-triage.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-scheduled-triage.yml",
-      "name": "📋 Jules Scheduled Issue Triage",
+      "name": "\ud83d\udccb Jules Scheduled Issue Triage",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1148736516/jules-scheduled-triage-7b36475f.source.yml",
       "source_sha256": "c5795302751261681062afb2384c0a30807517ee87a9246fcc46f874d0b0f7f1",
@@ -179,11 +179,11 @@
       "updated_at": "2026-09-22T21:15:14+00:00"
     },
     ".github/workflows/jules-triage.yml": {
-      "name": "🔀 Jules Triage",
+      "name": "\ud83d\udd00 Jules Triage",
       "registry_source": "registry/1148736516/jules-triage-5c552504.source.yml",
       "source_sha256": "cca9b9da8ad154264cc09d087f72db2b7b8301d4f1d8070128282c905def6aa7",
       "status": "library",
-      "updated_at": "2026-12-10T09:47:33+00:00"
+      "updated_at": "2026-12-14T06:43:37+00:00"
     },
     ".github/workflows/label.yml": {
       "blockers": [
@@ -193,7 +193,7 @@
       "registry_source": "registry/1148736516/label-04cea97c.source.yml",
       "source_sha256": "a079d204796f50dcbc9c706cc58ebea551f8b642b3eda8d06d2b7250095f2ed1",
       "status": "local",
-      "updated_at": "2026-12-10T09:47:34+00:00"
+      "updated_at": "2026-12-14T06:43:38+00:00"
     },
     ".github/workflows/process_art.yml": {
       "binding": "repository",
@@ -215,7 +215,7 @@
       "registry_source": "registry/1148736516/publish_admin_staging-b67d7468.source.yml",
       "source_sha256": "0e5a476aa9356266b64c60ada22b39521fe088529f449d9bf68b9e576814c464",
       "status": "active",
-      "updated_at": "2026-12-10T09:47:35+00:00"
+      "updated_at": "2026-12-14T06:43:38+00:00"
     },
     ".github/workflows/remove_painting.yml": {
       "binding": "repository",
@@ -226,7 +226,7 @@
       "registry_source": "registry/1148736516/remove_painting-14ebc6c0.source.yml",
       "source_sha256": "7a7b1b4c069c90d543d5c264ede087427fec305f152c02207c4dc7fc7bbaf0e0",
       "status": "active",
-      "updated_at": "2026-12-10T09:47:36+00:00"
+      "updated_at": "2026-12-14T06:43:39+00:00"
     },
     ".github/workflows/static.yml": {
       "name": "Deploy static content to Pages",
@@ -255,7 +255,7 @@
       "registry_source": "registry/1148736516/theater_bake-b037f320.source.yml",
       "source_sha256": "e45843dd83ceec9c81cdeb67f774f9c0f4dc45b56fd366fcfbae6fcef6ab8b73",
       "status": "active",
-      "updated_at": "2026-12-10T09:47:37+00:00"
+      "updated_at": "2026-12-14T06:43:40+00:00"
     }
   }
 }

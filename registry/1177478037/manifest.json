@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T06:11:13+00:00",
+  "last_sync_at": "2026-12-14T06:38:29+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/QuicLoc",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1177478037/android-github-release-57374b22.source.yml",
       "source_sha256": "406ccaf4c0bda72c474888723e92296231db69a7f0b58052336064fa6295d417",
       "status": "active",
-      "updated_at": "2026-12-10T06:11:12+00:00"
+      "updated_at": "2026-12-14T06:38:28+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1177478037/android-play-release-900abeb1.source.yml",
       "source_sha256": "ac44188d4c7565cc56dbd79c4923ba865a3fbe72084b9c6f661beb3a008e5325",
       "status": "active",
-      "updated_at": "2026-12-10T06:11:12+00:00"
+      "updated_at": "2026-12-14T06:38:28+00:00"
     },
     ".github/workflows/release-play.yml": {
       "binding": "repository",

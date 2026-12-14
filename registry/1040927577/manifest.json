@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T06:09:11+00:00",
+  "last_sync_at": "2026-12-14T06:41:48+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/MadeMeDance",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1040927577/android-github-release-57374b22.source.yml",
       "source_sha256": "3b7526934ce3ce3fb78aaee9c51fbf1f352bbe5ca2d1b55de2c7f117d79c2bca",
       "status": "active",
-      "updated_at": "2026-12-10T06:09:10+00:00"
+      "updated_at": "2026-12-14T06:41:47+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -28,12 +28,12 @@
       "registry_source": "registry/1040927577/android-play-release-900abeb1.source.yml",
       "source_sha256": "2a900a0c5f9e6a75390b11a60093529d4f775c379a04a96f307c909e57e1f95b",
       "status": "active",
-      "updated_at": "2026-12-10T06:09:11+00:00"
+      "updated_at": "2026-12-14T06:41:48+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1040927577/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",

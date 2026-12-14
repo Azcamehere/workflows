@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T06:05:33+00:00",
+  "last_sync_at": "2026-12-14T06:38:04+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/Guillotine",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1269434928/android-github-release-57374b22.source.yml",
       "source_sha256": "0133e412c2a64c4edc936746849a00081d7bb7992d2fc2f257ac18f0fca67622",
       "status": "active",
-      "updated_at": "2026-12-10T06:05:30+00:00"
+      "updated_at": "2026-12-14T06:38:01+00:00"
     },
     ".github/workflows/backup.yml": {
       "binding": "curated",
@@ -98,7 +98,7 @@
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1269434928/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -113,7 +113,7 @@
       "registry_source": "registry/1269434928/label-04cea97c.source.yml",
       "source_sha256": "e0caaa8ab6badeb2d5215fafc5a9fd9bfb67f2965760497215c1e80bfe3795c1",
       "status": "local",
-      "updated_at": "2026-12-10T06:05:30+00:00"
+      "updated_at": "2026-12-14T06:38:02+00:00"
     },
     ".github/workflows/merged-build.yml": {
       "blockers": [
@@ -123,7 +123,7 @@
       "registry_source": "registry/1269434928/merged-build-7328551a.source.yml",
       "source_sha256": "867bbe3fba8f7e4110abad97bfedec19075274c8e975409183d94e26ab0af4ac",
       "status": "local",
-      "updated_at": "2026-12-10T06:05:31+00:00"
+      "updated_at": "2026-12-14T06:38:02+00:00"
     },
     ".github/workflows/mirror-models.yml": {
       "binding": "repository",
@@ -144,7 +144,7 @@
       "registry_source": "registry/1269434928/release-aab-b108bf8f.source.yml",
       "source_sha256": "09adb91f6846d345ebb261ae428ad9412bfbfac6fe1d1192a726b84546b46928",
       "status": "active",
-      "updated_at": "2026-12-10T06:05:31+00:00"
+      "updated_at": "2026-12-14T06:38:03+00:00"
     },
     ".github/workflows/release-apk.yml": {
       "binding": "curated",
@@ -164,7 +164,7 @@
       "registry_source": "registry/1269434928/release-desktop-884eb667.source.yml",
       "source_sha256": "551f7087dee0c2a6b8752bbecb6e5c61baebabede5003427150faeeb52fe64f7",
       "status": "active",
-      "updated_at": "2026-12-10T06:05:32+00:00"
+      "updated_at": "2026-12-14T06:38:04+00:00"
     },
     ".github/workflows/static.yml": {
       "blockers": [
@@ -177,7 +177,7 @@
       "registry_source": "registry/1269434928/static-876bb641.source.yml",
       "source_sha256": "305fa66be309d6c2781b9f99e0848487119c2fc871d7a4e7c28df9f78638e7bd",
       "status": "local",
-      "updated_at": "2026-12-10T06:05:33+00:00"
+      "updated_at": "2026-12-14T06:38:04+00:00"
     },
     ".github/workflows/summary.yml": {
       "binding": "curated",

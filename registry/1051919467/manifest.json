@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-12T06:12:36+00:00",
+  "last_sync_at": "2026-12-14T06:37:03+00:00",
   "repository": {
     "default_branch": "master",
     "full_name": "HereLiesAz/BarCodeNcrypt",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1051919467/android-github-release-57374b22.source.yml",
       "source_sha256": "7e2589947ac5662d2fa61136bb131c8a413bbfdea5229f9850060ec0886d3098",
       "status": "active",
-      "updated_at": "2026-12-12T06:12:34+00:00"
+      "updated_at": "2026-12-14T06:37:01+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1051919467/android-play-release-900abeb1.source.yml",
       "source_sha256": "e9c5ba36a9b494bf92d79514d40dc97110d9331eeb2b7ec7060df8782501ce47",
       "status": "active",
-      "updated_at": "2026-12-12T06:12:34+00:00"
+      "updated_at": "2026-12-14T06:37:02+00:00"
     },
     ".github/workflows/ci.yml": {
       "ci": true,
@@ -38,7 +38,7 @@
       "required_secrets": [],
       "source_sha256": "762ca0e66ac8fbf982a2ac1e2722b4a7314302030d55751e2f1ce0a2543d0b5a",
       "status": "local",
-      "updated_at": "2026-12-12T06:12:35+00:00"
+      "updated_at": "2026-12-14T06:37:03+00:00"
     }
   }
 }

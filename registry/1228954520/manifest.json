@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-10T06:11:44+00:00",
+  "last_sync_at": "2026-12-14T06:41:55+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/RedBlightDistrict",
@@ -8,12 +8,12 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1228954520/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1228954520/merged-build-7328551a.source.yml",
       "source_sha256": "97c2590aab69123294ee2fc8f3ca1111e416300670d8edc6f85f814b93f76390",
       "status": "local",
-      "updated_at": "2026-12-10T06:11:44+00:00"
+      "updated_at": "2026-12-14T06:41:55+00:00"
     },
     ".github/workflows/update_database.yml": {
       "binding": "repository",

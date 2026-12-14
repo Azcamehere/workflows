@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-11T06:30:44+00:00",
+  "last_sync_at": "2026-12-14T06:36:37+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/sir-match-a-lot",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-ci.yml": {
       "blockers": [
@@ -18,7 +18,7 @@
       "registry_source": "registry/1308046744/android-ci-3798bddf.source.yml",
       "source_sha256": "07fe9413da999b2f5bb636c26fec1ecefe20dee3bcd60e5129ce0d6e68d17f71",
       "status": "local",
-      "updated_at": "2026-12-11T06:30:36+00:00"
+      "updated_at": "2026-12-14T06:36:32+00:00"
     },
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1308046744/android-github-release-57374b22.source.yml",
       "source_sha256": "8c83b076ae5f68fc1e4309f1b942a30afad2be6f8f5ba6359e2b67b372027322",
       "status": "active",
-      "updated_at": "2026-12-11T06:30:37+00:00"
+      "updated_at": "2026-12-14T06:36:33+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -38,7 +38,7 @@
       "registry_source": "registry/1308046744/android-play-release-900abeb1.source.yml",
       "source_sha256": "068a7a9a72ccdf8fbac63c554b26c020ec65dbe641172660cdcf4c59ec2716e5",
       "status": "active",
-      "updated_at": "2026-12-11T06:30:39+00:00"
+      "updated_at": "2026-12-14T06:36:34+00:00"
     },
     ".github/workflows/android-release-aab.yml": {
       "name": "Build & Publish AAB (Play)",
@@ -116,7 +116,7 @@
       "registry_source": "registry/1308046744/dependency-graph-f230e471.source.yml",
       "source_sha256": "dc1feaeda7154e01e71586f3c81893e9c5eef9398433b96e23638c66371ff91d",
       "status": "local",
-      "updated_at": "2026-12-11T06:30:39+00:00"
+      "updated_at": "2026-12-14T06:36:34+00:00"
     },
     ".github/workflows/deploy-pages.yml": {
       "blockers": [
@@ -127,7 +127,7 @@
       "registry_source": "registry/1308046744/deploy-pages-b6062a76.source.yml",
       "source_sha256": "a6466ca9777ed55af6fb0d4b94d422a5b0cf112d613d412c0fee393906dbc228",
       "status": "local",
-      "updated_at": "2026-12-11T06:30:40+00:00"
+      "updated_at": "2026-12-14T06:36:34+00:00"
     },
     ".github/workflows/deploy-sftp.yml": {
       "binding": "curated",
@@ -147,7 +147,7 @@
       "registry_source": "registry/1308046744/desktop-release-1e558e6c.source.yml",
       "source_sha256": "954da55c4f56dca0fff3cd1e01e7ca2fc3105be9ae6891e72cf005d7af5987f0",
       "status": "active",
-      "updated_at": "2026-12-11T06:30:41+00:00"
+      "updated_at": "2026-12-14T06:36:35+00:00"
     },
     ".github/workflows/jekyll-gh-pages.yml": {
       "name": "Deploy Jekyll with GitHub Pages dependencies preinstalled",
@@ -160,7 +160,7 @@
     ".github/workflows/jules-dispatch.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "🔀 Jules Dispatch",
+      "name": "\ud83d\udd00 Jules Dispatch",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1308046744/jules-dispatch-800d0b01.source.yml",
       "source_sha256": "17c13d04cfa6d1e55af692790eaab5608a1b4b511a1f66e56ec133a8803eb5da",
@@ -170,7 +170,7 @@
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1308046744/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -180,7 +180,7 @@
     ".github/workflows/jules-invoke.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "▶️ Jules Invoke",
+      "name": "\u25b6\ufe0f Jules Invoke",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1308046744/jules-invoke-b23fc002.source.yml",
       "source_sha256": "cb2a978450da9b6dc82f8527a4ff2dbcde9af37e4e88d99e4409f217826572f0",
@@ -188,16 +188,16 @@
       "updated_at": "2026-09-22T17:11:21+00:00"
     },
     ".github/workflows/jules-review.yml": {
-      "name": "🔎 Jules Review",
+      "name": "\ud83d\udd0e Jules Review",
       "registry_source": "registry/1308046744/jules-review-9f7b6ce5.source.yml",
       "source_sha256": "b170093ab22ff75431fb6ea62d3e4ff1a254c5ba7352ee150e59e8dfa4b6f416",
       "status": "library",
-      "updated_at": "2026-12-11T06:30:42+00:00"
+      "updated_at": "2026-12-14T06:36:35+00:00"
     },
     ".github/workflows/jules-scheduled-triage.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-scheduled-triage.yml",
-      "name": "📋 Jules Scheduled Issue Triage",
+      "name": "\ud83d\udccb Jules Scheduled Issue Triage",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1308046744/jules-scheduled-triage-7b36475f.source.yml",
       "source_sha256": "c5795302751261681062afb2384c0a30807517ee87a9246fcc46f874d0b0f7f1",
@@ -205,11 +205,11 @@
       "updated_at": "2026-09-22T17:11:21+00:00"
     },
     ".github/workflows/jules-triage.yml": {
-      "name": "🔀 Jules Triage",
+      "name": "\ud83d\udd00 Jules Triage",
       "registry_source": "registry/1308046744/jules-triage-5c552504.source.yml",
       "source_sha256": "bb9bbb7f43322a405c7b6b9e69af715543747de6c6584641fb977f42f139611c",
       "status": "library",
-      "updated_at": "2026-12-11T06:30:42+00:00"
+      "updated_at": "2026-12-14T06:36:36+00:00"
     },
     ".github/workflows/label.yml": {
       "blockers": [
@@ -219,7 +219,7 @@
       "registry_source": "registry/1308046744/label-04cea97c.source.yml",
       "source_sha256": "9e4ca08e0ce167c9f1ee6c3add108323047fe6af5cecbde30037314360a8c7da",
       "status": "local",
-      "updated_at": "2026-12-11T06:30:43+00:00"
+      "updated_at": "2026-12-14T06:36:36+00:00"
     },
     ".github/workflows/play-publish.yml": {
       "binding": "curated",
@@ -235,11 +235,11 @@
       "blockers": [
         "job 'validate-pr' step 6 uses actions/github-script with runner-repository context"
       ],
-      "name": "📐 Enforce Contribution Guidelines",
+      "name": "\ud83d\udcd0 Enforce Contribution Guidelines",
       "registry_source": "registry/1308046744/pr-contribution-guidelines-review-fc3ba3ac.source.yml",
       "source_sha256": "099c06ba8a518f5a2603d56df44fb52e5652743a1318bb636df5abec8fab1761",
       "status": "local",
-      "updated_at": "2026-12-11T06:30:43+00:00"
+      "updated_at": "2026-12-14T06:36:37+00:00"
     },
     ".github/workflows/static.yml": {
       "name": "Deploy static content to Pages",
