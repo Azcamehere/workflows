@@ -102,15 +102,13 @@
       "updated_at": "2026-12-14T06:47:22+00:00"
     },
     ".github/workflows/static.yml": {
-      "blockers": [
-        "job 'deploy' deploys to the runner repository's github-pages environment",
-        "job 'deploy' step 4 uses repository-bound action 'actions/deploy-pages@v5'"
-      ],
+      "binding": "repository",
       "name": "Deploy static content to Pages",
+      "reason": "Retired: duplicate Pages deploy; jekyll-gh-pages.yml is the repository's only Pages workflow.",
       "registry_source": "registry/1345844890/static-876bb641.source.yml",
       "source_sha256": "8d2cf0a167b2b2b5c1ac7ed44dcf5aafb16c96bfbcddcb93b0e295ae359ee8ea",
-      "status": "local",
-      "updated_at": "2026-12-02T10:06:38+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:44:31+00:00"
     },
     ".github/workflows/vendor-azrienoch.yml": {
       "blockers": [

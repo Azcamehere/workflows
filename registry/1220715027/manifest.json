@@ -248,14 +248,13 @@
       "updated_at": "2026-12-14T07:57:35+00:00"
     },
     ".github/workflows/merged-build.yml": {
-      "blockers": [
-        "job 'build-and-release' step 6 uses actions/github-script with runner-repository context"
-      ],
+      "binding": "repository",
       "name": "PR Verification & Merge Release",
+      "reason": "Retired: duplicate of android-ci.yml (test, build, publish the debug APK); releases are android-github-release / android-play-release.",
       "registry_source": "registry/1220715027/merged-build-7328551a.source.yml",
       "source_sha256": "7decd62604177fe914e6cd5b8fd85fba4e01d88e5ac8f3991399a57dde4a1697",
-      "status": "local",
-      "updated_at": "2026-09-23T21:43:25+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:44:31+00:00"
     },
     ".github/workflows/release-apk.yml": {
       "binding": "curated",

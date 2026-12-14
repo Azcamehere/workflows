@@ -49,14 +49,13 @@
       "updated_at": "2026-09-14T16:03:50+00:00"
     },
     ".github/workflows/android-release-apk.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/android-github-release.yml",
-      "centralized": true,
+      "binding": "repository",
       "name": "Compile and Release APK",
+      "reason": "Retired: duplicate of android-github-release.yml (same central workflow, same manual dispatch).",
       "registry_source": "registry/1135328959/android-release-apk-f927747f.source.yml",
       "source_sha256": "41ccb8c30d393fdc42a44d3b208b179f948ebc44e1c316c4e78b76f627f3bb3c",
-      "status": "active",
-      "updated_at": "2026-12-14T08:02:54+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:44:31+00:00"
     },
     ".github/workflows/android-update-libs.yml": {
       "binding": "curated",
@@ -79,14 +78,13 @@
       "updated_at": "2026-09-22T17:10:28+00:00"
     },
     ".github/workflows/build-and-release.yml": {
-      "blockers": [
-        "job 'build-and-release' step 10 uses actions/github-script with runner-repository context"
-      ],
+      "binding": "repository",
       "name": "Merged Build & Release",
+      "reason": "Retired: duplicate; tests are in android-ci.yml and releases in android-github-release / android-play-release.",
       "registry_source": "registry/1135328959/build-and-release-45f9c346.source.yml",
       "source_sha256": "6d5895fdc82ecc277a0c727284cd813f7a4a7c2399dfb0300b0231ce38203f0e",
-      "status": "local",
-      "updated_at": "2026-10-05T11:19:16+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:44:31+00:00"
     },
     ".github/workflows/clear_cache.yml": {
       "binding": "curated",

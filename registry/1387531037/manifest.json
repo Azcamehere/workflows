@@ -32,14 +32,12 @@
     },
     ".github/workflows/android-release.yml": {
       "binding": "repository",
-      "central_workflow": ".github/workflows/capturetheflag-android-release.yml",
-      "centralized": true,
-      "implementation_sha256": "9de590d71a7880b1ce221aa67fdd458d45e63f82d96fecc3157e773f828c5cfe",
       "name": "Android Release",
+      "reason": "Retired: no-op stub that only echoes; GitHub and Play releases are already bound to android-github-release and android-play-release.",
       "registry_source": "registry/1387531037/android-release-e36f09c9.source.yml",
       "source_sha256": "b34445bad4ec762db141d3264b75a0a42220d30d5a6093a768164411a9f7ed63",
-      "status": "active",
-      "updated_at": "2026-12-14T07:57:15+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:44:31+00:00"
     },
     ".github/workflows/ci.yml": {
       "ci": true,

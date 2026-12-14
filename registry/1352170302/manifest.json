@@ -62,14 +62,12 @@
     },
     ".github/workflows/build.yml": {
       "binding": "repository",
-      "central_workflow": ".github/workflows/convey-web-build.yml",
-      "centralized": true,
-      "implementation_sha256": "67d1c15325360337c3aad2cc695817268fe27c16e4dd567ab219c745303ece54",
       "name": "Build",
+      "reason": "Retired: duplicate of ci.yml (npm ci, build, test); the repository's own CI is the single gate.",
       "registry_source": "registry/1352170302/build-fe77d5d1.source.yml",
       "source_sha256": "53de9910faffdae72dbc8528e840802520f7c80851d8984c0d8c246b01f11a88",
-      "status": "active",
-      "updated_at": "2026-12-14T06:47:40+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:44:31+00:00"
     },
     ".github/workflows/ci.yml": {
       "ci": true,
