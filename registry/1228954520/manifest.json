@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T06:41:55+00:00",
+  "last_sync_at": "2026-12-14T08:06:31+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/RedBlightDistrict",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1228954520/merged-build-7328551a.source.yml",
       "source_sha256": "97c2590aab69123294ee2fc8f3ca1111e416300670d8edc6f85f814b93f76390",
       "status": "local",
-      "updated_at": "2026-12-14T06:41:55+00:00"
+      "updated_at": "2026-12-14T08:06:30+00:00"
     },
     ".github/workflows/update_database.yml": {
       "binding": "repository",
