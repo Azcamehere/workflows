@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T06:45:03+00:00",
+  "last_sync_at": "2026-12-14T07:58:42+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/Damned",
@@ -19,7 +19,7 @@
       "registry_source": "registry/1221749046/deploy-f130ad0d.source.yml",
       "source_sha256": "3ee2c4fb40870f54a313be4eee308a9b1300e6857a05bd1aa14fc61165e89a61",
       "status": "local",
-      "updated_at": "2026-12-14T06:45:03+00:00"
+      "updated_at": "2026-12-14T07:58:42+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
