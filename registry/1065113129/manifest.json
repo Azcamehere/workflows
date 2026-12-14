@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T07:57:54+00:00",
+  "last_sync_at": "2026-12-14T10:15:19+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/Click",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1065113129/android-github-release-57374b22.source.yml",
       "source_sha256": "465d3ade7631f4fa8395951316b1eb88d4a5c0a54313be1068417c3d90b1085c",
       "status": "active",
-      "updated_at": "2026-12-14T07:57:53+00:00"
+      "updated_at": "2026-12-14T10:15:18+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1065113129/android-play-release-900abeb1.source.yml",
       "source_sha256": "02db3644ad2cb6dda28a37c0226802872ce9670073e3be40ac705092a23db6f6",
       "status": "active",
-      "updated_at": "2026-12-14T07:57:54+00:00"
+      "updated_at": "2026-12-14T10:15:19+00:00"
     },
     ".github/workflows/android_ci_jules.yml": {
       "binding": "repository",
@@ -53,7 +53,7 @@
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1065113129/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
