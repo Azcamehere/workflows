@@ -7,7 +7,7 @@ Each file here is the exact text of a workflow a target repository installs so t
 | `otherwise-publish-npm.yml` | `HereLiesAz/otherwise` | `node-package-publish.yml` |
 | `otherwise-publish-pypi.yml` | `HereLiesAz/otherwise` | `python-package-publish.yml` |
 | `otherwise-publish-kotlin.yml` | `HereLiesAz/otherwise` | `maven-package-publish.yml` |
-| `jezail-android-github-release.yml` | `HereLiesAz/jezail` | `android-github-release.yml` |
+| `rifling-android-github-release.yml` | `HereLiesAz/rifling` | `android-github-release.yml` |
 
 Changing a file here changes its hash: update the catalog in the same pull request.
 
@@ -15,6 +15,6 @@ Changing a file here changes its hash: update the catalog in the same pull reque
 
 Builds each directory in the profile's `package_dirs` (dependencies first) with `python -m build`, checks it with `twine check`, and uploads with `--skip-existing` so a retry is safe. Upload uses PyPI trusted publishing only: the run's OIDC identity is exchanged for a short-lived upload token, so no long-lived PyPI token exists. On pypi.org, each project needs a trusted publisher naming this repository, the workflow file `python-package-publish.yml`, and the environment named after the target repository (for `HereLiesAz/otherwise`: `otherwise`). For a project that does not exist yet, register a pending publisher.
 
-## Jezail Android GitHub Release
+## Rifling Android GitHub Release
 
 Manual release trigger only. The existing central Android GitHub Release executor allocates the version, builds :app:assembleRelease with JDK 21 and Android SDK 37, injects signing arguments and publishes the APK using the shared patch-grouped release contract. The target-named central environment must provide KEYSTORE_RAW, KEYSTORE_PASSWORD, KEY_ALIAS and KEY_PASSWORD. Signing credential presence and a successful release have not yet been verified. Install the exact reviewed source in the target only after catalog admission, then run the normal repository sync dry run and real sync.
