@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T06:35:43+00:00",
+  "last_sync_at": "2026-12-14T10:29:20+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/conveyance-h2g2",
@@ -157,7 +157,7 @@
       "registry_source": "registry/1345202913/label-04cea97c.source.yml",
       "source_sha256": "9e4ca08e0ce167c9f1ee6c3add108323047fe6af5cecbde30037314360a8c7da",
       "status": "local",
-      "updated_at": "2026-12-14T06:35:42+00:00"
+      "updated_at": "2026-12-14T10:29:19+00:00"
     },
     ".github/workflows/publish-multiplatform.yml": {
       "binding": "curated",
@@ -167,7 +167,7 @@
       "registry_source": "registry/1345202913/publish-multiplatform-4a41c1a2.source.yml",
       "source_sha256": "998889580873f8e8b9c8a87a9af03e19bcbbed0660d90ec3205e1b2830e3ba5c",
       "status": "active",
-      "updated_at": "2026-12-14T06:35:43+00:00"
+      "updated_at": "2026-12-14T10:29:20+00:00"
     },
     ".github/workflows/static.yml": {
       "name": "Deploy static content to Pages",
