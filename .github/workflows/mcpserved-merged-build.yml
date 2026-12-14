@@ -232,7 +232,7 @@ jobs:
       - name: Allocate shared version
         id: canonical
         if: inputs.target_event_name == 'push' && inputs.target_ref == 'refs/heads/main'
-        uses: HereLiesAz/workflows/.github/actions/version-contract@ce4ab5dcbe24754160f61558f85095e3f5d1093c
+        uses: HereLiesAz/workflows/.github/actions/version-contract@547bbb3dba50a8f794234efd859df2f29f2dd83b
         with:
           target_repository: ${{ inputs.target_repository }}
           target_sha: ${{ inputs.target_sha }}
