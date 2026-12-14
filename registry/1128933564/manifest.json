@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T06:34:13+00:00",
+  "last_sync_at": "2026-12-14T07:59:04+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/Dubious",
@@ -19,7 +19,7 @@
       "registry_source": "registry/1128933564/deploy_frontend-392e2b88.source.yml",
       "source_sha256": "98ea47d03d492ae5d6f9408f386f8517a29dc5d5737e292f8ae547935d2025d6",
       "status": "local",
-      "updated_at": "2026-12-14T06:34:13+00:00"
+      "updated_at": "2026-12-14T07:59:04+00:00"
     },
     ".github/workflows/dub-job.yml": {
       "binding": "repository",
