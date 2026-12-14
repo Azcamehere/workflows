@@ -48,7 +48,6 @@ REPOSITORY_LOCAL_ASSET_WORKFLOW_BLOBS = {
 # Curated, target-aware shared workflows. These are real reusable implementations,
 # not per-repository compiled copies.
 CATALOG_PATH_OVERRIDES = {
-    ".github/workflows/jules-dispatch.yml": ".github/workflows/jules-dispatch.yml",
     ".github/workflows/jules-glee.yml": ".github/workflows/jules-glee.yml",
     ".github/workflows/backup.yml": ".github/workflows/context-backup.yml",
     ".github/workflows/clear_cache.yml": ".github/workflows/clear-cache.yml",

@@ -11,14 +11,13 @@
   "worker_url_configured": true,
   "workflows": {
     ".github/workflows/assign-jules.yml": {
-      "blockers": [
-        "job 'jules-issue-handler' step 1 uses repository-bound action 'google-labs-code/jules-invoke@v1'"
-      ],
+      "binding": "repository",
       "name": "Assign Jules to Issues",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/962304765/assign-jules-1e80757f.source.yml",
       "source_sha256": "3037744580394b3f582bc3f39e94d76de6c71557fb98c1fb0445ff707b600a75",
-      "status": "local",
-      "updated_at": "2026-12-14T07:56:52+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/backup.yml": {
       "binding": "curated",

@@ -39,21 +39,22 @@
       "updated_at": "2026-09-14T16:03:50+00:00"
     },
     ".github/workflows/antigravity-dispatch.yml": {
-      "blockers": [
-        "job 'triage' is depended on downstream and expands to 2 jobs; only single-job dependency aliasing is supported"
-      ],
+      "binding": "repository",
       "name": "🔀 Antigravity Dispatch",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1085343418/antigravity-dispatch-1d3b5794.source.yml",
       "source_sha256": "95615eecae00fc4f93cca92b614f23f17c5435535961a1cd48962062790b4d84",
-      "status": "local",
-      "updated_at": "2026-12-01T08:03:11+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/antigravity-invoke.yml": {
+      "binding": "repository",
       "name": "▶️ Antigravity Invoke",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1085343418/antigravity-invoke-68995e5d.source.yml",
       "source_sha256": "74193a4d53acf24ca474287aa9640db61e9e7b7f500b98996978c1be6393d207",
-      "status": "library",
-      "updated_at": "2026-12-01T08:03:11+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/antigravity-issue-handler.yml": {
       "name": "Antigravity Issue Handler",
@@ -64,30 +65,31 @@
       "updated_at": "2026-09-14T16:03:50+00:00"
     },
     ".github/workflows/antigravity-review.yml": {
+      "binding": "repository",
       "name": "🔎 Antigravity Review",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1085343418/antigravity-review-aa31df84.source.yml",
       "source_sha256": "a3c6b34fdfb5a0ff707ac7cc7d7fd8edb44ea09c8e16c0827a575096212b710d",
-      "status": "library",
-      "updated_at": "2026-12-01T08:03:11+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/antigravity-scheduled-triage.yml": {
-      "blockers": [
-        "job 'label' step 2 uses actions/github-script with runner-repository context",
-        "job 'triage' step 3 uses actions/github-script with runner-repository context",
-        "job 'triage' step 4 uses actions/github-script with runner-repository context"
-      ],
+      "binding": "repository",
       "name": "📋 Antigravity Scheduled Issue Triage",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1085343418/antigravity-scheduled-triage-a345106b.source.yml",
       "source_sha256": "ad15fd81e9477bb78bf96b54d2ff07a4f782ebfe2d195c8c1ff109fc78ef6600",
-      "status": "local",
-      "updated_at": "2026-12-01T08:03:12+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/antigravity-triage.yml": {
+      "binding": "repository",
       "name": "🔀 Antigravity Triage",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1085343418/antigravity-triage-9953fc0b.source.yml",
       "source_sha256": "fab40bdb4fcbca80ca1b64a950a285a5d17e38d10f9f154afd66e3fce912f9cd",
-      "status": "library",
-      "updated_at": "2026-12-01T08:03:12+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/backup.yml": {
       "binding": "curated",

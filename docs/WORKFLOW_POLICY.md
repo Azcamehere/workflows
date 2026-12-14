@@ -56,7 +56,7 @@ Release workflows are subject to the same centralization rule as build/test work
 
 When a project uses `MAJOR.MINOR.PATCH.BUILD` versions:
 
-- use `.github/actions/four-part-version` for BUILD derivation;
+- allocate the BUILD number through the canonical version contract (`.github/actions/version-contract`; Android also uses `.github/actions/android-version`). `.github/actions/four-part-version` only formats a version from a checked-in baseline and a caller-supplied build number; it is not the allocator;
 - use `.github/actions/patch-grouped-release` for Git tags and GitHub Release publication;
 - keep exact four-part tags immutable;
 - group build artifacts under the three-part patch Release (`MAJOR.MINOR.PATCH`);

@@ -22,25 +22,21 @@
     },
     ".github/workflows/release.yml": {
       "binding": "repository",
-      "central_workflow": ".github/workflows/azphalt-whisper-release.yml",
-      "centralized": true,
-      "implementation_sha256": "f8d7127d34b30c16b935ac6e865734edb7b0ed6718287284ae1e0e1c734a87d8",
       "name": "release",
+      "reason": "Retired: azphalt-whisper workflows are removed. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1305373490/release-16911b98.source.yml",
       "source_sha256": "fc946029efec82017cc08ca2a930e3a83db228b23f47637a5b5ee42e5b9c1085",
-      "status": "active",
-      "updated_at": "2026-12-14T06:35:31+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/sign-azp.yml": {
       "binding": "repository",
-      "central_workflow": ".github/workflows/azphalt-whisper-sign-azp.yml",
-      "centralized": true,
-      "implementation_sha256": "51b9deb17dbaf5deacad43892bc896d31f68bf7c268bdc9ee0df83c61ba4cdb2",
       "name": "sign-azp",
+      "reason": "Retired: azphalt-whisper workflows are removed. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1305373490/sign-azp-fcd21605.source.yml",
       "source_sha256": "53a30fc588220b48e074b00664131f24db2c18eacab7d37325b292fe6afad994",
-      "status": "active",
-      "updated_at": "2026-12-14T06:35:31+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     }
   }
 }

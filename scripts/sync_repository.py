@@ -499,41 +499,6 @@ def _compact_event_script(source_path: str, source_text: str) -> str | None:
     }
   }
 }'''
-    elif source_path == ".github/workflows/jules-dispatch.yml":
-        jq_filter = r'''{
-  action,
-  number,
-  pull_request: (if .pull_request then {
-    number: .pull_request.number,
-    title: (.pull_request.title // ""),
-    body: (.pull_request.body // ""),
-    base: {ref: .pull_request.base.ref, sha: .pull_request.base.sha},
-    head: {
-      ref: .pull_request.head.ref,
-      sha: .pull_request.head.sha,
-      repo: {
-        full_name: .pull_request.head.repo.full_name,
-        fork: (.pull_request.head.repo.fork // false)
-      }
-    }
-  } else null end),
-  issue: (if .issue then {
-    number: .issue.number,
-    title: (.issue.title // ""),
-    body: (.issue.body // ""),
-    pull_request: (if .issue.pull_request then {url: (.issue.pull_request.url // "")} else null end)
-  } else null end),
-  comment: (if .comment then {
-    body: (.comment.body // ""),
-    author_association: (.comment.author_association // ""),
-    user: {type: (.comment.user.type // ""), login: (.comment.user.login // "")}
-  } else null end),
-  review: (if .review then {
-    body: (.review.body // ""),
-    author_association: (.review.author_association // ""),
-    user: {type: (.review.user.type // ""), login: (.review.user.login // "")}
-  } else null end)
-}'''
     else:
         if _source_uses_event_payload(source_text):
             return None
@@ -546,7 +511,6 @@ def _compact_event_script(source_path: str, source_text: str) -> str | None:
 def build_proxy(source_text: str, source_path: str, source_hash: str, workflow_name: str) -> str:
     proxy = _base_build_proxy(source_text, source_path, source_hash, workflow_name)
     compact_script = _compact_event_script(source_path, source_text)
-    needs_jules_gate = source_path == ".github/workflows/jules-dispatch.yml"
 
     header, doc = _proxy_doc(proxy)
     doc["name"] = workflow_name
@@ -555,12 +519,6 @@ def build_proxy(source_text: str, source_path: str, source_hash: str, workflow_n
     if not isinstance(job, dict):
         raise ValueError("generated proxy is missing central-dispatch")
     job["name"] = "Dispatch"
-
-    if needs_jules_gate:
-        on_value = doc.get("on")
-        if isinstance(on_value, dict):
-            on_value.pop("pull_request", None)
-        job["if"] = "${{ github.event_name == 'issues' || (github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '@jules')) || (github.event_name == 'pull_request_review_comment' && startsWith(github.event.comment.body, '@jules')) || (github.event_name == 'pull_request_review' && startsWith(github.event.review.body, '@jules')) }}"
 
     if compact_script is not None:
         steps = job.get("steps") or []
@@ -869,16 +827,6 @@ REPOSITORY_REVIEWED_WORKFLOW_BLOBS = {
     },
     "hereliesaz/conveyance-bacterium": {
         ".github/workflows/ci.yml": "8b32d6357f4b1c826d7f9bcea208df7ea29b7a86",
-    },
-    # Installed by The Aive: runs the OpenCode agent on an Aive-dispatched task, isolated from the
-    # runner's token, and reports through a check run and an aive-result artifact.
-    "hereliesaz/hahapewpew": {
-        ".github/workflows/aive-opencode-agent.yml": "b76393356024a256154ca5f62db211d3d56b7126",
-    },
-    # The Aive's own copy of the workflow it installs elsewhere (dispatch-only; nothing in the
-    # Aive repository runs it).
-    "hereliesaz/aive": {
-        ".github/workflows/aive-opencode-agent.yml": "25fabfbfff15e3f777a7886691deaa27911dba06",
     },
 }
 

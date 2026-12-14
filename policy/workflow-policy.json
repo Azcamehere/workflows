@@ -37,7 +37,6 @@
     ".github/workflows/cancel-runs.yml",
     ".github/workflows/ci-validation.yml",
     ".github/workflows/clear-cache.yml",
-    ".github/workflows/click-android-ci-jules.yml",
     ".github/workflows/click-web-ci-pages.yml",
     ".github/workflows/codeql-scan.yml",
     ".github/workflows/context-backup.yml",
@@ -63,10 +62,7 @@
     ".github/workflows/hg2gui-merged-build.yml",
     ".github/workflows/issue-summary.yml",
     ".github/workflows/kaggle-session-diagnostics.yml",
-    ".github/workflows/jules-auto-assign.yml",
-    ".github/workflows/jules-dispatch.yml",
     ".github/workflows/jules-glee.yml",
-    ".github/workflows/jules-scheduled-triage.yml",
     ".github/workflows/lefauxpass-azure-staticwebapp.yml",
     ".github/workflows/maven-package-publish.yml",
     ".github/workflows/morphont-release-request.yml",
@@ -172,9 +168,6 @@
     },
     "HF_TOKEN": {
       "purpose": "Authenticates model and Space operations against Hugging Face."
-    },
-    "JULES_API_KEY": {
-      "purpose": "Authenticates Jules API requests for code and repository automation."
     },
     "KEY_ALIAS": {
       "purpose": "Selects the signing key entry inside an Android keystore."

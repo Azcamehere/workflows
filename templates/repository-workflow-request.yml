@@ -14,9 +14,7 @@
 #   ci-validation              build/test/validation
 #   codeql-scan               CodeQL security scan
 #   issue-summary             issue summarization
-#   jules-dispatch            Jules request dispatch
 #   jules-glee                Keyless PR Glee audit
-#   jules-auto-assign         Jules issue assignment
 #   context-backup            repository context backup
 #   clear-cache               cache cleanup
 #   research-corpus-acquisition manually run a bounded, repository-provided data-acquisition script; uploads derived data only

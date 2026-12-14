@@ -262,9 +262,6 @@ jobs:
       - name: Regression-test scheduled routing isolation and write retries
         run: python scripts/test_schedule_isolation.py
 
-      - name: Regression-test the Jules dispatch author gate
-        run: python scripts/test_jules_dispatch_gate.py
-
       - name: Regression-test the Android mapping resolver
         run: python scripts/test_resolve_android_mapping.py
 

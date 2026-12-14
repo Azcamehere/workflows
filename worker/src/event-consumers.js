@@ -549,8 +549,7 @@ export const EVENT_CONSUMERS = {
   "1223020502": {
     "repository": "HereLiesAz/hahapewpew",
     "events": [
-      "push",
-      "workflow_dispatch"
+      "push"
     ],
     "ci": [
       {
@@ -1343,9 +1342,7 @@ export const EVENT_CONSUMERS = {
   "1305373490": {
     "repository": "HereLiesAz/azphalt-whisper",
     "events": [
-      "push",
-      "release",
-      "workflow_dispatch"
+      "push"
     ]
   },
   "1305373521": {

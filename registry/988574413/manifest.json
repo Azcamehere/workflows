@@ -190,21 +190,22 @@
       "updated_at": "2026-09-22T12:22:34+00:00"
     },
     ".github/workflows/jules-issue-handler.yml": {
-      "blockers": [
-        "job 'handle_issue' step 1 uses repository-bound action 'google-labs-code/jules-invoke@main'"
-      ],
+      "binding": "repository",
       "name": "Jules Issue Handler",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/988574413/jules-issue-handler-f9e1d4df.source.yml",
       "source_sha256": "2c5fd563a4abdd324eb79afa3b3a757a56d9e3cb98d8d369a68e41f229ace586",
-      "status": "local",
-      "updated_at": "2026-12-14T07:58:23+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/jules-review.yml": {
+      "binding": "repository",
       "name": "🔎 Jules Review",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/988574413/jules-review-9f7b6ce5.source.yml",
       "source_sha256": "b170093ab22ff75431fb6ea62d3e4ff1a254c5ba7352ee150e59e8dfa4b6f416",
-      "status": "library",
-      "updated_at": "2026-12-14T07:58:23+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/jules-scheduled-triage.yml": {
       "binding": "curated",
@@ -217,21 +218,22 @@
       "updated_at": "2026-09-22T12:22:34+00:00"
     },
     ".github/workflows/jules-security-fixer.yml": {
-      "blockers": [
-        "job 'fix_security_alert' step 1 uses repository-bound action 'google-labs-code/jules-action@main'"
-      ],
+      "binding": "repository",
       "name": "Jules Security Fixer",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/988574413/jules-security-fixer-b6efeb4d.source.yml",
       "source_sha256": "d17776d3d42b4d336079518dc9d2b0cddb0ee796bfc74f214acd987b4ec100c8",
-      "status": "local",
-      "updated_at": "2026-12-14T07:58:23+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/jules-triage.yml": {
+      "binding": "repository",
       "name": "🔀 Jules Triage",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/988574413/jules-triage-5c552504.source.yml",
       "source_sha256": "bb9bbb7f43322a405c7b6b9e69af715543747de6c6584641fb977f42f139611c",
-      "status": "library",
-      "updated_at": "2026-12-14T07:58:24+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/label.yml": {
       "blockers": [

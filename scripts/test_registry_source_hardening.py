@@ -84,22 +84,6 @@ class CentralSignAzpWorkflow(unittest.TestCase):
             self.assertIn(needle, self.run)
 
 
-class WhisperRelease(unittest.TestCase):
-    """D4 and D6 for the azphalt-whisper release source."""
-
-    text = read("registry/1305373490/release-16911b98.source.yml")
-
-    def test_missing_signing_key_fails(self):
-        self.assertRegex(self.text, r'AZP_PRIVATE_KEY[^\n]*; exit 1; fi')
-        self.assertNotRegex(self.text, r'AZP_PRIVATE_KEY not set[^\n]*exit 0')
-
-    def test_release_action_is_pinned_like_its_siblings(self):
-        self.assertIn(PINNED_RELEASE_ACTION, self.text)
-        self.assertNotRegex(self.text, r"action-gh-release@v\d")
-        for sibling in (".github/workflows/azp-package-release.yml", ".github/workflows/azp-model-release.yml"):
-            self.assertIn(PINNED_RELEASE_ACTION, read(sibling), sibling)
-
-
 class LiveRuntimeVerification(unittest.TestCase):
     """D7: the Ollama install is a pinned, checksum-verified tarball, never curl | sh."""
 
@@ -179,24 +163,6 @@ class AzphaltRegistrySync(unittest.TestCase):
         self.assertNotRegex(self.text, r"git diff[^\n]*\|\s*grep[^\n]*no lockfile field changes")
 
 
-class AiveAgent(unittest.TestCase):
-    """D13: the .git/config restore refuses a symlinked .git and never writes through a link."""
-
-    def test_both_copies(self):
-        paths = registry_glob("aive-opencode-agent-*.source.yml")
-        self.assertEqual(len(paths), 2)
-        for path in paths:
-            text = read(path)
-            self.assertNotRegex(text, r'copyFileSync\(gitConfigSnapshot,\s*path\.join\(workspace,\s*"\.git"')
-            restore = text.index("fs.copyFileSync(gitConfigSnapshot, gitConfigPath, fs.constants.COPYFILE_EXCL)")
-            lstat = text.index("fs.lstatSync(gitDir).isDirectory()")
-            remove = text.index("fs.rmSync(gitConfigPath, { force: true })")
-            self.assertLess(lstat, remove, path)
-            self.assertLess(remove, restore, path)
-            # The only other copy reads .git/config into the runner temp snapshot before the agent runs.
-            self.assertEqual(text.count("copyFileSync("), 2, path)
-
-
 class ManifestHashes(unittest.TestCase):
     """An edited source must carry its new hash in the manifest and in the semantic catalog."""
 
@@ -220,7 +186,7 @@ class ManifestHashes(unittest.TestCase):
         self.assertIn(rule["canonical_hash"], rule["source_hashes"])
         hashes = {hashlib.sha256((ROOT / p).read_bytes()).hexdigest()
                   for p in registry_glob("sign-azp-*.source.yml")
-                  if "1305373490" not in p}  # azphalt-whisper keeps its own repository binding
+                  if "1305373490" not in p}  # retired azphalt-whisper source is kept only as history
         self.assertEqual(len(hashes), 2)
         for digest in hashes:
             self.assertEqual(semantic_override_for_source(digest), ".github/workflows/azp-sign-release.yml")

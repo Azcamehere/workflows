@@ -151,15 +151,9 @@ def effects_for(text: str, uses: list[str], name: str, path: str) -> set[str]:
     if has("wasmjsbrowserdistribution", "wasm distribution"):
         effects.add("wasm-build")
 
-    # Glee is the keyless PR audit; Jules workflows remain separate behaviors.
+    # Glee is the keyless PR audit.
     if has("glee audit", "jules-glee"):
         effects.add("glee-audit")
-    if has("jules auto-merge", "jules-auto-merge"):
-        effects.add("jules-auto-merge")
-    if has("jules agent", "jules-agent"):
-        effects.add("jules-agent")
-    if has("jules dispatch", "jules-dispatch"):
-        effects.add("jules-dispatch")
 
     return effects
 
@@ -175,17 +169,6 @@ def purpose_for(effects: set[str], name: str, path: str) -> str:
     # semantic intent even when execution must remain local because an action is
     # coupled to the runner repository or the workflow is genuinely project-specific.
     reviewed_hints = (
-        ("jules scheduled issue triage", "jules-issue-triage"),
-        ("jules invoke", "jules-task-dispatch"),
-        ("jules security fixer", "jules-security-remediation"),
-        ("assign jules to issues", "jules-issue-automation"),
-        ("jules issue handler", "jules-issue-automation"),
-        ("jules branch pr handler", "jules-branch-automation"),
-        ("jules branch handler", "jules-branch-automation"),
-        ("antigravity scheduled issue triage", "antigravity-issue-triage"),
-        ("antigravity dispatch", "antigravity-task-dispatch"),
-        ("gemini scheduled issue triage", "gemini-issue-triage"),
-        ("gemini dispatch", "gemini-task-dispatch"),
         ("enforce contribution guidelines", "contribution-guideline-review"),
         ("dependency submission", "dependency-graph-submission"),
         ("dependency graph", "dependency-graph-submission"),
@@ -241,12 +224,6 @@ def purpose_for(effects: set[str], name: str, path: str) -> str:
         return "azp-model-release"
     if "glee-audit" in effects:
         return "pull-request-audit"
-    if "jules-auto-merge" in effects:
-        return "jules-branch-auto-merge"
-    if "jules-agent" in effects:
-        return "jules-agent"
-    if "jules-dispatch" in effects:
-        return "jules-task-dispatch"
     if "stale-maintenance" in effects:
         return "stale-issue-maintenance"
     if "docs-wiki-publish" in effects:

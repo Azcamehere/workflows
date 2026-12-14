@@ -232,7 +232,7 @@ jobs:
       - name: Allocate shared version
         id: canonical
         if: inputs.target_event_name == 'push' && inputs.target_ref == 'refs/heads/main'
-        uses: HereLiesAz/workflows/.github/actions/version-contract@547bbb3dba50a8f794234efd859df2f29f2dd83b
+        uses: HereLiesAz/workflows/.github/actions/version-contract@ce4ab5dcbe24754160f61558f85095e3f5d1093c
         with:
           target_repository: ${{ inputs.target_repository }}
           target_sha: ${{ inputs.target_sha }}
@@ -287,7 +287,7 @@ jobs:
         run: "set -euo pipefail\nVERSION_NAME=\"${{ steps.canonical.outputs.version }}\"\n[[ \"$VERSION_NAME\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$ ]] || exit 1\n\n# Dynamic App Name from settings.gradle\nif [ -f \"settings.gradle.kts\" ]; then\n   APP_NAME=$(grep 'rootProject.name' settings.gradle.kts | sed -E \"s/.*=.*[\\\"'](.*)[\\\"']/\\1/\")\nelif [ -f \"settings.gradle\" ]; then\n   APP_NAME=$(grep 'rootProject.name' settings.gradle | sed -E \"s/.*=.*[\\\"'](.*)[\\\"']/\\1/\")\nelse\n   APP_NAME=\"App\"\nfi\n\n# Only the github flavor is published here. playstore has its own dedicated\n# publish path (release-aab.yml → Play tracks) — putting its debug APK on a\n# GitHub release too was redundant: nobody sideloading from GitHub wants the\n# Shizuku-only build, and Play is the only real distribution channel for it.\nGITHUB_APK_ORIGINAL=$(find app/build/outputs/apk/github/debug -name \"MCPserved-githubDebug-$VERSION_NAME.apk\" -print -quit)\n\nif [ -z \"$GITHUB_APK_ORIGINAL\" ]; then\n   echo \"Error: expected a github flavor APK, found none\"\n   exit 1\nfi\n\nGITHUB_TARGET_NAME=\"${APP_NAME}-${VERSION_NAME}-github-debug.apk\"\n\n# Rename for release\nmv \"$GITHUB_APK_ORIGINAL\" \"$GITHUB_TARGET_NAME\"\n\nmkdir -p release-assets\nmv \"$GITHUB_TARGET_NAME\" release-assets/\n\n# Package Build Tools (Optional)\nmkdir -p build_tools_package/tools build_tools_package/native\n[ -d \"app/src/main/assets/tools\" ] && cp -r app/src/main/assets/tools/* build_tools_package/tools/ || true\n[ -d \"app/src/main/jniLibs/arm64-v8a\" ] && cp -r app/src/main/jniLibs/arm64-v8a/* build_tools_package/native/ || true\ncd build_tools_package && zip -r \"../release-assets/build-tools-$VERSION_NAME.zip\" . && cd ..\n"
       - name: Publish versioned Android release
         if: success() && inputs.target_event_name == 'push' && inputs.target_ref == 'refs/heads/main'
-        uses: HereLiesAz/workflows/.github/actions/patch-grouped-release@182c1c52f82f8f992a617c4bdf82a6a321f2f238
+        uses: HereLiesAz/workflows/.github/actions/patch-grouped-release@175e2d6e1d7c3a6ac8ab2c1bca98cd0611a8a5ef
         with:
           github-token: ${{ secrets.GH_TOKEN }}
           target-repository: ${{ inputs.target_repository }}

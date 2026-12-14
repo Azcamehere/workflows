@@ -243,22 +243,6 @@ SEMANTIC_WORKFLOWS: Final[dict[str, dict[str, object]]] = {
             "d1844a01e1857f3511fc8aa6bf0f90a668d82829dbe34e58111beabfaa0bb106",
         },
     },
-    ".github/workflows/jules-scheduled-triage.yml": {
-        "name": "Jules Scheduled Issue Triage",
-        "canonical_hash": "c5795302751261681062afb2384c0a30807517ee87a9246fcc46f874d0b0f7f1",
-        "source_hashes": {
-            "c5795302751261681062afb2384c0a30807517ee87a9246fcc46f874d0b0f7f1",
-            "417422c330b5c2c0b37ef35eb18ec3c5424671bffa96288d868e69202fef8327",
-            "fa0ee2978160f94d866bd050b5767781c50ea823bba21275e02e08d066ef650c",
-        },
-    },
-    ".github/workflows/jules-auto-assign.yml": {
-        "name": "Jules Auto-Assign",
-        "canonical_hash": "fda0a6aea5ac252f58143d670f738385e7a3579048921db468cca6b4c673ea2f",
-        "source_hashes": {
-            "fda0a6aea5ac252f58143d670f738385e7a3579048921db468cca6b4c673ea2f",
-        },
-    },
     ".github/workflows/ci-validation.yml": {
         "name": "CI Validation",
         "canonical_hash": "5fe909668facbf1604c5b7b3b84ba42ecff633f5ed2a52a4ba54180d8a0053d0",
@@ -1043,7 +1027,6 @@ PURPOSE_PROFILES: Final[dict[str, dict[str, object]]] = {
 }
 
 GENERAL_CURATED_NAMES: Final[dict[str, str]] = {
-    ".github/workflows/jules-dispatch.yml": "Jules Dispatch",
     ".github/workflows/jules-glee.yml": "Glee Audit",
     ".github/workflows/context-backup.yml": "Context Backup",
     ".github/workflows/clear-cache.yml": "Clear Gradle Cache",
@@ -1053,7 +1036,6 @@ GENERAL_CURATED_NAMES: Final[dict[str, str]] = {
 # repository-specific executor.
 CURATED_SOURCE_OVERRIDES: Final[dict[str, str]] = {
     "511f95a3edaf45d4d2f50b83a2e345eda49ef43d4ad4e9194f60af7cf7591d9a": ".github/workflows/clear-cache.yml",
-    "cb2a978450da9b6dc82f8527a4ff2dbcde9af37e4e88d99e4409f217826572f0": ".github/workflows/jules-dispatch.yml",
 }
 
 # These were inspected individually. They are not alternate implementations of

@@ -31,46 +31,49 @@
       "updated_at": "2026-12-14T08:03:11+00:00"
     },
     ".github/workflows/gemini-dispatch.yml": {
-      "blockers": [
-        "job 'triage' is depended on downstream and expands to 2 jobs; only single-job dependency aliasing is supported"
-      ],
+      "binding": "repository",
       "name": "🔀 Gemini Dispatch",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1305527054/gemini-dispatch-b7ca9237.source.yml",
       "source_sha256": "4c38ed6b02e5f5bc72753cb18d920011e2e9e8438493ea097ee0ba2fac2b2849",
-      "status": "local",
-      "updated_at": "2026-12-14T08:03:12+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/gemini-invoke.yml": {
+      "binding": "repository",
       "name": "▶️ Gemini Invoke",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1305527054/gemini-invoke-12affba2.source.yml",
       "source_sha256": "c21e588226cec70d980add0e63e1bc007df8f791577d69644cea2769a0d27fa9",
-      "status": "library",
-      "updated_at": "2026-12-14T08:03:12+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/gemini-review.yml": {
+      "binding": "repository",
       "name": "🔎 Gemini Review",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1305527054/gemini-review-a68afd01.source.yml",
       "source_sha256": "3482c0c4d0e17b83448f21d257ce29abbff303ea5e857f4c10ee86b41cd43f16",
-      "status": "library",
-      "updated_at": "2026-12-14T08:03:12+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/gemini-scheduled-triage.yml": {
-      "blockers": [
-        "job 'label' step 2 uses actions/github-script with runner-repository context",
-        "job 'triage' step 1 uses actions/github-script with runner-repository context"
-      ],
+      "binding": "repository",
       "name": "📋 Gemini Scheduled Issue Triage",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1305527054/gemini-scheduled-triage-cdff38b9.source.yml",
       "source_sha256": "fac76700bc6cb65a2d40b6ea1e15e8144333d45f7c397da249450d14923e35fc",
-      "status": "local",
-      "updated_at": "2026-12-14T08:03:12+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/gemini-triage.yml": {
+      "binding": "repository",
       "name": "🔀 Gemini Triage",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1305527054/gemini-triage-734cf9ba.source.yml",
       "source_sha256": "b73f1e140292f5c3f281db83ee6e68d8d139908851ef18c02edcb3c7b498dfba",
-      "status": "library",
-      "updated_at": "2026-12-14T08:03:13+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
@@ -89,7 +92,7 @@
       "implementation_sha256": "32c2b02e2bc5e87356147722913da364789a8a2e74422648d2ac0bfd8f3898e6",
       "name": "Merged Build & Release",
       "registry_source": "registry/1305527054/merged-build-7328551a.source.yml",
-      "source_sha256": "526ec787e5c6c36ef3d02306e73c9726f2447546e9944ffedd78664595389edd",
+      "source_sha256": "9be0cc4439f80e548b13d25c8a862b50755354bd87819a0f1df9e35d0c4fa4ec",
       "status": "active",
       "updated_at": "2026-12-14T08:03:14+00:00"
     },

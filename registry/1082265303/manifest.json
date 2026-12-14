@@ -41,24 +41,22 @@
       "updated_at": "2026-09-22T12:20:38+00:00"
     },
     ".github/workflows/jules-agent.yml": {
-      "blockers": [
-        "job 'jules-triage' step 2 uses repository-bound action 'google-labs-code/jules-invoke@v1'"
-      ],
+      "binding": "repository",
       "name": "Jules Agent",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1082265303/jules-agent-e0063890.source.yml",
       "source_sha256": "c70af099487391978aefb76ce818520a944c13219a2b3e7693014b8b17156f5c",
-      "status": "local",
-      "updated_at": "2026-12-14T06:48:16+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/jules-auto-merge.yml": {
-      "blockers": [
-        "job 'jules-branch-manager' step 2 uses repository-bound action 'google-labs-code/jules-invoke@v1'"
-      ],
+      "binding": "repository",
       "name": "Jules Auto-Merge Branch",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1082265303/jules-auto-merge-9008b8c6.source.yml",
       "source_sha256": "782286d4c59457bc50331f9f0b9c8fc4898f0328b28eb4f945ed3d0e469003d3",
-      "status": "local",
-      "updated_at": "2026-12-14T06:48:16+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
@@ -71,14 +69,13 @@
       "updated_at": "2026-09-22T12:20:38+00:00"
     },
     ".github/workflows/jules-issue-handler.yml": {
-      "blockers": [
-        "job 'handle-issue' step 1 uses repository-bound action 'google-labs-code/jules-invoke@v1'"
-      ],
+      "binding": "repository",
       "name": "Jules Issue Handler",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1082265303/jules-issue-handler-f9e1d4df.source.yml",
       "source_sha256": "054b614a9d2ee730100b644a3c9dcd350c2e39999ff33cb3d676287d1dcde3c1",
-      "status": "local",
-      "updated_at": "2026-12-14T06:48:17+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/label.yml": {
       "blockers": [

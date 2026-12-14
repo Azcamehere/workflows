@@ -18,7 +18,6 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github" / "workflows"
 REGISTRY = ROOT / "registry"
 CURATED = {
-    ".github/workflows/jules-dispatch.yml",
     ".github/workflows/jules-glee.yml",
     ".github/workflows/context-backup.yml",
     ".github/workflows/clear-cache.yml",

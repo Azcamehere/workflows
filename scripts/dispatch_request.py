@@ -599,13 +599,6 @@ def _dispatch_entry(
                 "source_workflow": source_path,
             }
 
-    if source_path == ".github/workflows/jules-dispatch.yml" and effective_event_name == "pull_request":
-        return {
-            "status": "ignored",
-            "reason": "automatic pull-request auditing belongs to the comment-only Glee workflow",
-            "source_workflow": source_path,
-        }
-
     if effective_event_name in {"pull_request", "pull_request_target"}:
         if _untrusted_pull_request_head(event, repository):
             return {

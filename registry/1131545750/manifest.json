@@ -82,14 +82,13 @@
       "updated_at": "2026-12-14T07:56:25+00:00"
     },
     ".github/workflows/jules-branch-handler.yml": {
-      "blockers": [
-        "job 'manage_branch' step 1 uses repository-bound action 'google-labs-code/jules-action@v1.0.0'"
-      ],
+      "binding": "repository",
       "name": "Jules Branch Handler",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1131545750/jules-branch-handler-00af785c.source.yml",
       "source_sha256": "4308e844362c941be366bd600b242f0321e5d8acd4f456d67469e2259aae2132",
-      "status": "local",
-      "updated_at": "2026-12-14T07:56:26+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
@@ -102,14 +101,13 @@
       "updated_at": "2026-09-22T17:04:42+00:00"
     },
     ".github/workflows/jules-issue-handler.yml": {
-      "blockers": [
-        "job 'handle_issue' step 1 uses repository-bound action 'google-labs-code/jules-action@v1.0.0'"
-      ],
+      "binding": "repository",
       "name": "Jules Issue Handler",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1131545750/jules-issue-handler-f9e1d4df.source.yml",
       "source_sha256": "1e31e1b503805c4a24cf2942a4d7c157a0e272ebca4153699560bcb72c811162",
-      "status": "local",
-      "updated_at": "2026-12-14T07:56:26+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/nag.yml": {
       "blockers": [

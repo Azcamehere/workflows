@@ -129,39 +129,40 @@
       "updated_at": "2026-09-22T17:10:28+00:00"
     },
     ".github/workflows/gemini-dispatch.yml": {
-      "blockers": [
-        "GET https://api.github.com/repos/HereLiesAz/LogKitty/contents/.github/workflows/gemini-review.yml?ref=main -> 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
-      ],
+      "binding": "repository",
       "name": "🔀 Gemini Dispatch",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1135328959/gemini-dispatch-b7ca9237.source.yml",
       "source_sha256": "cc6422e7a0d545dd8e23089e878e93d5c6780dc9a82c376d8fc3b1493493e8e3",
-      "status": "local",
-      "updated_at": "2026-12-14T08:02:54+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/gemini-invoke.yml": {
+      "binding": "repository",
       "name": "▶️ Gemini Invoke",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1135328959/gemini-invoke-12affba2.source.yml",
       "source_sha256": "49dcbe52f717eb898675f52bea8785a6530a84be831e80a29f27632b2e6eb065",
-      "status": "library",
-      "updated_at": "2026-12-14T08:02:54+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/gemini-scheduled-triage.yml": {
-      "blockers": [
-        "job 'label' step 2 uses actions/github-script with runner-repository context",
-        "job 'triage' step 1 uses actions/github-script with runner-repository context"
-      ],
+      "binding": "repository",
       "name": "📋 Gemini Scheduled Issue Triage",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1135328959/gemini-scheduled-triage-cdff38b9.source.yml",
       "source_sha256": "e6e3081487323a13ea0cf1e6bbacfbdd94f1b6f3538a8ca2e6b436f8f6f64d14",
-      "status": "local",
-      "updated_at": "2026-12-14T08:02:55+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/gemini-triage.yml": {
+      "binding": "repository",
       "name": "🔀 Gemini Triage",
+      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1135328959/gemini-triage-734cf9ba.source.yml",
       "source_sha256": "4c4bbc1e03a290aee471b5350bbf8d579406c265433021b7c309f3deed3a365a",
-      "status": "library",
-      "updated_at": "2026-12-14T08:02:55+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/jekyll-gh-pages.yml": {
       "blockers": [
@@ -205,22 +206,22 @@
       "updated_at": "2026-09-22T17:10:28+00:00"
     },
     ".github/workflows/jules-issue-handler.yml": {
-      "blockers": [
-        "job 'handle-issue' step 1 uses actions/github-script with runner-repository context",
-        "job 'handle-issue' step 2 uses repository-bound action 'google-labs-code/jules-invoke@v1'"
-      ],
+      "binding": "repository",
       "name": "Jules Issue Handler",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1135328959/jules-issue-handler-f9e1d4df.source.yml",
       "source_sha256": "8d504258fe040887be20c9132c1bb7d110e28314f9957b94de37c462e4764330",
-      "status": "local",
-      "updated_at": "2026-12-14T08:02:56+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/jules-review.yml": {
+      "binding": "repository",
       "name": "🔎 Jules Review",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1135328959/jules-review-9f7b6ce5.source.yml",
       "source_sha256": "b170093ab22ff75431fb6ea62d3e4ff1a254c5ba7352ee150e59e8dfa4b6f416",
-      "status": "library",
-      "updated_at": "2026-12-14T08:02:56+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/jules-scheduled-triage.yml": {
       "binding": "curated",
@@ -233,11 +234,13 @@
       "updated_at": "2026-09-22T17:10:28+00:00"
     },
     ".github/workflows/jules-triage.yml": {
+      "binding": "repository",
       "name": "🔀 Jules Triage",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1135328959/jules-triage-5c552504.source.yml",
       "source_sha256": "bb9bbb7f43322a405c7b6b9e69af715543747de6c6584641fb977f42f139611c",
-      "status": "library",
-      "updated_at": "2026-12-14T08:02:56+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/label.yml": {
       "blockers": [

@@ -11,11 +11,13 @@
   "worker_url_configured": false,
   "workflows": {
     ".github/workflows/jules-glee-reusable.yml": {
+      "binding": "repository",
       "name": "\ud83d\ude08 Glee Audit (Reusable)",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1205856617/jules-glee-reusable-a4aa9422.source.yml",
       "source_sha256": "0f12471267224f0ac70388ffc5c2dacc1c2ad527dfa7284746d1a5f1fc9a5d72",
-      "status": "library",
-      "updated_at": "2026-09-14T02:10:44+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:58:02+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",

@@ -162,11 +162,13 @@
       "updated_at": "2026-09-22T21:15:14+00:00"
     },
     ".github/workflows/jules-review.yml": {
+      "binding": "repository",
       "name": "\ud83d\udd0e Jules Review",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1148736516/jules-review-9f7b6ce5.source.yml",
       "source_sha256": "81b84547b66b20a65476491f777100d5a5ef3f42bce877b8f29c075b00daefa7",
-      "status": "library",
-      "updated_at": "2026-12-14T06:43:37+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/jules-scheduled-triage.yml": {
       "binding": "curated",
@@ -179,11 +181,13 @@
       "updated_at": "2026-09-22T21:15:14+00:00"
     },
     ".github/workflows/jules-triage.yml": {
+      "binding": "repository",
       "name": "\ud83d\udd00 Jules Triage",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1148736516/jules-triage-5c552504.source.yml",
       "source_sha256": "cca9b9da8ad154264cc09d087f72db2b7b8301d4f1d8070128282c905def6aa7",
-      "status": "library",
-      "updated_at": "2026-12-14T06:43:37+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/label.yml": {
       "blockers": [

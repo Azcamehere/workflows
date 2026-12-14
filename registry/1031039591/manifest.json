@@ -12,14 +12,12 @@
   "workflows": {
     ".github/workflows/aive-opencode-agent.yml": {
       "binding": "repository",
-      "central_workflow": ".github/workflows/aive-aive-opencode-agent.yml",
-      "centralized": true,
-      "implementation_sha256": "e7debd3c9526b837f4e8a0ef0a835e1a4d7f5e794a00ad8f7dfcf8b5393b8a49",
       "name": "Aive OpenCode Agent",
+      "reason": "Retired: the Aive OpenCode agent workflow is removed. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1031039591/aive-opencode-agent-e9106c40.source.yml",
       "source_sha256": "e2e825358c67a8518d0f20c1d3f8afafa478185868a089d6d5b896348bcf0368",
-      "status": "active",
-      "updated_at": "2026-12-14T08:09:18+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/android-ci.yml": {
       "ci": true,
@@ -167,11 +165,13 @@
       "updated_at": "2026-09-22T16:53:11+00:00"
     },
     ".github/workflows/jules-review.yml": {
+      "binding": "repository",
       "name": "🔎 Jules Review",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1031039591/jules-review-9f7b6ce5.source.yml",
       "source_sha256": "d4d14f85bd0f2522a7c40463f782a80876395683824bb1e15fac087592ef3bb7",
-      "status": "library",
-      "updated_at": "2026-09-29T01:21:48+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/jules-scheduled-triage.yml": {
       "binding": "curated",
@@ -184,11 +184,13 @@
       "updated_at": "2026-09-22T16:53:11+00:00"
     },
     ".github/workflows/jules-triage.yml": {
+      "binding": "repository",
       "name": "🔀 Jules Triage",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1031039591/jules-triage-5c552504.source.yml",
       "source_sha256": "916ba7427d971e0e61e67b091819d76d5022482f8756f8c1a690d238f73f9c85",
-      "status": "library",
-      "updated_at": "2026-09-29T01:21:48+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/live-runtime-verification.yml": {
       "binding": "repository",

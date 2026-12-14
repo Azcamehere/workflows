@@ -41,14 +41,13 @@
       "updated_at": "2026-09-22T12:21:26+00:00"
     },
     ".github/workflows/jules.yml": {
-      "blockers": [
-        "job 'solve-issue' step 1 uses repository-bound action 'google-labs-code/jules-invoke@v1'"
-      ],
+      "binding": "repository",
       "name": "Jules Agent",
+      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1035821887/jules-f6e68594.source.yml",
       "source_sha256": "d7da86a671ecff0147df9b3f49f574338222bd3ff7ea1af574257e3515ccf8a4",
-      "status": "local",
-      "updated_at": "2026-12-14T08:01:07+00:00"
+      "status": "retired",
+      "updated_at": "2026-12-14T08:57:48+00:00"
     }
   }
 }
