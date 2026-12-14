@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-01T08:03:14+00:00",
+  "last_sync_at": "2026-12-14T10:40:07+00:00",
   "repository": {
     "default_branch": "master",
     "full_name": "HereLiesAz/IDEaz",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1085343418/android-github-release-57374b22.source.yml",
       "source_sha256": "9ee4ac3912b49da83bba40abd121f12eae09825b5ce25a32acbbc42e72506920",
       "status": "active",
-      "updated_at": "2026-12-01T08:03:09+00:00"
+      "updated_at": "2026-12-14T10:40:04+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1085343418/android-play-release-900abeb1.source.yml",
       "source_sha256": "c7e122f70a64cbbe2e7ea3f19b61c68313686693ada5e2b804f766f2fc7bb361",
       "status": "active",
-      "updated_at": "2026-12-01T08:03:10+00:00"
+      "updated_at": "2026-12-14T10:40:05+00:00"
     },
     ".github/workflows/antigravity-branch-manager.yml": {
       "name": "Antigravity Branch Manager",
@@ -40,7 +40,7 @@
     },
     ".github/workflows/antigravity-dispatch.yml": {
       "binding": "repository",
-      "name": "🔀 Antigravity Dispatch",
+      "name": "\ud83d\udd00 Antigravity Dispatch",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1085343418/antigravity-dispatch-1d3b5794.source.yml",
       "source_sha256": "95615eecae00fc4f93cca92b614f23f17c5435535961a1cd48962062790b4d84",
@@ -49,7 +49,7 @@
     },
     ".github/workflows/antigravity-invoke.yml": {
       "binding": "repository",
-      "name": "▶️ Antigravity Invoke",
+      "name": "\u25b6\ufe0f Antigravity Invoke",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1085343418/antigravity-invoke-68995e5d.source.yml",
       "source_sha256": "74193a4d53acf24ca474287aa9640db61e9e7b7f500b98996978c1be6393d207",
@@ -66,7 +66,7 @@
     },
     ".github/workflows/antigravity-review.yml": {
       "binding": "repository",
-      "name": "🔎 Antigravity Review",
+      "name": "\ud83d\udd0e Antigravity Review",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1085343418/antigravity-review-aa31df84.source.yml",
       "source_sha256": "a3c6b34fdfb5a0ff707ac7cc7d7fd8edb44ea09c8e16c0827a575096212b710d",
@@ -75,7 +75,7 @@
     },
     ".github/workflows/antigravity-scheduled-triage.yml": {
       "binding": "repository",
-      "name": "📋 Antigravity Scheduled Issue Triage",
+      "name": "\ud83d\udccb Antigravity Scheduled Issue Triage",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1085343418/antigravity-scheduled-triage-a345106b.source.yml",
       "source_sha256": "ad15fd81e9477bb78bf96b54d2ff07a4f782ebfe2d195c8c1ff109fc78ef6600",
@@ -84,7 +84,7 @@
     },
     ".github/workflows/antigravity-triage.yml": {
       "binding": "repository",
-      "name": "🔀 Antigravity Triage",
+      "name": "\ud83d\udd00 Antigravity Triage",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1085343418/antigravity-triage-9953fc0b.source.yml",
       "source_sha256": "fab40bdb4fcbca80ca1b64a950a285a5d17e38d10f9f154afd66e3fce912f9cd",
@@ -139,7 +139,7 @@
       "registry_source": "registry/1085343418/dependency-submission-a80520d4.source.yml",
       "source_sha256": "3e9fc699b300c28143337d6d0c6a8f73e8ada4e9593b567d6337554e12661e13",
       "status": "local",
-      "updated_at": "2026-12-01T08:03:13+00:00"
+      "updated_at": "2026-12-14T10:40:06+00:00"
     },
     ".github/workflows/jekyll-gh-pages.yml": {
       "blockers": [
@@ -150,12 +150,12 @@
       "registry_source": "registry/1085343418/jekyll-gh-pages-5de61e74.source.yml",
       "source_sha256": "0066d794b286f085748f71eb7b47ef8adeef99e01a6eb53996a9dfed3c8eee14",
       "status": "local",
-      "updated_at": "2026-12-01T08:03:13+00:00"
+      "updated_at": "2026-12-14T10:40:06+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1085343418/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -180,17 +180,17 @@
       "required_secrets": [],
       "source_sha256": "c37a0c5bb97d4569357e9fa94feaef548575a4a92a94bdcf3133cace34769829",
       "status": "local",
-      "updated_at": "2026-12-01T08:03:14+00:00"
+      "updated_at": "2026-12-14T10:40:06+00:00"
     },
     ".github/workflows/pr-contribution-guidelines-review.yml": {
       "blockers": [
         "job 'validate-pr' step 6 uses actions/github-script with runner-repository context"
       ],
-      "name": "📐 Enforce Contribution Guidelines",
+      "name": "\ud83d\udcd0 Enforce Contribution Guidelines",
       "registry_source": "registry/1085343418/pr-contribution-guidelines-review-fc3ba3ac.source.yml",
       "source_sha256": "0f41e9cc3ccc2782811357a40e5ade5fc0acd253d1ea614d1034ae477445e2b6",
       "status": "local",
-      "updated_at": "2026-12-01T08:03:14+00:00"
+      "updated_at": "2026-12-14T10:40:07+00:00"
     },
     ".github/workflows/prune-releases.yml": {
       "binding": "repository",
