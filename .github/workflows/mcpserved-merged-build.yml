@@ -1,7 +1,7 @@
 # Generated for HereLiesAz/MCPserved:.github/workflows/merged-build.yml.
 # Edit the registered source or synchronizer, not this compiled workflow.
 # Generated shared catalog workflow. Do not edit by hand.
-# catalog-source: shared/32c2b02e2bc5e87356147722913da364789a8a2e74422648d2ac0bfd8f3898e6
+# catalog-source: shared/bb2872c8288aab807ed31eb23d888091eaa0a2ded08b5fe5d043b3527094f56f
 name: MCPserved · Merged Build & Release
 on:
   workflow_dispatch:
