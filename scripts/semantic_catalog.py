@@ -129,6 +129,8 @@ SEMANTIC_WORKFLOWS: Final[dict[str, dict[str, object]]] = {
         "generalized": True,
         "source_hashes": {
             "406ccaf4c0bda72c474888723e92296231db69a7f0b58052336064fa6295d417",  # QuicLoc GitHub Release trigger contract
+            # HereLiesAz/jezail: reviewed manual Android release trigger.
+            "4cb41e02e174060b647db2ffc3adec42bb3d41e8f02ac1b73b5d8fd820c939ff",
             # HereLiesAz/MeatPiety:.github/workflows/android-github-release.yml
             "3cd23c10466cf2e39495201851059130cebe05892298fbaa7fc1f996fc910c39",
             # HereLiesAz/Guillotine:.github/workflows/android-github-release.yml
@@ -703,6 +705,7 @@ PURPOSE_PROFILES: Final[dict[str, dict[str, object]]] = {
     # KEYSTORE_PRIVATE + KEYSTORE_CHAIN in the morphont environment. R8 is on, so mapping.txt exists.
     # Shared code reads HereLiesAz/convey from GitHub Packages with GH_TOKEN.
     "00b778f4976e1d25ba89bec60971e5ff4031a5df976534ef0d2dfd8aa36b33ed": {"signing": "pem-chain", "java_version": "21", "google_services": "none", "inject_signing_args": True, "package_name": "com.hereliesaz.morphont", "build_command": "./gradlew :androidApp:bundleRelease --no-daemon --stacktrace", "aab_glob": "androidApp/build/outputs/bundle/release/*.aab", "mapping_file": "androidApp/build/outputs/mapping/release/mapping.txt", "publish_on_push": True, "publish_default": True, "tracks": PLAY_TRACKS, "release_app_name": "Morphont"},
+    "4cb41e02e174060b647db2ffc3adec42bb3d41e8f02ac1b73b5d8fd820c939ff": {"signing": "raw-jks", "java_version": "21", "setup_android": True, "android_packages": "platforms;android-37.0 build-tools;36.0.0", "google_services": "none", "inject_signing_args": True, "package_name": "com.azzahid.jezail", "build_command": "./gradlew :app:assembleRelease --no-daemon --stacktrace", "artifact_glob": "app/build/outputs/apk/release/*.apk", "app_name": "Jezail"},
     "dd64a91405ca854bee21af8fd26a5a6dbef71c7e74257e368510ba31c13f24a3": {"signing": "raw-jks", "java_version": "17", "setup_android": True, "android_packages": "platforms;android-36 build-tools;36.0.0", "inject_signing_args": False, "build_command": "cd android && chmod +x gradlew && ./gradlew --no-daemon :app:assembleRelease -PversionCodeOverride=\"$ANDROID_VERSION_CODE\" -PversionNameOverride=\"$VERSION\"", "artifact_glob": "android/app/build/outputs/apk/release/*.apk", "app_name": "Infinite Prompts", "prerelease": True},
     "ecf7abccfbe523d0ebf901d4f64f7cfb462532f16a7b8b49daff5b53feaf5c31": {"signing": "pem-chain", "chain_secret": "KEYSTORE_CHAIN", "java_version": "21", "google_services": "none", "inject_signing_args": True, "build_command": "./gradlew :androidApp:assembleRelease --no-daemon --stacktrace", "artifact_glob": "androidApp/build/outputs/apk/release/*.apk", "mapping_file": "androidApp/build/outputs/mapping/release/mapping.txt", "persist_version": False, "app_name": "Morphont"},
     # HereLiesAz/Middleman (Compose Multiplatform; Android module :androidApp). The app's Gradle build reads
