@@ -1,4 +1,4 @@
-# Jezail: built, signed and published by HereLiesAz/workflows.
+# Rifling: built, signed and published by HereLiesAz/workflows.
 # Trigger contract only; the controller replaces this file with a tracker.
 name: Android GitHub Release
 on:
@@ -8,4 +8,4 @@ jobs:
   hand-off:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Jezail Android GitHub Release runs centrally in HereLiesAz/workflows."
+      - run: echo "Rifling Android GitHub Release runs centrally in HereLiesAz/workflows."
