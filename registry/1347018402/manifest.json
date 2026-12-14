@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T06:36:20+00:00",
+  "last_sync_at": "2026-12-14T10:33:34+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/lamplight",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1347018402/android-ci-3798bddf.source.yml",
       "source_sha256": "9e4ba3731c4c335774aa4d568e88dd98d1531b001121cabe1a2b1b48063b644d",
       "status": "local",
-      "updated_at": "2026-12-14T06:36:16+00:00"
+      "updated_at": "2026-12-14T10:33:29+00:00"
     },
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1347018402/android-github-release-57374b22.source.yml",
       "source_sha256": "e8662ef790000809bc906ffab8f356009ea661d8cc6db99a64b94d7f0af2a533",
       "status": "active",
-      "updated_at": "2026-12-14T06:36:17+00:00"
+      "updated_at": "2026-12-14T10:33:30+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -38,7 +38,7 @@
       "registry_source": "registry/1347018402/android-play-release-900abeb1.source.yml",
       "source_sha256": "7a7be2c62c438ffd9da17d53b0a434a6954f71f28892375059704ce70f660d78",
       "status": "active",
-      "updated_at": "2026-12-14T06:36:17+00:00"
+      "updated_at": "2026-12-14T10:33:31+00:00"
     },
     ".github/workflows/android-release-aab.yml": {
       "binding": "curated",
@@ -91,7 +91,7 @@
       "registry_source": "registry/1347018402/build-and-release-45f9c346.source.yml",
       "source_sha256": "3ce5a69a067ea2cc0e0e7b5a5536aee40936b8dded9e8fcc91b8319e213cac1a",
       "status": "local",
-      "updated_at": "2026-12-14T06:36:18+00:00"
+      "updated_at": "2026-12-14T10:33:32+00:00"
     },
     ".github/workflows/clear_cache.yml": {
       "binding": "curated",
@@ -132,7 +132,7 @@
       "registry_source": "registry/1347018402/jekyll-gh-pages-5de61e74.source.yml",
       "source_sha256": "bc38315952dc5a20fa874a45475051dd81a7cdde23084779920690407903ba63",
       "status": "local",
-      "updated_at": "2026-12-14T06:36:18+00:00"
+      "updated_at": "2026-12-14T10:33:32+00:00"
     },
     ".github/workflows/jules-dispatch.yml": {
       "binding": "curated",
@@ -210,7 +210,7 @@
       "registry_source": "registry/1347018402/label-04cea97c.source.yml",
       "source_sha256": "9e4ca08e0ce167c9f1ee6c3add108323047fe6af5cecbde30037314360a8c7da",
       "status": "local",
-      "updated_at": "2026-12-14T06:36:20+00:00"
+      "updated_at": "2026-12-14T10:33:33+00:00"
     },
     ".github/workflows/static.yml": {
       "name": "Deploy static content to Pages",
