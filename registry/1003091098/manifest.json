@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T06:34:17+00:00",
+  "last_sync_at": "2026-12-14T08:07:26+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/SemanticCollapse",
@@ -19,7 +19,7 @@
       "registry_source": "registry/1003091098/jekyll-gh-pages-5de61e74.source.yml",
       "source_sha256": "3e9c30b39b55ab79fec1e7c9fa92b1fb931865c263534450fe9880e3384070be",
       "status": "local",
-      "updated_at": "2026-12-14T06:34:17+00:00"
+      "updated_at": "2026-12-14T08:07:26+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
