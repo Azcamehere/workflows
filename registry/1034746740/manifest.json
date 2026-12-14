@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T06:37:41+00:00",
+  "last_sync_at": "2026-12-14T08:05:24+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/QaRd",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1034746740/android-github-release-57374b22.source.yml",
       "source_sha256": "1b216cda59456992848c94116ff84b1760cd611f23b95abec42abd128021936d",
       "status": "active",
-      "updated_at": "2026-12-14T06:37:40+00:00"
+      "updated_at": "2026-12-14T08:05:23+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -38,7 +38,7 @@
       "registry_source": "registry/1034746740/android-play-release-900abeb1.source.yml",
       "source_sha256": "617566c4513d3e88abea339ba9723714bccf7390b9e5d7a1354933621e7555bd",
       "status": "active",
-      "updated_at": "2026-12-14T06:37:41+00:00"
+      "updated_at": "2026-12-14T08:05:24+00:00"
     },
     ".github/workflows/build.yml": {
       "blockers": [
@@ -79,7 +79,7 @@
       "registry_source": "registry/1034746740/gradle-48190a30.source.yml",
       "source_sha256": "1b2afec813b2bd2b96f8ca606fae5f0b042cc269c2f9201ae6ab16dc49f4ad19",
       "status": "local",
-      "updated_at": "2026-12-14T06:37:41+00:00"
+      "updated_at": "2026-12-14T08:05:24+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
