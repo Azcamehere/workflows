@@ -194,6 +194,7 @@ Release/version semantics are also centralized. See **[Central release and versi
 
 Repository starters:
 
+https://github.com/HereLiesAz/workflows-starter-template
 - `HereLiesAz/workflows-starter-template` — general/meta repository
 - `HereLiesAz/android-app-template` — Android + Compose
 - `HereLiesAz/compose-multiplatform-template` — Compose Multiplatform with Android and desktop entry points
