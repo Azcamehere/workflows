@@ -182,6 +182,116 @@ with tempfile.TemporaryDirectory() as tmp:
     assert any(f["path"].endswith("l.yml") and "functionally duplicates" in f["detail"] for f in reg), reg
     assert not any(f["path"].endswith("c.yml") and "functionally" in f["detail"] for f in reg), "target CI is never centralised"
 
+# --- partial overlap and the filtering system -----------------------------------------------
+import fnmatch  # noqa: F401  (used indirectly through Filters)
+
+flt = h.Filters(ignored_functions=(), min_shared=3, min_ratio=0.5, min_central_size=3, max_prevalence=0.25)
+pool = {
+    ".github/workflows/p1.yml": {"f1", "f2", "f3", "f4", "u1"},
+    ".github/workflows/p2.yml": {"f1", "f2", "f3", "v1", "v2"},
+    ".github/workflows/p3.yml": {"x1", "x2", "x3", "x4"},
+}
+# Partial: three shared functions, neither workflow contains the other.
+kind, path, shared = h.classify_overlap({"f1", "f2", "f3", "mine"}, pool, flt)
+assert kind == "partial" and path == ".github/workflows/p1.yml" and shared == {"f1", "f2", "f3"}, (kind, path, shared)
+# Below the shared-function threshold, or below the ratio: not an overlap.
+assert h.classify_overlap({"f1", "f2", "a", "b"}, pool, flt) is None
+assert h.classify_overlap({"f1", "f2", "f3"} | {f"z{i}" for i in range(10)}, pool, h.Filters(ignored_functions=(), min_ratio=0.9)) is None
+p_find = h.overlap_finding("m.yml", {"f1", "f2", "f3", "mine"}, pool, "o/r", flt)
+assert p_find["kind"] == "partial" and p_find["severity"] == "info" and p_find["related"].endswith("p1.yml"), p_find
+assert "1 only here" in p_find["detail"] and "accepted" in p_find["action"], p_find
+
+# Functions that appear in many workflows are infrastructure and do not count towards a partial overlap.
+crowd = {f".github/workflows/c{i}.yml": {"common1", "common2", "common3", f"own{i}"} for i in range(8)}
+assert h.common_functions(crowd.values(), 0.25) == {"common1", "common2", "common3"}
+assert h.classify_overlap({"common1", "common2", "common3", "different"}, crowd, flt) is None, "shared only by prevalent functions"
+assert h.common_functions([{"a"}, {"a"}], 0.25) == set(), "a tiny pool has no meaningful prevalence"
+
+# Pairwise (local-local / central-central): partial only; subset pairs are left to covered/identical.
+padding = {f"pad{i}.yml": {f"pad-fn-{i}-{j}" for j in range(3)} for i in range(10)}  # keeps f1..f3 below the prevalence cut-off
+pw = h.pairwise_partial({"a.yml": {"f1", "f2", "f3", "ua"}, "b.yml": {"f1", "f2", "f3", "ub"}, "c.yml": {"f1", "f2", "f3"}, "d.yml": {"q"}, **padding}, flt, "o/r", " (both local)")
+assert [f["path"] for f in pw] == ["a.yml, b.yml"], [f["path"] for f in pw]  # c.yml is a subset of both; d.yml shares nothing
+assert pw[0]["kind"] == "partial" and "both local" in pw[0]["detail"]
+
+# Ignored (generic) functions never count, even in a subset check.
+gen = h.Filters(ignored_functions=("curl", "gh api"))
+assert gen.is_ignored_function("curl") and gen.is_ignored_function("gh api") and not gen.is_ignored_function("gh release")
+assert h.Filters(ignored_functions=("gh *",)).is_ignored_function("gh release"), "globs are supported"
+d_ign = h._load("on: push\njobs:\n  j:\n    runs-on: x\n    steps:\n      - run: curl https://x\n      - run: gh api repos/x\n      - run: gh release create v1\n")
+assert h.function_set(d_ign, gen) == {"gh release"} and h.function_set(d_ign, h.Filters(ignored_functions=())) == {"curl", "gh api", "gh release"}
+# Only known tools and local scripts are functions; shell prose is not.
+prose = "set -e\nnothing to do, skipping\nbreak\n./scripts/build.sh --x\nrsync -a a b\nmytool --go\n"
+assert h._command_tokens(prose) == {"script:build.sh", "rsync"}, h._command_tokens(prose)
+assert h._command_tokens(prose, ["mytool"]) == {"script:build.sh", "rsync", "mytool"}
+
+# --- policy file ------------------------------------------------------------------------------
+with tempfile.TemporaryDirectory() as tmp:
+    pol = Path(tmp) / "p.json"
+    assert h.load_filters(Path(tmp) / "missing.json").min_shared == 3, "missing policy = defaults"
+    pol.write_text(json.dumps({"ignored_functions": ["x"], "extra_tools": ["mytool"], "thresholds": {"min_shared": 5, "min_ratio": 0.8, "max_prevalence": 0.5},
+                               "ignored_workflows": ["o/r:.github/workflows/skip.yml"],
+                               "accepted": [{"workflow": "*:.github/workflows/static.yml", "central": ".github/workflows/pages-actions-deploy.yml", "reason": "starter file, replaced by the Pages workflow later"}]}), encoding="utf-8")
+    lf = h.load_filters(pol)
+    assert (lf.ignored_functions, lf.extra_tools, lf.min_shared, lf.min_ratio, lf.max_prevalence) == (("x",), ("mytool",), 5, 0.8, 0.5)
+    for bad, why in (({"nope": 1}, "unknown key"), ({"thresholds": {"min_shared": 0}}, "range"), ({"thresholds": {"min_ratio": 0}}, "range"),
+                     ({"thresholds": {"bogus": 1}}, "unknown threshold"), ({"accepted": [{"workflow": "a"}]}, "reason is mandatory"),
+                     ({"accepted": [{"workflow": "a", "reason": "  "}]}, "blank reason"), ([], "not an object")):
+        pol.write_text(json.dumps(bad), encoding="utf-8")
+        try:
+            h.load_filters(pol)
+        except ValueError:
+            continue
+        raise AssertionError(f"policy accepted: {why}")
+    pol.write_text("{not json", encoding="utf-8")
+    try:
+        h.load_filters(pol)
+        raise AssertionError("invalid JSON accepted")
+    except ValueError:
+        pass
+
+# --- apply_filters: suppression, accepted overlaps, output filters, ranking -------------------
+F = [
+    h.finding("duplicate", "warn", ".github/workflows/static.yml", "d", "a", repository="o/r", kind="covered", score=5, related=".github/workflows/pages-actions-deploy.yml"),
+    h.finding("duplicate", "warn", ".github/workflows/static.yml", "d", "a", repository="o/r", kind="covered", score=5, related=".github/workflows/other.yml"),
+    h.finding("duplicate", "info", ".github/workflows/x.yml", "d", "a", repository="o/r", kind="partial", score=2, related=".github/workflows/y.yml"),
+    h.finding("legacy", "warn", ".github/workflows/skip.yml", "d", "a", repository="o/r", kind=""),
+    h.finding("deleted", "warn", ".github/workflows/old.yml", "d", "a", repository="p/q", kind=""),
+    h.finding("duplicate", "warn", ".github/workflows/z.yml", "d", "a", repository="p/q", kind="extends", score=9, related=".github/workflows/y.yml"),
+]
+lf2 = h.Filters(ignored_workflows=("o/r:.github/workflows/skip.yml",),
+                accepted=({"workflow": "*:.github/workflows/static.yml", "central": ".github/workflows/pages-actions-deploy.yml", "reason": "r"},))
+kept, sup = h.apply_filters(F, lf2)
+assert sup == 2 and len(kept) == 4, (sup, len(kept))  # one ignored workflow + one accepted pair; the same file vs another central stays
+assert [f["kind"] for f in kept][:2] == ["extends", "covered"], "ranked by severity, then score"
+assert [f["kind"] for f in h.apply_filters(F, h.Filters(kinds=("partial",)))[0]] == ["partial"]
+assert {f["category"] for f in h.apply_filters(F, h.Filters(categories=("legacy", "deleted")))[0]} == {"legacy", "deleted"}
+assert all(f["severity"] != "info" for f in h.apply_filters(F, h.Filters(min_severity="warn"))[0])
+assert {f["repository"] for f in h.apply_filters(F, h.Filters(repository="p/*"))[0]} == {"p/q"}
+assert [f["path"] for f in h.apply_filters(F, h.Filters(path="*/z.yml"))[0]] == [".github/workflows/z.yml"]
+assert len(h.apply_filters(F, h.Filters(limit=2))[0]) == 2
+# An accepted entry with no 'central' accepts that workflow against any central workflow.
+kept_all, sup_all = h.apply_filters(F, h.Filters(accepted=({"workflow": "*:.github/workflows/static.yml", "reason": "r"},)))
+assert sup_all == 2
+
+# Integrity faults are never filtered: main() keeps them even when a policy would ignore them.
+with tempfile.TemporaryDirectory() as tmp:
+    root2 = Path(tmp)
+    (root2 / "registry" / "1").mkdir(parents=True)
+    (root2 / "registry" / "1" / "manifest.json").write_text(json.dumps({"repository": {"full_name": "o/r"}, "workflows": {
+        ".github/workflows/a.yml": {"status": "active", "registry_source": "registry/1/missing.source.yml"}}}), encoding="utf-8")
+    pol2 = root2 / "pol.json"
+    pol2.write_text(json.dumps({"ignored_workflows": ["*"]}), encoding="utf-8")
+    # The dangling source resolves against h.ROOT, where it does not exist: an integrity fault the ignore-all policy cannot hide.
+    rc = h.main(["--registry", str(root2 / "registry"), "--policy", str(pol2), "--fail-on", "integrity", "--central-workflows", str(root2)])
+    assert rc == 1, "integrity findings are never filtered"
+    bad_policy = root2 / "bad.json"
+    bad_policy.write_text("{nope", encoding="utf-8")
+    assert h.main(["--registry", str(root2 / "registry"), "--policy", str(bad_policy), "--central-workflows", str(root2)]) == 2, "a malformed policy is an error, not a silent default"
+
+# The committed policy must load and stay valid.
+committed = h.load_filters(h.ROOT / "policy" / "workflow-hygiene.json")
+assert committed.min_shared >= 1 and 0 < committed.min_ratio <= 1 and all(a["reason"].strip() for a in committed.accepted)
+
 # --- the real registry must stay free of integrity faults (the CI gate) ---------------------
 assert not [f for f in h.audit_registry(h.ROOT / "registry", h.ROOT) if f["integrity"]], "registry has dangling references or orphaned snapshots"
 print("workflow hygiene audit ok")

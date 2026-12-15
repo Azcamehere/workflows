@@ -16,10 +16,12 @@ safe to gate CI on) and a suggested action. ``--fail-on integrity`` gates on tho
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import hashlib
 import json
 import re
 import sys
+from dataclasses import dataclass, field
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Iterable
@@ -36,9 +38,111 @@ DISABLED_API_STATES = {"disabled_manually", "disabled_inactivity", "disabled_for
 Finding = dict[str, Any]
 
 
-def finding(category: str, severity: str, path: str, detail: str, action: str, *, repository: str = "", integrity: bool = False) -> Finding:
+def finding(category: str, severity: str, path: str, detail: str, action: str, *, repository: str = "", integrity: bool = False,
+            kind: str = "", score: float = 0.0, related: str = "") -> Finding:
     return {"category": category, "severity": severity, "repository": repository, "path": path,
-            "detail": detail, "action": action, "integrity": integrity}
+            "detail": detail, "action": action, "integrity": integrity, "kind": kind, "score": round(score, 3), "related": related}
+
+
+# --- filtering ------------------------------------------------------------------------------
+# Overlap analysis is noisy by nature: plenty of unrelated workflows share a few generic commands.
+# Three layers keep it useful:
+#   1. function filters   - generic functions (`curl`, `gh api`) never count towards an overlap;
+#   2. thresholds         - an overlap needs enough shared functions and enough of the smaller workflow;
+#   3. accepted overlaps  - a reviewed pair, with a mandatory reason, is suppressed (and counted).
+# Output filters (category / kind / severity / repository / path / limit) then narrow what is shown.
+# Policy lives in policy/workflow-hygiene.json; CLI flags override it.
+
+DEFAULT_IGNORED_FUNCTIONS = ("curl", "python:inline", "gh api", "git push", "node", "bash", "sh")
+SEVERITY_RANK = {"info": 0, "warn": 1, "error": 2}
+
+
+@dataclass
+class Filters:
+    ignored_functions: tuple[str, ...] = DEFAULT_IGNORED_FUNCTIONS
+    min_shared: int = 3          # functions two workflows must share to count as partially overlapping
+    min_ratio: float = 0.5       # shared / size of the smaller workflow
+    min_central_size: int = 3    # central workflows smaller than this are never an `extends` target
+    max_prevalence: float = 0.25 # a function in more than this share of workflows is infrastructure, not a duplication signal
+    extra_tools: tuple[str, ...] = ()
+    ignored_workflows: tuple[str, ...] = ()
+    accepted: tuple[dict[str, str], ...] = ()
+    # output filters
+    categories: tuple[str, ...] = ()
+    kinds: tuple[str, ...] = ()
+    min_severity: str = "info"
+    repository: str = ""
+    path: str = ""
+    limit: int = 0
+
+    def is_ignored_function(self, fn: str) -> bool:
+        return any(fnmatch.fnmatchcase(fn, pattern) for pattern in self.ignored_functions)
+
+
+def load_filters(path: Path | None) -> Filters:
+    """Read policy/workflow-hygiene.json. Missing file = defaults; a malformed one raises ValueError."""
+    if path is None or not path.is_file():
+        return Filters()
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{path}: not valid JSON: {exc}") from exc
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path}: must be a JSON object")
+    unknown = set(raw) - {"ignored_functions", "extra_tools", "thresholds", "ignored_workflows", "accepted"}
+    if unknown:
+        raise ValueError(f"{path}: unknown key(s) {sorted(unknown)}")
+    thresholds = raw.get("thresholds") or {}
+    bad = set(thresholds) - {"min_shared", "min_ratio", "min_central_size", "max_prevalence"}
+    if bad:
+        raise ValueError(f"{path}: unknown threshold(s) {sorted(bad)}")
+    accepted = raw.get("accepted") or []
+    for i, entry in enumerate(accepted):
+        if not isinstance(entry, dict) or not str(entry.get("workflow", "")).strip() or not str(entry.get("reason", "")).strip():
+            raise ValueError(f"{path}: accepted[{i}] needs a non-empty 'workflow' and a non-empty 'reason'")
+    f = Filters(
+        ignored_functions=tuple(raw.get("ignored_functions", DEFAULT_IGNORED_FUNCTIONS)),
+        extra_tools=tuple(raw.get("extra_tools") or ()),
+        ignored_workflows=tuple(raw.get("ignored_workflows") or ()),
+        accepted=tuple({k: str(v) for k, v in e.items()} for e in accepted),
+    )
+    for key in ("min_shared", "min_ratio", "min_central_size", "max_prevalence"):
+        if key in thresholds:
+            setattr(f, key, type(getattr(f, key))(thresholds[key]))
+    if f.min_shared < 1 or not 0 < f.min_ratio <= 1 or f.min_central_size < 1 or not 0 < f.max_prevalence <= 1:
+        raise ValueError(f"{path}: thresholds out of range (min_shared >= 1, 0 < min_ratio <= 1, min_central_size >= 1, 0 < max_prevalence <= 1)")
+    return f
+
+
+def _matches(pattern: str, *candidates: str) -> bool:
+    return any(fnmatch.fnmatchcase(c, pattern) for c in candidates if c)
+
+
+def apply_filters(findings: list[Finding], filters: Filters) -> tuple[list[Finding], int]:
+    """Drop ignored workflows and accepted overlaps, then apply output filters. Returns (kept, suppressed)."""
+    kept: list[Finding] = []
+    suppressed = 0
+    for f in findings:
+        keys = [f"{f['repository']}:{p}" if f["repository"] else p for p in f["path"].split(", ")] + f["path"].split(", ")
+        if any(_matches(pat, *keys) for pat in filters.ignored_workflows):
+            suppressed += 1
+            continue
+        if any(_matches(a["workflow"], *keys) and (not a.get("central") or _matches(a["central"], f["related"])) for a in filters.accepted):
+            suppressed += 1
+            continue
+        if filters.categories and f["category"] not in filters.categories:
+            continue
+        if filters.kinds and f["kind"] not in filters.kinds:
+            continue
+        if SEVERITY_RANK.get(f["severity"], 0) < SEVERITY_RANK[filters.min_severity]:
+            continue
+        if filters.repository and not _matches(filters.repository, f["repository"]):
+            continue
+        if filters.path and not any(_matches(filters.path, p) for p in f["path"].split(", ")):
+            continue
+        kept.append(f)
+    kept.sort(key=lambda f: (-SEVERITY_RANK.get(f["severity"], 0), -f["score"], f["category"], f["repository"], f["path"]))
+    return (kept[: filters.limit] if filters.limit else kept), suppressed
 
 
 def _load(text: str) -> Any:
@@ -87,6 +191,15 @@ PLUMBING_COMMANDS = {
     "basename", "dirname", "date", "env", "id", "sha256sum", "base64", "tar", "unzip", "zip", "touch", "ln", "readlink", "realpath",
     "command", "which", "type", "printenv", "uname", "nproc", "df", "du", "mktemp", "cmp", "diff", "yes", "seq", "expr", "let",
 }
+# Bare words are only functions when they are known tools; anything else on a script line is shell
+# prose or syntax. Local scripts (./x.sh, scripts/y.py) always count. Extend with policy "extra_tools".
+KNOWN_TOOLS = {
+    "gradlew", "gradle", "gh", "git", "npm", "pnpm", "yarn", "npx", "docker", "cargo", "rustup", "pip", "pip3", "python", "python3", "uv", "poetry",
+    "twine", "kubectl", "helm", "terraform", "aws", "gcloud", "firebase", "wrangler", "bundle", "fastlane", "rsync", "scp", "ssh", "sftp", "curl",
+    "wget", "make", "cmake", "go", "java", "javac", "mvn", "keytool", "jarsigner", "apksigner", "zipalign", "openssl", "gpg", "sdkmanager",
+    "adb", "bundletool", "flutter", "dart", "node", "deno", "bun", "jpackage", "cosign", "syft", "trivy", "ruff", "pytest", "tsc", "vite",
+    "webpack", "eslint", "prettier", "playwright", "cdk", "pulumi", "ansible", "7z", "hub", "slack", "convert", "ffmpeg",
+}
 CONTROL_WORDS = {"if", "then", "else", "elif", "do", "while", "until", "!", "time"}
 MIN_EXTENDS = 3  # a central workflow this small matches anything; do not ask for merges into it
 GIT_SUBSTANTIVE = {"push", "tag", "commit", "merge", "rebase", "cherry-pick"}
@@ -124,7 +237,8 @@ def _code_lines(script: str) -> list[str]:
     return out
 
 
-def _command_tokens(script: str) -> set[str]:
+def _command_tokens(script: str, extra_tools: Iterable[str] = ()) -> set[str]:
+    known = KNOWN_TOOLS | set(extra_tools)
     tokens: set[str] = set()
     for line in _code_lines(script):
         for part in _SPLIT.split(line):
@@ -135,8 +249,12 @@ def _command_tokens(script: str) -> set[str]:
                 continue
             head = words[0].lstrip("(").lstrip("{").strip()
             name = head.rsplit("/", 1)[-1]
-            if not re.fullmatch(r"[a-z0-9][a-z0-9._+-]*", name) or name in PLUMBING_COMMANDS:
-                continue  # not an executable name (heredoc leftovers, shell syntax, VARS) or plumbing
+            is_script = "/" in head.strip("(){") and re.search(r"\.(sh|py|js|mjs|ts|rb|pl)$", name) is not None
+            if is_script:
+                tokens.add(f"script:{name}")
+                continue
+            if not re.fullmatch(r"[a-z0-9][a-z0-9._+-]*", name) or name in PLUMBING_COMMANDS or name not in known:
+                continue  # not a known tool: shell prose, syntax, heredoc leftovers or plumbing
             rest = [w for w in words[1:] if not w.startswith("-") and not w.startswith("$")]
             if name in ("gradlew", "gradle"):
                 tokens.update(f"gradle:{w}" for w in rest if re.fullmatch(r":?[A-Za-z][\w:.-]*", w))
@@ -152,8 +270,8 @@ def _command_tokens(script: str) -> set[str]:
     return tokens
 
 
-def function_set(doc: Any) -> set[str]:
-    """The substantive functions a parsed workflow performs."""
+def function_set(doc: Any, filters: Filters | None = None) -> set[str]:
+    """The substantive functions a parsed workflow performs, minus the filter's ignored (generic) ones."""
     out: set[str] = set()
     jobs = doc.get("jobs") if isinstance(doc, dict) else None
     if not isinstance(jobs, dict):
@@ -172,61 +290,130 @@ def function_set(doc: Any) -> set[str]:
                 if not action.startswith(PLUMBING_ACTIONS):
                     out.add("uses:" + action)
             if isinstance(step.get("run"), str):
-                out |= _command_tokens(step["run"])
-    return out
+                out |= _command_tokens(step["run"], (filters or Filters()).extra_tools)
+    flt = filters or Filters()
+    return {fn for fn in out if not flt.is_ignored_function(fn)}
 
 
-def central_function_sets(workflow_dir: Path) -> dict[str, set[str]]:
+def central_function_sets(workflow_dir: Path, filters: Filters | None = None) -> dict[str, set[str]]:
     sets: dict[str, set[str]] = {}
     for wf in sorted(workflow_dir.glob("*.y*ml")):
         text = wf.read_text(encoding="utf-8")
-        fns = function_set(_load(text))
+        fns = function_set(_load(text), filters)
         if fns:
             sets[f".github/workflows/{wf.name}"] = fns
     return sets
 
 
-def classify_overlap(local: set[str], centrals: dict[str, set[str]]) -> tuple[str, str, set[str]] | None:
-    """Compare one local workflow's functions with every central workflow.
+def common_functions(pool: Iterable[set[str]], max_prevalence: float) -> set[str]:
+    """Functions present in more than `max_prevalence` of the workflows: infrastructure, not duplication."""
+    sets = [x for x in pool if x]
+    if len(sets) < 4:  # too small a pool for prevalence to mean anything
+        return set()
+    counts: dict[str, int] = defaultdict(int)
+    for fns in sets:
+        for fn in fns:
+            counts[fn] += 1
+    return {fn for fn, n in counts.items() if n / len(sets) > max_prevalence}
+
+
+def classify_overlap(local: set[str], centrals: dict[str, set[str]], filters: Filters | None = None) -> tuple[str, str, set[str]] | None:
+    """Compare one workflow's functions with every central workflow.
 
     * ``covered``: the central workflow performs every function the local one does (the local one may
       use only part of it, or all of it). Tightest fit wins.
     * ``extends``: the local workflow performs every function of the central one *plus extras*.
       Largest central subset wins; its missing functions are returned.
-    Returns (kind, central_path, extras) or None. Covered beats extends: central already does the job.
+    * ``partial``: some functions match but neither has all of the other's. Needs at least
+      ``min_shared`` shared functions making up ``min_ratio`` of the smaller workflow; the biggest
+      overlap wins and the shared functions are returned.
+    Returns (kind, central_path, functions) or None. Covered beats extends beats partial.
     """
+    flt = filters or Filters()
     if not local:
         return None
     covering = sorted(((len(fns), path) for path, fns in centrals.items() if local <= fns))
     if covering:
         return "covered", covering[0][1], set()
-    inside = sorted(((-len(fns), path) for path, fns in centrals.items() if len(fns) >= MIN_EXTENDS and fns < local))
+    inside = sorted(((-len(fns), path) for path, fns in centrals.items() if len(fns) >= flt.min_central_size and fns < local))
     if inside:
         path = inside[0][1]
         return "extends", path, local - centrals[path]
+    common = common_functions(centrals.values(), flt.max_prevalence)
+    mine = local - common
+    best: tuple[int, float, str] | None = None
+    for path, fns in sorted(centrals.items()):
+        theirs = fns - common
+        shared = len(mine & theirs)
+        if shared < flt.min_shared:
+            continue
+        ratio = shared / min(len(mine), len(theirs))
+        if ratio >= flt.min_ratio and (best is None or (shared, ratio) > best[:2]):
+            best = (shared, ratio, path)
+    if best:
+        return "partial", best[2], mine & (centrals[best[2]] - common)
     return None
 
 
-def overlap_finding(path: str, local: set[str], centrals: dict[str, set[str]], repository: str = "") -> Finding | None:
-    hit = classify_overlap(local, centrals)
+def _fmt(fns: Iterable[str], limit: int = 6) -> str:
+    items = sorted(fns)
+    return ", ".join(items[:limit]) + (" …" if len(items) > limit else "")
+
+
+def overlap_finding(path: str, local: set[str], centrals: dict[str, set[str]], repository: str = "", filters: Filters | None = None) -> Finding | None:
+    hit = classify_overlap(local, centrals, filters)
     if not hit:
         return None
-    kind, central, extras = hit
+    kind, central, fns = hit
     if kind == "covered":
         full = local == centrals[central]
         return finding("duplicate", "warn", path,
                        f"functionally duplicates {central}: it " + ("does exactly what it does" if full else f"uses only part of it ({len(local)} of its {len(centrals[central])} functions)"),
-                       f"Delete this workflow and request {Path(central).stem} in .github/workflow-request.yml.", repository=repository)
-    shown = ", ".join(sorted(extras)[:6]) + (" …" if len(extras) > 6 else "")
-    return finding("duplicate", "warn", path,
-                   f"does everything {central} does, plus {len(extras)} extra function(s): {shown}",
-                   f"Add the extras to {central} (generalised, behind a profile), then delete this workflow.", repository=repository)
+                       f"Delete this workflow and request {Path(central).stem} in .github/workflow-request.yml.",
+                       repository=repository, kind="covered", score=len(local) / len(centrals[central]) * 10 + len(local), related=central)
+    if kind == "extends":
+        return finding("duplicate", "warn", path,
+                       f"does everything {central} does, plus {len(fns)} extra function(s): {_fmt(fns)}",
+                       f"Add the extras to {central} (generalised, behind a profile), then delete this workflow.",
+                       repository=repository, kind="extends", score=len(centrals[central]) + len(fns), related=central)
+    other = centrals[central]
+    ratio = len(fns) / min(len(local), len(other))
+    return finding("duplicate", "info", path,
+                   f"partially duplicates {central}: shares {len(fns)} function(s) ({ratio:.0%} of the smaller): {_fmt(fns)}; "
+                   f"{len(local - other)} only here, {len(other - local)} only there",
+                   "Move the shared functions into one workflow (or call the central one) and keep only the unique parts here, "
+                   "or record the overlap under 'accepted' in policy/workflow-hygiene.json with a reason.",
+                   repository=repository, kind="partial", score=len(fns) * ratio, related=central)
+
+
+def pairwise_partial(sets: dict[str, set[str]], filters: Filters, repository: str = "", label: str = "") -> list[Finding]:
+    """Partial overlap between two workflows of the same collection (local-local, or central-central)."""
+    out: list[Finding] = []
+    names = sorted(sets)
+    common = common_functions(sets.values(), filters.max_prevalence)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            if sets[a] <= sets[b] or sets[b] <= sets[a]:
+                continue  # a subset relation is reported as covered/identical instead
+            sa, sb = sets[a] - common, sets[b] - common
+            shared = sa & sb
+            if len(shared) < filters.min_shared or not sa or not sb:
+                continue
+            ratio = len(shared) / min(len(sa), len(sb))
+            if ratio < filters.min_ratio:
+                continue
+            out.append(finding("duplicate", "info", f"{a}, {b}",
+                               f"partially duplicate each other{label}: share {len(shared)} function(s) ({ratio:.0%} of the smaller): {_fmt(shared)}; "
+                               f"{len(sa - sb)} only in the first, {len(sb - sa)} only in the second",
+                               "Factor the shared functions into one generalised workflow, or record the overlap under 'accepted' in policy/workflow-hygiene.json with a reason.",
+                               repository=repository, kind="partial", score=len(shared) * ratio, related=b))
+    return out
 
 
 # --- registry -------------------------------------------------------------------------------
 
 def audit_manifest(manifest: dict[str, Any], repo_dir: Path, root: Path = ROOT, global_refs: set[str] | None = None,
-                   centrals: dict[str, set[str]] | None = None) -> list[Finding]:
+                   centrals: dict[str, set[str]] | None = None, filters: Filters | None = None) -> list[Finding]:
     repo = (manifest.get("repository") or {}).get("full_name", repo_dir.name)
     out: list[Finding] = []
     workflows: dict[str, Any] = manifest.get("workflows") or {}
@@ -252,7 +439,7 @@ def audit_manifest(manifest: dict[str, Any], repo_dir: Path, root: Path = ROOT, 
         elif status == "local" and not entry.get("ci"):
             out.append(finding("legacy", "info", path, f"still runs locally: {entry.get('blockers') or entry.get('reason') or 'no blocker recorded'}", "Resolve the blocker and centralise it.", repository=repo))
         if status == "local" and not entry.get("ci") and centrals and source and (root / source).is_file():
-            hit = overlap_finding(path, function_set(_load((root / source).read_text(encoding="utf-8"))), centrals, repo)
+            hit = overlap_finding(path, function_set(_load((root / source).read_text(encoding="utf-8")), filters), centrals, repo, filters)
             if hit:
                 out.append(hit)
         if status == "active":
@@ -267,10 +454,10 @@ def audit_manifest(manifest: dict[str, Any], repo_dir: Path, root: Path = ROOT, 
             out.append(finding(
                 "duplicate", "warn", ", ".join(p for p, _ in items),
                 f"{len(items)} active workflows are bound to {central}" + (" with identical source" if same else " with different sources"),
-                "Keep one binding; fold the others into its trigger contract or profile.", repository=repo))
+                "Keep one binding; fold the others into its trigger contract or profile.", repository=repo, kind="bound-twice"))
     for digest, paths in sorted(by_hash.items()):
         if len(paths) > 1:
-            out.append(finding("duplicate", "warn", ", ".join(paths), f"identical source (sha256 {digest[:12]})", "Remove all but one.", repository=repo))
+            out.append(finding("duplicate", "warn", ", ".join(paths), f"identical source (sha256 {digest[:12]})", "Remove all but one.", repository=repo, kind="identical-source"))
 
     for snap in sorted(repo_dir.glob("*.source.yml")):
         rel = snap.relative_to(root).as_posix()
@@ -289,7 +476,8 @@ def audit_manifest(manifest: dict[str, Any], repo_dir: Path, root: Path = ROOT, 
     return out
 
 
-def audit_registry(registry: Path, root: Path = ROOT, repository_id: str | None = None, centrals: dict[str, set[str]] | None = None) -> list[Finding]:
+def audit_registry(registry: Path, root: Path = ROOT, repository_id: str | None = None, centrals: dict[str, set[str]] | None = None,
+                   filters: Filters | None = None) -> list[Finding]:
     out: list[Finding] = []
     manifests: list[tuple[Path, dict[str, Any]]] = []
     for manifest_path in sorted(registry.glob("*/manifest.json")):
@@ -302,7 +490,7 @@ def audit_registry(registry: Path, root: Path = ROOT, repository_id: str | None 
     for manifest_path, manifest in manifests:
         if repository_id and manifest_path.parent.name != str(repository_id):
             continue
-        out.extend(audit_manifest(manifest, manifest_path.parent, root, global_refs, centrals))
+        out.extend(audit_manifest(manifest, manifest_path.parent, root, global_refs, centrals, filters))
     return out
 
 
@@ -322,12 +510,13 @@ def audit_api_workflows(payload: dict[str, Any] | list[Any], repository: str = "
 
 # --- workflow files -------------------------------------------------------------------------
 
-def audit_files(files: dict[str, str], repository: str = "", centrals: dict[str, set[str]] | None = None) -> list[Finding]:
+def audit_files(files: dict[str, str], repository: str = "", centrals: dict[str, set[str]] | None = None, filters: Filters | None = None) -> list[Finding]:
     """`files` maps repo-relative path -> text. Trackers are skipped for duplicate analysis."""
     out: list[Finding] = []
     sig: dict[str, list[str]] = defaultdict(list)
     names: dict[str, list[str]] = defaultdict(list)
     raw: dict[str, list[str]] = defaultdict(list)
+    local_sets: dict[str, set[str]] = {}
     for path, text in sorted(files.items()):
         is_tracker = TRACKER_MARKER in text
         if not is_tracker and ("WORKFLOWS_GATEWAY_URL" in text or "[central proxy]" in text):
@@ -342,8 +531,10 @@ def audit_files(files: dict[str, str], repository: str = "", centrals: dict[str,
         if not isinstance(doc, dict) or not isinstance(doc.get("jobs"), dict) or ("on" not in doc and True not in doc):
             out.append(finding("legacy", "warn", path, "not a valid workflow (unparseable, or missing `on` or `jobs`)", "Repair or delete it.", repository=repository))
             continue
+        fns = function_set(doc, filters)
+        local_sets[path] = fns
         if centrals:
-            hit = overlap_finding(path, function_set(doc), centrals, repository)
+            hit = overlap_finding(path, fns, centrals, repository, filters)
             if hit:
                 out.append(hit)
         sig[_step_signature(doc)].append(path)
@@ -356,11 +547,17 @@ def audit_files(files: dict[str, str], repository: str = "", centrals: dict[str,
             key = tuple(paths)
             if len(paths) > 1 and key not in seen:
                 seen.add(key)
-                out.append(finding("duplicate", "warn", ", ".join(paths), f"functionally duplicate ({why})", "Keep one.", repository=repository))
+                out.append(finding("duplicate", "warn", ", ".join(paths), f"functionally duplicate ({why})", "Keep one.", repository=repository, kind="identical-steps"))
+    out.extend(pairwise_partial(local_sets, filters or Filters(), repository, " (both local)"))
     for name, paths in names.items():
         if len(paths) > 1 and tuple(paths) not in seen:
-            out.append(finding("duplicate", "info", ", ".join(paths), f"share the display name {name!r}", "Rename or merge.", repository=repository))
+            out.append(finding("duplicate", "info", ", ".join(paths), f"share the display name {name!r}", "Rename or merge.", repository=repository, kind="same-name"))
     return out
+
+
+def audit_central_overlaps(centrals: dict[str, set[str]], filters: Filters) -> list[Finding]:
+    """Central workflows that partially duplicate each other (subset pairs are left to the purpose check)."""
+    return pairwise_partial(centrals, filters, "", " (both central)")
 
 
 def audit_central_purposes(workflow_dir: Path) -> list[Finding]:
@@ -370,24 +567,25 @@ def audit_central_purposes(workflow_dir: Path) -> list[Finding]:
         m = re.search(r"(?m)^# workflow-purpose:\s*(\S.*)$", wf.read_text(encoding="utf-8"))
         if m:
             by_purpose[re.sub(r"\s+", " ", m.group(1)).strip().lower()].append(f".github/workflows/{wf.name}")
-    return [finding("duplicate", "warn", ", ".join(paths), f"same declared purpose: {purpose[:80]}", "Merge into one generalized workflow.")
+    return [finding("duplicate", "warn", ", ".join(paths), f"same declared purpose: {purpose[:80]}", "Merge into one generalized workflow.", kind="same-purpose", related="")
             for purpose, paths in sorted(by_purpose.items()) if len(paths) > 1]
 
 
 # --- output ---------------------------------------------------------------------------------
 
-def render_markdown(findings: Iterable[Finding]) -> str:
+def render_markdown(findings: Iterable[Finding], suppressed: int = 0) -> str:
     items = list(findings)
+    note = f" {suppressed} accepted or ignored by policy/workflow-hygiene.json." if suppressed else ""
     if not items:
-        return "# Workflow hygiene\n\nNo legacy, disabled, deleted or duplicate workflows found.\n"
-    lines = ["# Workflow hygiene", "", f"{len(items)} finding(s).", ""]
+        return f"# Workflow hygiene\n\nNo legacy, disabled, deleted or duplicate workflows found.{note}\n"
+    lines = ["# Workflow hygiene", "", f"{len(items)} finding(s).{note}", ""]
     for cat in ("deleted", "disabled", "legacy", "duplicate"):
         group = [f for f in items if f["category"] == cat]
         if not group:
             continue
-        lines += [f"## {cat.capitalize()} ({len(group)})", "", "| Severity | Repository | Workflow | Detail | Action |", "| --- | --- | --- | --- | --- |"]
+        lines += [f"## {cat.capitalize()} ({len(group)})", "", "| Severity | Kind | Repository | Workflow | Detail | Action |", "| --- | --- | --- | --- | --- | --- |"]
         for f in group:
-            cells = [f["severity"], f["repository"] or "-", f"`{f['path']}`", f["detail"], f["action"]]
+            cells = [f["severity"], f["kind"] or "-", f["repository"] or "-", f"`{f['path']}`", f["detail"], f["action"]]
             lines.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
         lines.append("")
     return "\n".join(lines) + "\n"
@@ -410,31 +608,62 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--target-dir", type=Path, help="checked-out target repository")
     ap.add_argument("--workflows-json", type=Path, help="output of `gh api repos/R/actions/workflows --paginate`")
     ap.add_argument("--central-workflows", type=Path, default=ROOT / ".github" / "workflows", help="centralised workflows to compare local ones against")
-    ap.add_argument("--central", action="store_true", help="also audit this repository's own workflows for duplicate purposes")
+    ap.add_argument("--central", action="store_true", help="also audit this repository's own workflows (same purpose, partial overlap)")
     ap.add_argument("--json-out", type=Path)
     ap.add_argument("--md-out", type=Path)
     ap.add_argument("--fail-on", choices=("none", "integrity", "any"), default="none")
+    flt = ap.add_argument_group("filtering", "policy/workflow-hygiene.json sets the defaults; these flags override it")
+    flt.add_argument("--policy", type=Path, default=ROOT / "policy" / "workflow-hygiene.json")
+    flt.add_argument("--ignore-function", action="append", default=[], metavar="GLOB", help="generic function that never counts towards an overlap (repeatable)")
+    flt.add_argument("--min-shared", type=int, help="functions two workflows must share to partially overlap")
+    flt.add_argument("--min-ratio", type=float, help="shared functions as a fraction of the smaller workflow (0-1]")
+    flt.add_argument("--category", action="append", default=[], choices=("legacy", "disabled", "deleted", "duplicate"))
+    flt.add_argument("--kind", action="append", default=[], help="covered, extends, partial, identical-source, identical-steps, bound-twice, same-name, same-purpose")
+    flt.add_argument("--min-severity", choices=tuple(SEVERITY_RANK), default="info")
+    flt.add_argument("--only-repository", default="", metavar="GLOB")
+    flt.add_argument("--only-path", default="", metavar="GLOB")
+    flt.add_argument("--limit", type=int, default=0, help="show only the N highest-ranked findings")
     args = ap.parse_args(argv)
 
-    centrals = central_function_sets(args.central_workflows)
-    findings = audit_registry(args.registry, ROOT, args.repository_id, centrals)
+    try:
+        filters = load_filters(args.policy)
+    except ValueError as exc:
+        print(f"policy error: {exc}", file=sys.stderr)
+        return 2
+    if args.ignore_function:
+        filters.ignored_functions = tuple(filters.ignored_functions) + tuple(args.ignore_function)
+    if args.min_shared is not None:
+        filters.min_shared = args.min_shared
+    if args.min_ratio is not None:
+        filters.min_ratio = args.min_ratio
+    filters.categories, filters.kinds = tuple(args.category), tuple(args.kind)
+    filters.min_severity, filters.repository, filters.path, filters.limit = args.min_severity, args.only_repository, args.only_path, args.limit
+
+    centrals = central_function_sets(args.central_workflows, filters)
+    findings = audit_registry(args.registry, ROOT, args.repository_id, centrals, filters)
     if args.target_dir:
         wf_dir = args.target_dir / ".github" / "workflows"
         files = {p.relative_to(args.target_dir).as_posix(): p.read_text(encoding="utf-8", errors="replace") for p in sorted(wf_dir.glob("*.y*ml"))} if wf_dir.is_dir() else {}
-        findings += audit_files(files, args.repository, centrals)
+        findings += audit_files(files, args.repository, centrals, filters)
     if args.workflows_json:
         findings += audit_api_workflows(json.loads(args.workflows_json.read_text(encoding="utf-8")), args.repository)
     if args.central:
         findings += audit_central_purposes(ROOT / ".github" / "workflows")
+        findings += audit_central_overlaps(centrals, filters)
 
-    report = render_markdown(findings)
+    # Integrity faults are objective and are never filtered away, whatever the policy says.
+    integrity = [f for f in findings if f["integrity"]]
+    shown, suppressed = apply_filters([f for f in findings if not f["integrity"]], filters)
+    shown = integrity + shown
+
+    report = render_markdown(shown, suppressed)
     if args.json_out:
-        args.json_out.write_text(json.dumps({"findings": findings}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        args.json_out.write_text(json.dumps({"findings": shown, "suppressed": suppressed}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     if args.md_out:
         args.md_out.write_text(report, encoding="utf-8")
-    counts = {c: sum(1 for f in findings if f["category"] == c) for c in ("legacy", "disabled", "deleted", "duplicate")}
-    print(json.dumps({"total": len(findings), **counts, "integrity": sum(1 for f in findings if f["integrity"])}, sort_keys=True))
-    if should_fail(findings, args.fail_on):
+    counts = {c: sum(1 for f in shown if f["category"] == c) for c in ("legacy", "disabled", "deleted", "duplicate")}
+    print(json.dumps({"total": len(shown), **counts, "integrity": len(integrity), "suppressed": suppressed}, sort_keys=True))
+    if should_fail(shown, args.fail_on):
         print(f"workflow hygiene failed (--fail-on {args.fail_on})", file=sys.stderr)
         return 1
     return 0

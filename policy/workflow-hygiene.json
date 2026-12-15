@@ -1,0 +1,20 @@
+{
+  "ignored_functions": [
+    "curl",
+    "python:inline",
+    "gh api",
+    "git push",
+    "node",
+    "bash",
+    "sh"
+  ],
+  "thresholds": {
+    "min_shared": 3,
+    "min_ratio": 0.5,
+    "min_central_size": 3,
+    "max_prevalence": 0.25
+  },
+  "ignored_workflows": [],
+  "accepted": [],
+  "extra_tools": []
+}

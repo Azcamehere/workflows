@@ -144,4 +144,32 @@ extends, to the central workflow with the most functions. A central workflow und
 an extends target, because it would match almost anything. Target CI (`ci: true`) and trackers are never
 compared. Local entries in the registry are compared through their stored snapshots.
 
+A third kind covers **partial** duplication: some functions match but neither workflow contains the
+other. It needs at least `min_shared` shared functions making up `min_ratio` of the smaller workflow, and
+it is also checked between two local workflows of one repository and between two central workflows
+(`--central`). Partial findings are `info`: they ask for a decision, not an automatic merge.
+
+### Filtering
+
+Overlap analysis is noisy by nature, so it is filtered in layers. `policy/workflow-hygiene.json` holds
+the defaults, and CLI flags override them.
+
+~~~
+Layer                  Mechanism
+---------------------  --------------------------------------------------------------------------------
+what counts            only known tools and local scripts are functions (`extra_tools` adds more);
+                       `ignored_functions` (globs, e.g. "curl", "gh api") never count
+automatic              a function present in more than `max_prevalence` (25%) of the workflows is
+                       infrastructure and is ignored for partial overlap
+thresholds             `min_shared` (3), `min_ratio` (0.5), `min_central_size` (3, extends only)
+reviewed decisions     `accepted`: {workflow, central?, reason}; the reason is mandatory. Suppressed
+                       findings are counted in the report, never silently lost
+ignored                `ignored_workflows`: globs against `path` or `owner/repo:path`
+output                 --category, --kind, --min-severity, --only-repository, --only-path, --limit;
+                       results are ranked by severity, then score
+~~~
+
+Integrity findings (dangling `active` sources, unreferenced snapshots) bypass every filter, and a
+malformed policy file is an error rather than a silent fallback to defaults.
+
 This is a structural heuristic, so these findings are advisory: read the extras before merging them.
