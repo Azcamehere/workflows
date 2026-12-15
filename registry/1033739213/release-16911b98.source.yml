@@ -2,18 +2,17 @@ name: Merged Build & Release
 
 on:
   push:
-    branches: [ "**" ]
-  pull_request:
-    branches: [ "main" ]
+    branches: [master]
   workflow_dispatch:
 
-# ⚡ Concurrency: Cancels the entire job if a new push comes in.
+# Only the default branch consumes release versions and publishes artifacts.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: android-release-${{ github.repository }}
   cancel-in-progress: false
 
 jobs:
   build-and-release:
+    if: github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -26,6 +25,28 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Allocate canonical version
+        id: version
+        uses: HereLiesAz/workflows/.github/actions/version-contract@95935c9e46a965bc9e8c52927156bc3debf4e183
+        with:
+          target_repository: ${{ github.repository }}
+          target_sha: ${{ github.sha }}
+          target_ref_name: ${{ github.ref_name }}
+          target_ref_type: ${{ github.ref_type }}
+          token: ${{ github.token }}
+          trigger_id: ${{ github.run_id }}-${{ github.run_attempt }}
+          default_branch_only: 'true'
+
+      - name: Resolve next Android version code
+        id: android-version
+        uses: HereLiesAz/workflows/.github/actions/android-version@95935c9e46a965bc9e8c52927156bc3debf4e183
+        with:
+          mode: next
+          version-file: version.properties
+
+      - name: Restore triggering source
+        run: git switch --detach "$GITHUB_SHA"
 
       - name: Inject Google Services
         env:
@@ -91,15 +112,15 @@ jobs:
       - name: Build with Gradle
         id: gradle-build
         env:
+          APP_VERSION: ${{ steps.version.outputs.version }}
+          APP_VERSION_CODE: ${{ steps.android-version.outputs.version-code }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set +e
-          export BUILD_NUMBER=$(git rev-list --count HEAD)
-          
-          # Build the APK
-          ./gradlew assembleDebug -PversionBuild=$BUILD_NUMBER --build-cache \
+          # Build the APK with exactly the allocated version and Android code.
+          ./gradlew assembleDebug -PversionName="$APP_VERSION" -PversionCode="$APP_VERSION_CODE" --build-cache \
             -Pandroid.injected.signing.store.file=$(pwd)/app/keystore.jks \
             -Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD \
             -Pandroid.injected.signing.key.alias=$KEY_ALIAS \
@@ -146,95 +167,51 @@ jobs:
             }
 
       # ------------------------------------------------------------------
-      # RELEASE STEPS (Only run on PUSH, not Pull Requests)
+      # RELEASE STEPS
       # ------------------------------------------------------------------
-      - name: Prepare Release Variables
-        if: success() && github.event_name == 'push'
-        id: release_vars
+      - name: Verify APK metadata and prepare assets
+        env:
+          APP_VERSION: ${{ steps.version.outputs.version }}
+          APP_VERSION_CODE: ${{ steps.android-version.outputs.version-code }}
         run: |
-          export BUILD_NUMBER=$(git rev-list --count HEAD)
-          
-          # Extract version info from properties file
-          MAJOR=$(grep '^major=' version.properties | cut -d'=' -f2- | sed 's/^=//')
-          MINOR=$(grep '^minor=' version.properties | cut -d'=' -f2- | sed 's/^=//')
-
-          # Calculate Patch version programmatically based on commits since Minor update
-          MINOR_COMMIT=$(git blame -L '/^minor=/',+1 version.properties | awk '{print $1}' | tr -d '^')
-          if [ -n "$MINOR_COMMIT" ]; then
-            PATCH=$(git rev-list --count $MINOR_COMMIT..HEAD)
-          else
-            PATCH=$(grep '^patch=' version.properties | cut -d'=' -f2- | sed 's/^=//')
-          fi
-
-          VERSION_NAME="$MAJOR.$MINOR.$PATCH.$BUILD_NUMBER"
-          
-          TAG_NAME="latest-debug-v${MAJOR}.${MINOR}"
-          
-          # Dynamic App Name from settings.gradle
-          if [ -f "settings.gradle.kts" ]; then
-             APP_NAME=$(grep 'rootProject.name' settings.gradle.kts | sed -E "s/.*=.*[\"'](.*)[\"']/\1/")
-          elif [ -f "settings.gradle" ]; then
-             APP_NAME=$(grep 'rootProject.name' settings.gradle | sed -E "s/.*=.*[\"'](.*)[\"']/\1/")
-          else
-             APP_NAME="App"
-          fi
-          
-          # Locate built APK
-          APK_ORIGINAL=$(find app/build/outputs/apk/debug -name "*.apk" | head -n 1)
-          
-          if [ -z "$APK_ORIGINAL" ]; then
-             echo "Error: No APK found to release!"
-             exit 1
-          fi
-
-          TARGET_NAME="${APP_NAME}-${VERSION_NAME}-debug.apk"
-          
-          # Rename for release
-          mv "$APK_ORIGINAL" "$TARGET_NAME"
-          
-          echo "TAG_NAME=$TAG_NAME" >> $GITHUB_ENV
-          echo "APK_FILE=$TARGET_NAME" >> $GITHUB_ENV
-          
-          # Package Build Tools (Optional)
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, pathlib, shutil
+          directory = pathlib.Path("app/build/outputs/apk/debug")
+          metadata = json.loads((directory / "output-metadata.json").read_text())
+          elements = metadata["elements"]
+          assert len(elements) == 1, "Expected exactly one debug APK"
+          apk = elements[0]
+          assert apk["versionName"] == os.environ["APP_VERSION"], apk
+          assert apk["versionCode"] == int(os.environ["APP_VERSION_CODE"]), apk
+          output = pathlib.Path("release-assets")
+          output.mkdir(exist_ok=True)
+          shutil.copyfile(directory / apk["outputFile"], output / f"WiFiHaqueur-{os.environ['APP_VERSION']}-debug.apk")
+          PY
           mkdir -p build_tools_package/tools build_tools_package/native
           [ -d "app/src/main/assets/tools" ] && cp -r app/src/main/assets/tools/* build_tools_package/tools/ || true
           [ -d "app/src/main/jniLibs/arm64-v8a" ] && cp -r app/src/main/jniLibs/arm64-v8a/* build_tools_package/native/ || true
-          cd build_tools_package && zip -r ../build-tools.zip . && cd ..
+          (cd build_tools_package && zip -r "../release-assets/build-tools-$APP_VERSION.zip" .)
 
-      - name: Publish Release
-        if: success() && github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Publish release
+        uses: HereLiesAz/workflows/.github/actions/patch-grouped-release@95935c9e46a965bc9e8c52927156bc3debf4e183
+        with:
+          github-token: ${{ github.token }}
+          target-repository: ${{ github.repository }}
+          target-sha: ${{ github.sha }}
+          build-version: ${{ steps.version.outputs.version }}
+          assets: release-assets/*
+          title-prefix: WiFi Haqueur
+          asset-name-mode: require-version
+          prerelease: 'true'
+          make-latest: 'false'
 
-          # Force update tag to point to current commit
-          git tag -fa $TAG_NAME -m "Latest Debug Build"
-          git push origin $TAG_NAME --force
-
-          BUILD_TOOLS="build-tools.zip"
-
-          # Check if release exists
-          if gh release view $TAG_NAME > /dev/null 2>&1; then
-             echo "Updating existing release..."
-
-             # Clean up ONLY the build-tools asset to avoid conflicts
-             gh release delete-asset "$TAG_NAME" "$BUILD_TOOLS" -y || true
-
-             gh release edit $TAG_NAME --prerelease \
-               --title "Latest Debug Build ($TAG_NAME)" \
-               --notes "Auto-build from commit $GITHUB_SHA" \
-               --target $GITHUB_SHA
-
-             # Clobber ensures that if we re-run the workflow on the exact same commit, it replaces the APK instead of failing.
-             gh release upload $TAG_NAME "$APK_FILE" --clobber
-             [ -f "$BUILD_TOOLS" ] && gh release upload $TAG_NAME "$BUILD_TOOLS" --clobber
-          else
-             echo "Creating new release..."
-             gh release create $TAG_NAME "$APK_FILE" --prerelease \
-               --title "Latest Debug Build ($TAG_NAME)" \
-               --notes "Auto-build from commit $GITHUB_SHA" \
-               --target $GITHUB_SHA
-             [ -f "$BUILD_TOOLS" ] && gh release upload $TAG_NAME "$BUILD_TOOLS" --clobber
-          fi
+      - name: Record published Android version code
+        uses: HereLiesAz/workflows/.github/actions/android-version@95935c9e46a965bc9e8c52927156bc3debf4e183
+        with:
+          mode: record
+          version-file: version.properties
+          repository: ${{ github.repository }}
+          branch: ${{ github.event.repository.default_branch }}
+          version-code: ${{ steps.android-version.outputs.version-code }}
+          github-token: ${{ github.token }}
