@@ -1008,3 +1008,27 @@ for _ip_row in _ip_profile["matrix"]["include"]:
     assert "-PversionNameOverride=" in _ip_row["build"]
     assert _ip_row["artifact_path"] == "dist/*"
 print("Infinite Prompts reviewed desktop release contract ok")
+
+# Firebase-consuming Lexorcist builds must use the environment's complete JSON
+# rather than expanding a template whose APP_ID is unavailable.
+for _lex_hash in ("53349028cffc368ccfbe136de8b8172f2e630bef5f3af7b03bb82d928e79060c", "9499cb9e58121ffdd6224419428fbbe547aea333580b565b3992d3459af0f53d"):
+    _lex_profile = _PURPOSE_PROFILES[_lex_hash]
+    assert _lex_profile["google_services"] == "raw"
+    assert _lex_profile["require_google_services"] is True
+    assert _lex_profile["package_name"] == "com.hereliesaz.lexorcist"
+    assert _lex_profile["inject_signing_args"] is True
+# Execute the actual jq validation expression against an independent fixture.
+import json as _fj, subprocess as _fs, re as _fr
+for _firebase_path in (".github/workflows/android-github-release.yml", ".github/workflows/android-play-release.yml"):
+    _firebase_text = Path(_firebase_path).read_text(encoding="utf-8")
+    _firebase_filter = _fr.search(r"jq -e --arg package \"\$expected_package\" '([^']+)'", _firebase_text).group(1)
+    for _firebase_package, _app_id, _expected in (
+        ("com.hereliesaz.lexorcist", "1:123:android:abc", True),
+        ("com.hereliesaz.lexorcist", "", False),
+        ("com.hereliesaz.lexorcist", None, False),
+        ("com.example.other", "1:123:android:abc", False),
+    ):
+        _firebase_doc = {"client": [{"client_info": {"android_client_info": {"package_name": _firebase_package}, "mobilesdk_app_id": _app_id}}]}
+        _firebase_run = _fs.run(["jq", "-e", "--arg", "package", "com.hereliesaz.lexorcist", _firebase_filter], input=_fj.dumps(_firebase_doc), text=True, capture_output=True)
+        assert (_firebase_run.returncode == 0) is _expected, _firebase_run.stderr
+print("Firebase configuration contract ok")
