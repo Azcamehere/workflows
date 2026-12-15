@@ -72,9 +72,161 @@ def _step_signature(doc: Any) -> str:
     return hashlib.sha256("\n".join(parts).encode()).hexdigest()
 
 
+# --- functions ------------------------------------------------------------------------------
+#
+# A workflow's *functions* are what it does, independent of when it runs or how it is set up:
+# the third-party/local actions it calls and the substantive commands its scripts run. Setup
+# plumbing (checkout, toolchains, caches, artifact hand-off, shell builtins, text munging) is
+# excluded, otherwise every workflow would "overlap" every other.
+
+PLUMBING_ACTIONS = ("actions/checkout", "actions/setup-", "actions/cache", "actions/upload-artifact", "actions/download-artifact", "gradle/actions/setup-gradle")
+PLUMBING_COMMANDS = {
+    "echo", "printf", "set", "cd", "export", "exit", "test", "[", "[[", "if", "then", "else", "elif", "fi", "for", "do", "done", "while",
+    "case", "esac", "true", "false", "mkdir", "rm", "cp", "mv", "cat", "chmod", "ls", "pwd", "sleep", "read", "local", "return", "source",
+    ".", "unset", "trap", "shift", "wait", "tee", "jq", "grep", "sed", "awk", "cut", "sort", "head", "tail", "tr", "wc", "xargs", "find",
+    "basename", "dirname", "date", "env", "id", "sha256sum", "base64", "tar", "unzip", "zip", "touch", "ln", "readlink", "realpath",
+    "command", "which", "type", "printenv", "uname", "nproc", "df", "du", "mktemp", "cmp", "diff", "yes", "seq", "expr", "let",
+}
+CONTROL_WORDS = {"if", "then", "else", "elif", "do", "while", "until", "!", "time"}
+MIN_EXTENDS = 3  # a central workflow this small matches anything; do not ask for merges into it
+GIT_SUBSTANTIVE = {"push", "tag", "commit", "merge", "rebase", "cherry-pick"}
+MULTIPLEXERS = {"gh", "npm", "pnpm", "yarn", "docker", "cargo", "pip", "pip3", "kubectl", "aws", "gcloud", "firebase", "wrangler", "npx", "bundle", "fastlane"}
+_SPLIT = re.compile(r"\s*(?:&&|\|\||;|\|)\s*")
+
+
+_HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
+
+
+def _code_lines(script: str) -> list[str]:
+    """Shell lines that are commands: heredoc bodies and the inside of multi-line quotes are dropped."""
+    out: list[str] = []
+    script = re.sub(r"\\\n\s*", " ", script)  # join line continuations
+    terminators: list[str] = []
+    quote = ""
+    for raw in script.splitlines():
+        line = raw.strip()
+        if terminators:
+            if line == terminators[0]:
+                terminators.pop(0)
+            continue
+        if quote:
+            if quote in raw.replace("\\" + quote, ""):
+                quote = ""
+            continue
+        for m in _HEREDOC.finditer(line):
+            terminators.append(m.group(2))
+        # an odd number of unescaped quotes opens a multi-line string
+        for ch in ("'", '"'):
+            if len(re.findall(r"(?<!\\)" + ch, line)) % 2 == 1:
+                quote = ch
+        if line and not line.startswith("#"):
+            out.append(line)
+    return out
+
+
+def _command_tokens(script: str) -> set[str]:
+    tokens: set[str] = set()
+    for line in _code_lines(script):
+        for part in _SPLIT.split(line):
+            words = part.strip().split()
+            while words and (re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*=\S*", words[0]) or words[0] in CONTROL_WORDS):
+                words.pop(0)  # leading VAR=value assignments and `then` / `do` / `!` keywords
+            if not words:
+                continue
+            head = words[0].lstrip("(").lstrip("{").strip()
+            name = head.rsplit("/", 1)[-1]
+            if not re.fullmatch(r"[a-z0-9][a-z0-9._+-]*", name) or name in PLUMBING_COMMANDS:
+                continue  # not an executable name (heredoc leftovers, shell syntax, VARS) or plumbing
+            rest = [w for w in words[1:] if not w.startswith("-") and not w.startswith("$")]
+            if name in ("gradlew", "gradle"):
+                tokens.update(f"gradle:{w}" for w in rest if re.fullmatch(r":?[A-Za-z][\w:.-]*", w))
+            elif name == "git":
+                if rest and rest[0] in GIT_SUBSTANTIVE:
+                    tokens.add(f"git {rest[0]}")
+            elif name in MULTIPLEXERS:
+                tokens.add(f"{name} {rest[0]}" if rest else name)
+            elif name in ("python", "python3"):
+                tokens.add(f"python:{rest[0].rsplit('/', 1)[-1]}" if rest and rest[0].endswith(".py") else "python:inline")
+            else:
+                tokens.add(name)
+    return tokens
+
+
+def function_set(doc: Any) -> set[str]:
+    """The substantive functions a parsed workflow performs."""
+    out: set[str] = set()
+    jobs = doc.get("jobs") if isinstance(doc, dict) else None
+    if not isinstance(jobs, dict):
+        return out
+    for job in jobs.values():
+        if not isinstance(job, dict):
+            continue
+        if isinstance(job.get("uses"), str):
+            out.add("uses:" + job["uses"].split("@", 1)[0])
+        for step in job.get("steps") or []:
+            if not isinstance(step, dict):
+                continue
+            use = step.get("uses")
+            if isinstance(use, str):
+                action = use.split("@", 1)[0]
+                if not action.startswith(PLUMBING_ACTIONS):
+                    out.add("uses:" + action)
+            if isinstance(step.get("run"), str):
+                out |= _command_tokens(step["run"])
+    return out
+
+
+def central_function_sets(workflow_dir: Path) -> dict[str, set[str]]:
+    sets: dict[str, set[str]] = {}
+    for wf in sorted(workflow_dir.glob("*.y*ml")):
+        text = wf.read_text(encoding="utf-8")
+        fns = function_set(_load(text))
+        if fns:
+            sets[f".github/workflows/{wf.name}"] = fns
+    return sets
+
+
+def classify_overlap(local: set[str], centrals: dict[str, set[str]]) -> tuple[str, str, set[str]] | None:
+    """Compare one local workflow's functions with every central workflow.
+
+    * ``covered``: the central workflow performs every function the local one does (the local one may
+      use only part of it, or all of it). Tightest fit wins.
+    * ``extends``: the local workflow performs every function of the central one *plus extras*.
+      Largest central subset wins; its missing functions are returned.
+    Returns (kind, central_path, extras) or None. Covered beats extends: central already does the job.
+    """
+    if not local:
+        return None
+    covering = sorted(((len(fns), path) for path, fns in centrals.items() if local <= fns))
+    if covering:
+        return "covered", covering[0][1], set()
+    inside = sorted(((-len(fns), path) for path, fns in centrals.items() if len(fns) >= MIN_EXTENDS and fns < local))
+    if inside:
+        path = inside[0][1]
+        return "extends", path, local - centrals[path]
+    return None
+
+
+def overlap_finding(path: str, local: set[str], centrals: dict[str, set[str]], repository: str = "") -> Finding | None:
+    hit = classify_overlap(local, centrals)
+    if not hit:
+        return None
+    kind, central, extras = hit
+    if kind == "covered":
+        full = local == centrals[central]
+        return finding("duplicate", "warn", path,
+                       f"functionally duplicates {central}: it " + ("does exactly what it does" if full else f"uses only part of it ({len(local)} of its {len(centrals[central])} functions)"),
+                       f"Delete this workflow and request {Path(central).stem} in .github/workflow-request.yml.", repository=repository)
+    shown = ", ".join(sorted(extras)[:6]) + (" …" if len(extras) > 6 else "")
+    return finding("duplicate", "warn", path,
+                   f"does everything {central} does, plus {len(extras)} extra function(s): {shown}",
+                   f"Add the extras to {central} (generalised, behind a profile), then delete this workflow.", repository=repository)
+
+
 # --- registry -------------------------------------------------------------------------------
 
-def audit_manifest(manifest: dict[str, Any], repo_dir: Path, root: Path = ROOT, global_refs: set[str] | None = None) -> list[Finding]:
+def audit_manifest(manifest: dict[str, Any], repo_dir: Path, root: Path = ROOT, global_refs: set[str] | None = None,
+                   centrals: dict[str, set[str]] | None = None) -> list[Finding]:
     repo = (manifest.get("repository") or {}).get("full_name", repo_dir.name)
     out: list[Finding] = []
     workflows: dict[str, Any] = manifest.get("workflows") or {}
@@ -99,6 +251,10 @@ def audit_manifest(manifest: dict[str, Any], repo_dir: Path, root: Path = ROOT, 
             out.append(finding("disabled", "warn", path, f"entry is {status}: {entry.get('blockers') or entry.get('reason') or 'no reason recorded'}", "Fix the blocker or remove the entry.", repository=repo))
         elif status == "local" and not entry.get("ci"):
             out.append(finding("legacy", "info", path, f"still runs locally: {entry.get('blockers') or entry.get('reason') or 'no blocker recorded'}", "Resolve the blocker and centralise it.", repository=repo))
+        if status == "local" and not entry.get("ci") and centrals and source and (root / source).is_file():
+            hit = overlap_finding(path, function_set(_load((root / source).read_text(encoding="utf-8"))), centrals, repo)
+            if hit:
+                out.append(hit)
         if status == "active":
             if entry.get("central_workflow"):
                 by_central[entry["central_workflow"]].append((path, entry))
@@ -133,7 +289,7 @@ def audit_manifest(manifest: dict[str, Any], repo_dir: Path, root: Path = ROOT, 
     return out
 
 
-def audit_registry(registry: Path, root: Path = ROOT, repository_id: str | None = None) -> list[Finding]:
+def audit_registry(registry: Path, root: Path = ROOT, repository_id: str | None = None, centrals: dict[str, set[str]] | None = None) -> list[Finding]:
     out: list[Finding] = []
     manifests: list[tuple[Path, dict[str, Any]]] = []
     for manifest_path in sorted(registry.glob("*/manifest.json")):
@@ -146,7 +302,7 @@ def audit_registry(registry: Path, root: Path = ROOT, repository_id: str | None 
     for manifest_path, manifest in manifests:
         if repository_id and manifest_path.parent.name != str(repository_id):
             continue
-        out.extend(audit_manifest(manifest, manifest_path.parent, root, global_refs))
+        out.extend(audit_manifest(manifest, manifest_path.parent, root, global_refs, centrals))
     return out
 
 
@@ -166,7 +322,7 @@ def audit_api_workflows(payload: dict[str, Any] | list[Any], repository: str = "
 
 # --- workflow files -------------------------------------------------------------------------
 
-def audit_files(files: dict[str, str], repository: str = "") -> list[Finding]:
+def audit_files(files: dict[str, str], repository: str = "", centrals: dict[str, set[str]] | None = None) -> list[Finding]:
     """`files` maps repo-relative path -> text. Trackers are skipped for duplicate analysis."""
     out: list[Finding] = []
     sig: dict[str, list[str]] = defaultdict(list)
@@ -186,6 +342,10 @@ def audit_files(files: dict[str, str], repository: str = "") -> list[Finding]:
         if not isinstance(doc, dict) or not isinstance(doc.get("jobs"), dict) or ("on" not in doc and True not in doc):
             out.append(finding("legacy", "warn", path, "not a valid workflow (unparseable, or missing `on` or `jobs`)", "Repair or delete it.", repository=repository))
             continue
+        if centrals:
+            hit = overlap_finding(path, function_set(doc), centrals, repository)
+            if hit:
+                out.append(hit)
         sig[_step_signature(doc)].append(path)
         if doc.get("name"):
             names[str(doc["name"])].append(path)
@@ -249,17 +409,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repository", default="", help="owner/name, for labelling")
     ap.add_argument("--target-dir", type=Path, help="checked-out target repository")
     ap.add_argument("--workflows-json", type=Path, help="output of `gh api repos/R/actions/workflows --paginate`")
+    ap.add_argument("--central-workflows", type=Path, default=ROOT / ".github" / "workflows", help="centralised workflows to compare local ones against")
     ap.add_argument("--central", action="store_true", help="also audit this repository's own workflows for duplicate purposes")
     ap.add_argument("--json-out", type=Path)
     ap.add_argument("--md-out", type=Path)
     ap.add_argument("--fail-on", choices=("none", "integrity", "any"), default="none")
     args = ap.parse_args(argv)
 
-    findings = audit_registry(args.registry, ROOT, args.repository_id)
+    centrals = central_function_sets(args.central_workflows)
+    findings = audit_registry(args.registry, ROOT, args.repository_id, centrals)
     if args.target_dir:
         wf_dir = args.target_dir / ".github" / "workflows"
         files = {p.relative_to(args.target_dir).as_posix(): p.read_text(encoding="utf-8", errors="replace") for p in sorted(wf_dir.glob("*.y*ml"))} if wf_dir.is_dir() else {}
-        findings += audit_files(files, args.repository)
+        findings += audit_files(files, args.repository, centrals)
     if args.workflows_json:
         findings += audit_api_workflows(json.loads(args.workflows_json.read_text(encoding="utf-8")), args.repository)
     if args.central:

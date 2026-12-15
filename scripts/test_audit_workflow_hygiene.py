@@ -114,6 +114,74 @@ warn = [h.finding("legacy", "warn", "p", "d", "a")]
 assert h.should_fail(integrity, "integrity") and not h.should_fail(warn, "integrity")
 assert h.should_fail(warn, "any") and not h.should_fail(integrity + warn, "none")
 
+# --- functions: what a workflow does, not how it is wired ---------------------------------
+shell = """set -euo pipefail
+python - <<'PY'
+import json
+assert 1
+PY
+gh release create "$TAG" \\
+  --title "x"
+echo "multi
+apk elements
+more"
+./gradlew :app:assembleRelease bundleRelease --no-daemon -PfooBar=1 && git push origin HEAD
+if [ -f x ]; then npm publish; fi
+git config user.name x
+VAR=1 curl -fsS https://x | jq .
+"""
+assert h._command_tokens(shell) == {"curl", "gh release", "git push", "gradle::app:assembleRelease", "gradle:bundleRelease", "python:inline", "npm publish"}, h._command_tokens(shell)
+
+def doc_of(steps: list[str]) -> dict:
+    body = "".join(f"      - {s}\n" for s in steps)
+    return h._load(f"on: push\njobs:\n  j:\n    runs-on: ubuntu-latest\n    steps:\n{body}")
+
+d = doc_of(["uses: actions/checkout@v4", "uses: actions/setup-java@v4", "uses: softprops/action-gh-release@v2", "run: ./gradlew assembleRelease"])
+assert h.function_set(d) == {"uses:softprops/action-gh-release", "gradle:assembleRelease"}, h.function_set(d)  # plumbing actions excluded, pins stripped
+
+centrals = {
+    ".github/workflows/small.yml": {"a", "b"},
+    ".github/workflows/rel.yml": {"gradle:assembleRelease", "uses:softprops/action-gh-release", "keytool"},
+    ".github/workflows/big.yml": {"gradle:assembleRelease", "uses:softprops/action-gh-release", "keytool", "gh api", "curl"},
+}
+# Covered: the local workflow uses only part of a central one -> duplicate. Tightest fit wins.
+assert h.classify_overlap({"gradle:assembleRelease"}, centrals) == ("covered", ".github/workflows/rel.yml", set())
+assert h.classify_overlap({"gradle:assembleRelease", "keytool", "uses:softprops/action-gh-release"}, centrals)[:2] == ("covered", ".github/workflows/rel.yml")
+# Extends: the local workflow does everything a central one does plus extras -> merge extras, delete local.
+kind, path, extras = h.classify_overlap({"gradle:assembleRelease", "uses:softprops/action-gh-release", "keytool", "gh api", "curl", "openssl"}, centrals)
+assert (kind, path, extras) == ("extends", ".github/workflows/big.yml", {"openssl"}), (kind, path, extras)
+# Covered beats extends; a tiny central workflow is never an "extends" target; unrelated or empty -> nothing.
+assert h.classify_overlap({"a"}, centrals)[0] == "covered"
+assert h.classify_overlap({"a", "b", "zzz"}, centrals) is None, "central workflows under MIN_EXTENDS are ignored for extends"
+assert h.classify_overlap({"unrelated"}, centrals) is None and h.classify_overlap(set(), centrals) is None
+
+partial = h.overlap_finding(".github/workflows/mine.yml", {"gradle:assembleRelease"}, centrals, "o/r")
+assert partial["category"] == "duplicate" and "uses only part of it" in partial["detail"] and "Delete this workflow" in partial["action"], partial
+exact = h.overlap_finding("m.yml", centrals[".github/workflows/rel.yml"], centrals)
+assert "does exactly what it does" in exact["detail"], exact
+sup = h.overlap_finding("m.yml", centrals[".github/workflows/big.yml"] | {"openssl", "rsync"}, centrals)
+assert "plus 2 extra function(s)" in sup["detail"] and "Add the extras to .github/workflows/big.yml" in sup["action"] and "delete this workflow" in sup["action"], sup
+
+# Through audit_files: a local workflow is compared with every central workflow.
+local = "on: push\njobs:\n  j:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: ./gradlew assembleRelease\n"
+res2 = h.audit_files({".github/workflows/r.yml": local, ".github/workflows/t.yml": TRACKER}, "o/r", centrals)
+assert any("functionally duplicates" in f["detail"] and f["path"].endswith("r.yml") for f in res2), res2
+assert not any(f["path"].endswith("t.yml") for f in res2), "trackers are never compared"
+
+# Through the registry: only local, non-CI entries with a stored snapshot are compared.
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    repo = root / "registry" / "7"
+    repo.mkdir(parents=True)
+    (repo / "l.source.yml").write_text(local, encoding="utf-8")
+    (repo / "c.source.yml").write_text(local, encoding="utf-8")
+    (repo / "manifest.json").write_text(json.dumps({"repository": {"full_name": "HereLiesAz/x"}, "workflows": {
+        ".github/workflows/l.yml": {"status": "local", "blockers": ["b"], "registry_source": "registry/7/l.source.yml"},
+        ".github/workflows/c.yml": {"status": "local", "ci": True, "registry_source": "registry/7/c.source.yml"}}}), encoding="utf-8")
+    reg = h.audit_registry(root / "registry", root, None, centrals)
+    assert any(f["path"].endswith("l.yml") and "functionally duplicates" in f["detail"] for f in reg), reg
+    assert not any(f["path"].endswith("c.yml") and "functionally" in f["detail"] for f in reg), "target CI is never centralised"
+
 # --- the real registry must stay free of integrity faults (the CI gate) ---------------------
 assert not [f for f in h.audit_registry(h.ROOT / "registry", h.ROOT) if f["integrity"]], "registry has dangling references or orphaned snapshots"
 print("workflow hygiene audit ok")
