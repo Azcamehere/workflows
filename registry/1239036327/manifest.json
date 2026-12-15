@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T06:39:43+00:00",
+  "last_sync_at": "2026-12-15T05:25:46+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/doxray",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1239036327/merged-build-7328551a.source.yml",
       "source_sha256": "313b02d5e6eddc8d62c43abbf6aa4d03fda307aadfb904fd2ef0a513528dfbc1",
       "status": "local",
-      "updated_at": "2026-12-14T06:39:43+00:00"
+      "updated_at": "2026-12-15T05:25:45+00:00"
     }
   }
 }
