@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T10:15:59+00:00",
+  "last_sync_at": "2026-12-15T05:13:01+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/Conveyance",
@@ -18,7 +18,7 @@
       "required_secrets": [],
       "source_sha256": "d4f97120523083fc0700c1368559b679e3dfec9bb7e952eeb2730d7e9da3cb26",
       "status": "local",
-      "updated_at": "2026-12-14T10:15:58+00:00"
+      "updated_at": "2026-12-15T05:12:59+00:00"
     },
     ".github/workflows/android-release-aab.yml": {
       "binding": "curated",
@@ -109,7 +109,7 @@
       "registry_source": "registry/1305294832/jekyll-gh-pages-5de61e74.source.yml",
       "source_sha256": "84ab67f2cf3d432f380bf5565b0c32f5c2509376f2d2b0cf3ba7a9eb408be1fb",
       "status": "local",
-      "updated_at": "2026-12-14T10:15:58+00:00"
+      "updated_at": "2026-12-15T05:12:59+00:00"
     },
     ".github/workflows/jules-dispatch.yml": {
       "binding": "curated",
@@ -198,7 +198,7 @@
       "registry_source": "registry/1305294832/publish-multiplatform-4a41c1a2.source.yml",
       "source_sha256": "fcb626db662fd8d35363e93aabc259e7cbefefabb3a5529ffca0dbff68df19b9",
       "status": "active",
-      "updated_at": "2026-12-14T10:15:59+00:00"
+      "updated_at": "2026-12-15T05:13:01+00:00"
     },
     ".github/workflows/static.yml": {
       "name": "Deploy static content to Pages",
