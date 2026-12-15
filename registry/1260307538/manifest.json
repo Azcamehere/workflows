@@ -9,26 +9,5 @@
   },
   "schema": 2,
   "worker_url_configured": true,
-  "workflows": {
-    ".github/workflows/ci.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/ci-validation.yml",
-      "name": "CI",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1260307538/ci-899ce9c2.source.yml",
-      "source_sha256": "5fe909668facbf1604c5b7b3b84ba42ecff633f5ed2a52a4ba54180d8a0053d0",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T18:00:41+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1260307538/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T18:00:41+00:00"
-    }
-  }
+  "workflows": {}
 }

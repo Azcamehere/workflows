@@ -245,8 +245,8 @@ for _name in ("Select release grouping policy", "Update rolling release alias"):
 
 
 
-# Graffux publishes only via the shared release workflows. The archived original
-# release-aab source is retained for history, but its binding must never be routed.
+# Graffux publishes only via the shared release workflows. Its retired release-aab binding
+# was purged from the registry, so only the active shared bindings are asserted.
 import json as _json
 from semantic_catalog import PURPOSE_PROFILES as _PURPOSE_PROFILES
 
@@ -254,8 +254,7 @@ _graffux_manifest = _json.loads(
     Path("registry/1305186158/manifest.json").read_text(encoding="utf-8")
 )
 _graffux_flows = _graffux_manifest["workflows"]
-assert _graffux_flows[".github/workflows/release-aab.yml"]["status"] == "retired"
-assert "central_workflow" not in _graffux_flows[".github/workflows/release-aab.yml"]
+assert ".github/workflows/release-aab.yml" not in _graffux_flows
 assert _graffux_flows[".github/workflows/android-play-release.yml"]["status"] == "active"
 assert _graffux_flows[".github/workflows/android-github-release.yml"]["status"] == "active"
 assert not Path(".github/workflows/graffux-release-aab.yml").exists()
@@ -663,7 +662,7 @@ for _source_path, (_expected_hash, _expected_executor) in _quicloc_sources.items
     assert "VERSION_D" in _profile["build_command"]
 assert load_yaml(Path(_quicloc_manifest["workflows"][".github/workflows/android-play-release.yml"]["registry_source"]).read_text())["on"]["push"]["branches"] == ["main"]
 assert load_yaml(Path(_quicloc_manifest["workflows"][".github/workflows/android-github-release.yml"]["registry_source"]).read_text())["on"]["push"]["tags"] == ["v*"]
-assert _quicloc_manifest["workflows"][".github/workflows/release-play.yml"]["status"] == "retired"
+assert ".github/workflows/release-play.yml" not in _quicloc_manifest["workflows"]  # retired binding purged
 _quicloc_play = _RELEASE_PROFILES["ac44188d4c7565cc56dbd79c4923ba865a3fbe72084b9c6f661beb3a008e5325"]
 assert _quicloc_play["package_name"] == "com.hereliesaz.quicloc"
 assert _quicloc_play["publish_on_push"] is True

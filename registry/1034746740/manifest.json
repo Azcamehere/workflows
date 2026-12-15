@@ -10,16 +10,6 @@
   "schema": 2,
   "worker_url_configured": true,
   "workflows": {
-    ".github/workflows/android-ci.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/ci-validation.yml",
-      "name": "Android CI",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1034746740/android-ci-3798bddf.source.yml",
-      "source_sha256": "41fe12a37af090d9bbb2d801dc044c858f4620f9215678277c71d9a83a5fd22d",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:19:33+00:00"
-    },
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/android-github-release.yml",
@@ -50,27 +40,6 @@
       "status": "local",
       "updated_at": "2026-09-23T21:47:08+00:00"
     },
-    ".github/workflows/deploy-webpage.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/website-sftp-deploy.yml",
-      "name": "Deploy Webpage over FTP",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1034746740/deploy-webpage-c36a4430.source.yml",
-      "source_sha256": "961e61bc138f682e09cad9b4318e0b44ca82719e751bda9b3594acc1b7937c27",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:19:33+00:00"
-    },
-    ".github/workflows/generate-wrapper.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/qard-generate-wrapper.yml",
-      "implementation_sha256": "99fff7a3147bced98cc524a9494cb5b691095077acd298a137eb78a8264ee5aa",
-      "name": "Generate Gradle Wrapper",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1034746740/generate-wrapper-a800fedd.source.yml",
-      "source_sha256": "0fbe6665a0cab8d43c6331228abb01eabb7914190285b2df92060e841fb5aaa2",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:19:33+00:00"
-    },
     ".github/workflows/gradle.yaml": {
       "blockers": [
         "job 'dependency-submission' step 3 uses repository-bound action 'gradle/actions/dependency-submission@af1da67850ed9a4cedd57bfd976089dd991e2582'"
@@ -80,27 +49,6 @@
       "source_sha256": "1b2afec813b2bd2b96f8ca606fae5f0b042cc269c2f9201ae6ab16dc49f4ad19",
       "status": "local",
       "updated_at": "2026-12-14T08:05:24+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1034746740/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:19:33+00:00"
-    },
-    ".github/workflows/play-release.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/qard-play-release.yml",
-      "implementation_sha256": "bd6121e5c303d48dc7ed357f3c472df910b8f650818eca67c487383b5092d22b",
-      "name": "Play Release (AAB)",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1034746740/play-release-2358287c.source.yml",
-      "source_sha256": "dee6f7b8f329c64093b03787ecab565a92a6eab18a8a14c5d5d49d6815e045d0",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:19:33+00:00"
     }
   }
 }

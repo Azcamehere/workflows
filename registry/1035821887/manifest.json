@@ -10,16 +10,6 @@
   "schema": 2,
   "worker_url_configured": true,
   "workflows": {
-    ".github/workflows/build-installer.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/desktop-package.yml",
-      "name": "Build Installer",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1035821887/build-installer-45bcb117.source.yml",
-      "source_sha256": "ecaa174d3910d20491133343eb12f16cb2979108025efeced85d28a9b6e7c9b1",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:26+00:00"
-    },
     ".github/workflows/build.yml": {
       "blockers": [
         "job 'build-and-release' step 8 uses actions/github-script with runner-repository context"
@@ -29,25 +19,6 @@
       "source_sha256": "7c6962c8e43f2716f32095ccc9aec4466e439cc5954744f17b053395666c8e93",
       "status": "local",
       "updated_at": "2026-12-15T05:15:17+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1035821887/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:26+00:00"
-    },
-    ".github/workflows/jules.yml": {
-      "binding": "repository",
-      "name": "Jules Agent",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1035821887/jules-f6e68594.source.yml",
-      "source_sha256": "d7da86a671ecff0147df9b3f49f574338222bd3ff7ea1af574257e3515ccf8a4",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
     }
   }
 }

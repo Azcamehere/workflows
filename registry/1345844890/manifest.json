@@ -10,17 +10,6 @@
   "schema": 2,
   "worker_url_configured": true,
   "workflows": {
-    ".github/workflows/android-ci.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/convey-android-ci.yml",
-      "implementation_sha256": "b5e3e78a67ed10c4c0898353a1bd4532b25546932dcbd4d544e2543f64180ded",
-      "name": "Android CI",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1345844890/android-ci-3798bddf.source.yml",
-      "source_sha256": "288de6661a183bff73a573cf5c16649fc6fbdd3c0200eb0ef2557c85c0650f40",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T21:19:17+00:00"
-    },
     ".github/workflows/build.yml": {
       "ci": true,
       "name": "Build",
@@ -42,44 +31,6 @@
       "status": "local",
       "updated_at": "2026-12-15T05:23:54+00:00"
     },
-    ".github/workflows/jules-invoke.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "▶️ Jules Invoke",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1345844890/jules-invoke-b23fc002.source.yml",
-      "source_sha256": "cb2a978450da9b6dc82f8527a4ff2dbcde9af37e4e88d99e4409f217826572f0",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T21:19:17+00:00"
-    },
-    ".github/workflows/jules-review.yml": {
-      "binding": "repository",
-      "name": "🔎 Jules Review",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1345844890/jules-review-9f7b6ce5.source.yml",
-      "source_sha256": "b170093ab22ff75431fb6ea62d3e4ff1a254c5ba7352ee150e59e8dfa4b6f416",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    },
-    ".github/workflows/jules-scheduled-triage.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-scheduled-triage.yml",
-      "name": "📋 Jules Scheduled Issue Triage",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1345844890/jules-scheduled-triage-7b36475f.source.yml",
-      "source_sha256": "c5795302751261681062afb2384c0a30807517ee87a9246fcc46f874d0b0f7f1",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T21:19:17+00:00"
-    },
-    ".github/workflows/jules-triage.yml": {
-      "binding": "repository",
-      "name": "🔀 Jules Triage",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1345844890/jules-triage-5c552504.source.yml",
-      "source_sha256": "dd3c04d1b62501e2260474da42dff9fb083431b27c1b21c47b20a0dc8cb8a09c",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    },
     ".github/workflows/label.yml": {
       "blockers": [
         "job 'label' step 2 uses repository-bound action 'actions/labeler@v7'"
@@ -100,15 +51,6 @@
       "source_sha256": "54e20a27d3b54321e8ae47fcb14aa5c6abf949635065a2cb5c94c2e7e8498685",
       "status": "active",
       "updated_at": "2026-12-15T05:23:55+00:00"
-    },
-    ".github/workflows/static.yml": {
-      "binding": "repository",
-      "name": "Deploy static content to Pages",
-      "reason": "Retired: duplicate Pages deploy; jekyll-gh-pages.yml is the repository's only Pages workflow.",
-      "registry_source": "registry/1345844890/static-876bb641.source.yml",
-      "source_sha256": "8d2cf0a167b2b2b5c1ac7ed44dcf5aafb16c96bfbcddcb93b0e295ae359ee8ea",
-      "status": "retired",
-      "updated_at": "2026-12-14T09:44:31+00:00"
     },
     ".github/workflows/vendor-azrienoch.yml": {
       "blockers": [

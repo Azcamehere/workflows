@@ -30,26 +30,6 @@
       "status": "active",
       "updated_at": "2026-12-15T05:16:55+00:00"
     },
-    ".github/workflows/android.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/android-github-release.yml",
-      "name": "Build & Publish Release APK",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1044343870/android-3f3614b6.source.yml",
-      "source_sha256": "67ce04785215b3aacb24ff9d7703d6e87bfed3aacdf4ab3bd780540c47bb18cb",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:37+00:00"
-    },
-    ".github/workflows/backup.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/context-backup.yml",
-      "name": "Context Backup (Universal Surgical)",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1044343870/backup-d598524a.source.yml",
-      "source_sha256": "7b5078fd680ca4758350d8bfb6e11d675bf62a7a12bb35cd38f3a5fcb5a81349",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:37+00:00"
-    },
     ".github/workflows/build.yml": {
       "blockers": [
         "job 'build-and-release' step 9 uses actions/github-script with runner-repository context"
@@ -59,16 +39,6 @@
       "source_sha256": "64b0be216409dddf1f185805230e3f38592b305c4a0ce41dca5d157a26f644e6",
       "status": "local",
       "updated_at": "2026-12-15T05:16:56+00:00"
-    },
-    ".github/workflows/ci.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/ci-validation.yml",
-      "name": "CI",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1044343870/ci-899ce9c2.source.yml",
-      "source_sha256": "9f8da3bca25bfd3dc0b79ccbf911454b10d940e597e3bfeed73995cdc8bd8551",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:37+00:00"
     },
     ".github/workflows/jekyll-gh-pages.yml": {
       "blockers": [
@@ -80,34 +50,6 @@
       "source_sha256": "3e9c30b39b55ab79fec1e7c9fa92b1fb931865c263534450fe9880e3384070be",
       "status": "local",
       "updated_at": "2026-12-15T05:16:56+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1044343870/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:37+00:00"
-    },
-    ".github/workflows/jules.yml": {
-      "binding": "repository",
-      "name": "Jules Issue Handler",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1044343870/jules-f6e68594.source.yml",
-      "source_sha256": "c689a44e89bf2d058dac94e528148b35680dca9517028026bdc7d9a275fb615a",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    },
-    ".github/workflows/jules_branch_pr.yml": {
-      "binding": "repository",
-      "name": "Jules Branch PR Handler",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1044343870/jules_branch_pr-3fa70349.source.yml",
-      "source_sha256": "0b6425cfb535149b5cfd3db7d15c40f4489de4f3b7ee92f36319991150e519ae",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
     }
   }
 }

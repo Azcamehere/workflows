@@ -20,91 +20,6 @@
       "status": "active",
       "updated_at": "2026-12-14T08:00:28+00:00"
     },
-    ".github/workflows/backup.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/context-backup.yml",
-      "name": "Context Backup (Universal Surgical)",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1269434928/backup-d598524a.source.yml",
-      "source_sha256": "3a4f16e99f43e7ff92c92791ff368bc12e612766d692ac424a0c843deea01c71",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:23+00:00"
-    },
-    ".github/workflows/clear_cache.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/clear-cache.yml",
-      "name": "Clear Gradle Cache",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1269434928/clear_cache-7bd18479.source.yml",
-      "source_sha256": "8d05b801f0d5d9115c59300c700e6bb67ba0ca1039628ef58db639c68b6567b3",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:23+00:00"
-    },
-    ".github/workflows/deploy-sftp.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/website-sftp-deploy.yml",
-      "name": "Deploy over FTP",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1269434928/deploy-sftp-1401405c.source.yml",
-      "source_sha256": "31afe4d12a10ef30e8475e959100df371e0384d5af5dab8b41feb42fa1758291",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:23+00:00"
-    },
-    ".github/workflows/deploy-space.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/guillotine-deploy-space.yml",
-      "implementation_sha256": "053c220703a2404f96475db868e70847576f93f35aecb23abe7282c468529408",
-      "name": "Deploy T2V Space",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1269434928/deploy-space-f4187c1f.source.yml",
-      "source_sha256": "2941509ada66736d6d7692fcbd2a328de2cdd63b6ac90733fc9157681cd5827b",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:23+00:00"
-    },
-    ".github/workflows/desktop-build.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/desktop-package.yml",
-      "name": "Desktop Build",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1269434928/desktop-build-f6dce8a8.source.yml",
-      "source_sha256": "acc1dc959c04a0f3c4c42f8768b3aa469dfd5a449d0a02584cb2a98641f8d14b",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:23+00:00"
-    },
-    ".github/workflows/extensions.yml": {
-      "name": "Extensions",
-      "reason": "stale workflow: the extensions/ tree was removed from Guillotine, so every run fails before npm can start",
-      "registry_source": "registry/1269434928/extensions-416f15f6.source.yml",
-      "source_sha256": "f83360878e751d007fbc323c4f7c4affad4f4f2f1a3ef0beb44237bfbfde3d0c",
-      "status": "obsolete",
-      "updated_at": "2026-09-17T17:45:55+00:00"
-    },
-    ".github/workflows/jules-agent.yml": {
-      "name": "Jules Agent",
-      "reason": "placeholder that only echoes that Jules is not configured",
-      "registry_source": "registry/1269434928/jules-agent-e0063890.source.yml",
-      "source_sha256": "49d4893a272511ab60ac596a27698d7557a773ac28ac3d2d8fed3fe8a0d45159",
-      "status": "obsolete",
-      "updated_at": "2026-09-17T17:45:58+00:00"
-    },
-    ".github/workflows/jules-auto-merge.yml": {
-      "name": "Jules Auto-Merge Branch",
-      "reason": "placeholder that only echoes that Jules is not configured",
-      "registry_source": "registry/1269434928/jules-auto-merge-9008b8c6.source.yml",
-      "source_sha256": "9e685cca2c9fcc3ed777ee50b1d33bee7f8df30bd586189b27bce3c58c8dc0e1",
-      "status": "obsolete",
-      "updated_at": "2026-09-17T17:46:00+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1269434928/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:23+00:00"
-    },
     ".github/workflows/label.yml": {
       "blockers": [
         "job 'label__label' step 1 uses repository-bound action 'actions/labeler@v7'"
@@ -125,17 +40,6 @@
       "status": "local",
       "updated_at": "2026-12-14T08:00:29+00:00"
     },
-    ".github/workflows/mirror-models.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/guillotine-mirror-models.yml",
-      "implementation_sha256": "5d0e10b7871ecc318abf1803bc70a7f6746616da1570e05bd2b4341a904c138d",
-      "name": "Mirror models to HF",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1269434928/mirror-models-594ea6b1.source.yml",
-      "source_sha256": "d7d558bb5f45e7a88d2e1ed1b05c3295b253dc4d5064d01e955b8e04fde05889",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:23+00:00"
-    },
     ".github/workflows/release-aab.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/android-play-release.yml",
@@ -145,16 +49,6 @@
       "source_sha256": "09adb91f6846d345ebb261ae428ad9412bfbfac6fe1d1192a726b84546b46928",
       "status": "active",
       "updated_at": "2026-12-14T08:00:30+00:00"
-    },
-    ".github/workflows/release-apk.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/android-github-release.yml",
-      "name": "Compile and Release APK",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1269434928/release-apk-da6a1dd6.source.yml",
-      "source_sha256": "f74f4d32dcd258fd1e13fccce422b3900ce7eb50cfbd20e31a5dc9848f179348",
-      "status": "obsolete",
-      "updated_at": "2026-09-23T21:41:49+00:00"
     },
     ".github/workflows/release-desktop.yml": {
       "binding": "curated",
@@ -178,26 +72,6 @@
       "source_sha256": "305fa66be309d6c2781b9f99e0848487119c2fc871d7a4e7c28df9f78638e7bd",
       "status": "local",
       "updated_at": "2026-12-14T08:00:30+00:00"
-    },
-    ".github/workflows/summary.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/issue-summary.yml",
-      "name": "Summarize new issues",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1269434928/summary-bc1f0d2a.source.yml",
-      "source_sha256": "c6534bad6ca4dbda9ce365f12a5894a92729d6be5e2e0bb4944b192812aa11e2",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:23+00:00"
-    },
-    ".github/workflows/update-libs.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/android-dependency-update.yml",
-      "name": "Update Dependencies",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1269434928/update-libs-70ffc54c.source.yml",
-      "source_sha256": "320489791ba36be59acabf9ac3b0267bfaab93e7e68e4b40700a5016a90bc1ef",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:23+00:00"
     }
   }
 }

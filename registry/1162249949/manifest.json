@@ -19,16 +19,6 @@
       "source_sha256": "8dda63b83ba7cb4f88c28d889231584c4e5a815851189405dcfe8f7b78a60487",
       "status": "local",
       "updated_at": "2026-12-14T08:02:43+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1162249949/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T18:03:44+00:00"
     }
   }
 }

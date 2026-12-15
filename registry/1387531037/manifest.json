@@ -30,15 +30,6 @@
       "status": "active",
       "updated_at": "2026-12-15T05:11:39+00:00"
     },
-    ".github/workflows/android-release.yml": {
-      "binding": "repository",
-      "name": "Android Release",
-      "reason": "Retired: no-op stub that only echoes; GitHub and Play releases are already bound to android-github-release and android-play-release.",
-      "registry_source": "registry/1387531037/android-release-e36f09c9.source.yml",
-      "source_sha256": "b34445bad4ec762db141d3264b75a0a42220d30d5a6093a768164411a9f7ed63",
-      "status": "retired",
-      "updated_at": "2026-12-14T09:44:31+00:00"
-    },
     ".github/workflows/ci.yml": {
       "ci": true,
       "name": "CI",

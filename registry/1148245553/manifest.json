@@ -17,66 +17,6 @@
       "status": "library",
       "updated_at": "2026-12-15T05:15:00+00:00"
     },
-    ".github/workflows/android-ci.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/hg2gui-android-ci.yml",
-      "implementation_sha256": "972f7688243f2f08aa995dc75cf06c853c19c8993b602ec64f7f1d01f3beba70",
-      "name": "Android CI",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/android-ci-3798bddf.source.yml",
-      "source_sha256": "40d7c09991511924bfca9208376dabb8cb0387d7ae38d6047f556f4e65e05cb8",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/android-release-aab.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/android-play-release.yml",
-      "name": "Build & Publish AAB (Play)",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/android-release-aab-c7afaeed.source.yml",
-      "source_sha256": "c7e435bc33db1508560b4f5e700570d3f9544ce3d2efa16b4b7df2a60ee3c1f4",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/android-release-apk.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/android-github-release.yml",
-      "name": "Compile and Release APK",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/android-release-apk-f927747f.source.yml",
-      "source_sha256": "41ccb8c30d393fdc42a44d3b208b179f948ebc44e1c316c4e78b76f627f3bb3c",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/android-update-libs.yml": {
-      "name": "Update Dependencies",
-      "reason": "superseded by the converged Update Dependencies action",
-      "registry_source": "registry/1148245553/android-update-libs-46df0ebe.source.yml",
-      "source_sha256": "05e2b3435ae6c44dfac330372257beb8ccd0b4046cd7fb66bff57fabefb799e3",
-      "status": "obsolete",
-      "updated_at": "2026-09-14T16:03:50+00:00"
-    },
-    ".github/workflows/audit-storyboard-sheets.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/hg2gui-audit-storyboard-sheets.yml",
-      "implementation_sha256": "b16c15ce59b344fa841b200ccf64a5e49b6f38f8f071006dba5f700738f51e7f",
-      "name": "Audit storyboard sheets",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/audit-storyboard-sheets-e32f9bd6.source.yml",
-      "source_sha256": "860206683ff52a240619d46cdf72f422aa7b041cf4ba3cdb77185f97bc3a1338",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/backup.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/context-backup.yml",
-      "name": "Context Backup (Universal Surgical)",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/backup-d598524a.source.yml",
-      "source_sha256": "3a4f16e99f43e7ff92c92791ff368bc12e612766d692ac424a0c843deea01c71",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
     ".github/workflows/ci.yml": {
       "ci": true,
       "name": "CI",
@@ -86,36 +26,6 @@
       "source_sha256": "d5f4431a4042f2a0a29038fba6ffca8003f8cd5bf5445707f9c20e31e6577a86",
       "status": "local",
       "updated_at": "2026-12-15T05:15:00+00:00"
-    },
-    ".github/workflows/clear_cache.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/clear-cache.yml",
-      "name": "Clear Gradle Cache",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/clear_cache-7bd18479.source.yml",
-      "source_sha256": "5d40dac9f75a6e3e651ff6a4b1c8e7bf52b09178d0aa30c586d3fbef46694fca",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/code-quality.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/ci-validation.yml",
-      "name": "Code Quality",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/code-quality-dd34ada1.source.yml",
-      "source_sha256": "e0453104ae87efbcbaff88ffbf48bb4f13960d6793b9b0961e26930e9738b5c3",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/deploy-sftp.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/website-sftp-deploy.yml",
-      "name": "Deploy over FTP",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/deploy-sftp-1401405c.source.yml",
-      "source_sha256": "b0ef23a564e122b032f710d57a50a0d08fa49b142386df869c99f960f4e5be8b",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
     },
     ".github/workflows/jekyll-gh-pages.yml": {
       "blockers": [
@@ -128,64 +38,6 @@
       "status": "local",
       "updated_at": "2026-12-15T05:15:01+00:00"
     },
-    ".github/workflows/jules-dispatch.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "🔀 Jules Dispatch",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/jules-dispatch-800d0b01.source.yml",
-      "source_sha256": "17c13d04cfa6d1e55af692790eaab5608a1b4b511a1f66e56ec133a8803eb5da",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/jules-invoke.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "▶️ Jules Invoke",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/jules-invoke-b23fc002.source.yml",
-      "source_sha256": "cb2a978450da9b6dc82f8527a4ff2dbcde9af37e4e88d99e4409f217826572f0",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/jules-review.yml": {
-      "binding": "repository",
-      "name": "🔎 Jules Review",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1148245553/jules-review-9f7b6ce5.source.yml",
-      "source_sha256": "095ccdd376c8104c6cec057a3063277d7bebf959dea52e771fb6954a1dad87f1",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    },
-    ".github/workflows/jules-scheduled-triage.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-scheduled-triage.yml",
-      "name": "📋 Jules Scheduled Issue Triage",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/jules-scheduled-triage-7b36475f.source.yml",
-      "source_sha256": "417422c330b5c2c0b37ef35eb18ec3c5424671bffa96288d868e69202fef8327",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/jules-triage.yml": {
-      "binding": "repository",
-      "name": "🔀 Jules Triage",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1148245553/jules-triage-5c552504.source.yml",
-      "source_sha256": "666dc0356afc3367ddf728d28ee0ae07d65f852d81d86813a510f071921a2026",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    },
     ".github/workflows/label.yml": {
       "blockers": [
         "job 'label__label' step 1 uses repository-bound action 'actions/labeler@v7'"
@@ -195,67 +47,6 @@
       "source_sha256": "ef659612eaf9616c22557d05db95a200d1daf95bd74f98a7666250fc6b88b68b",
       "status": "local",
       "updated_at": "2026-12-15T05:15:02+00:00"
-    },
-    ".github/workflows/materialize-animation-boundaries.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/hg2gui-materialize-animation-boundaries.yml",
-      "implementation_sha256": "8056b3eec1b9ddfaf0e4d7e4766bc9551f26d31df9da6afb1212c3ad00a550d7",
-      "name": "Materialize animation boundaries",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/materialize-animation-boundaries-3f5c3cd9.source.yml",
-      "source_sha256": "e7d634059ddc056b216cc13ab5f4ef63440498200e82b4ca02f857d37133f796",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/merged-build.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/hg2gui-merged-build.yml",
-      "implementation_sha256": "5716c082eda0b601e55928ecb3fe1525231471fbd8114125ed9201b2885728fa",
-      "name": "Merged Build & Release",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/merged-build-7328551a.source.yml",
-      "source_sha256": "e92084b6fddbc2347ef9b23c344d25fa643c2a8ac99a68326d4be33037b7b419",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/release-play.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/hg2gui-release-play.yml",
-      "implementation_sha256": "54a5db9145456032e4e0edf36059c527b5cf458d4b9152731958f4e260235bc6",
-      "name": "Release to Play",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/release-play-9e558a96.source.yml",
-      "source_sha256": "1bfa81e3c54b72a86189006020d2ed55043bed3ca963ac752ed9c0022d28e692",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/static.yml": {
-      "name": "Deploy static content to Pages",
-      "reason": "duplicate GitHub Pages deployment; .github/workflows/jekyll-gh-pages.yml is the canonical deployment workflow",
-      "registry_source": "registry/1148245553/static-876bb641.source.yml",
-      "source_sha256": "8d2cf0a167b2b2b5c1ac7ed44dcf5aafb16c96bfbcddcb93b0e295ae359ee8ea",
-      "status": "obsolete",
-      "updated_at": "2026-09-14T01:07:05+00:00"
-    },
-    ".github/workflows/summary.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/issue-summary.yml",
-      "name": "Summarize new issues",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/summary-bc1f0d2a.source.yml",
-      "source_sha256": "9158d4587eeca12602514ad7da12f02c600029539ba1567bf63b405d972b65ff",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
-    },
-    ".github/workflows/update-libs.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/android-dependency-update.yml",
-      "name": "Update Dependencies",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1148245553/update-libs-70ffc54c.source.yml",
-      "source_sha256": "8e5f1bac9cf34a4b89d0d49d1a137c46a18212420d820f3103e5020b6628a0ff",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:21:06+00:00"
     }
   }
 }

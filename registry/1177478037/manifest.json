@@ -29,17 +29,6 @@
       "source_sha256": "ac44188d4c7565cc56dbd79c4923ba865a3fbe72084b9c6f661beb3a008e5325",
       "status": "active",
       "updated_at": "2026-12-14T08:05:52+00:00"
-    },
-    ".github/workflows/release-play.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/quicloc-release-play.yml",
-      "implementation_sha256": "1770c7f951ab0800665d17efcbe1964a5992deb92acef75373307d822a9d5a71",
-      "name": "Release to Play",
-      "reason": "Superseded by central Android Play Release binding; do not resurrect obsolete repository-specific executor",
-      "registry_source": "registry/1177478037/release-play-9e558a96.source.yml",
-      "source_sha256": "3709a185dfda7333be584e68d724a7370e1611d80005d8967f3fa46b31c82543",
-      "status": "retired",
-      "updated_at": "2026-09-22T18:45:19+00:00"
     }
   }
 }

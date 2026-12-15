@@ -30,14 +30,6 @@
       "status": "active",
       "updated_at": "2026-12-14T06:39:39+00:00"
     },
-    ".github/workflows/android-release.yml": {
-      "name": "Android Release",
-      "reason": "android-release retired; Android apps use android-play-release and android-github-release",
-      "registry_source": "registry/1356357185/android-release-e36f09c9.source.yml",
-      "source_sha256": "cd3d4388f8a71e7a5a395cad6f1839503325b2bc3688e7b8d578795197e08274",
-      "status": "obsolete",
-      "updated_at": "2026-10-09T00:00:00+00:00"
-    },
     ".github/workflows/ci.yml": {
       "ci": true,
       "name": "CI",
@@ -58,26 +50,6 @@
       "status": "active",
       "updated_at": "2026-12-14T06:39:40+00:00"
     },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "\ud83d\ude08 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1356357185/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:02+00:00"
-    },
-    ".github/workflows/morphont-publish.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/android-play-release.yml",
-      "name": "Publish Android",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1356357185/morphont-publish-ff4b8442.source.yml",
-      "source_sha256": "825e6e5a5cbc7d80f2854e239557599c354131b24dee94d3c14b806f640ce98b",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:02+00:00"
-    },
     ".github/workflows/pages.yml": {
       "blockers": [
         "job 'deploy' deploys to the runner repository's github-pages environment",
@@ -88,17 +60,6 @@
       "source_sha256": "0d6e83d8bfce4e958d8f83f1cdbf6c8fe3d8dbfcf2898cafdad3fadaada4323c",
       "status": "local",
       "updated_at": "2026-12-14T06:39:40+00:00"
-    },
-    ".github/workflows/platform-parity.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/morphont-platform-parity.yml",
-      "implementation_sha256": "fb977d9782025832ae1dc1d3a332d793363a8c3d5e715e91cc4a3d4b1e45ec9c",
-      "name": "Platform Parity",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1356357185/platform-parity-714a2e97.source.yml",
-      "source_sha256": "9b13357cb67d7b8859156b62bc7bd401ae029d8c5fff0960975a23f5d8525456",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:02+00:00"
     }
   }
 }
