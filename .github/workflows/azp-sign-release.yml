@@ -151,10 +151,10 @@ jobs:
           node-version: '20'
       - name: Sign released .azp assets
         env:
-          AZP_PRIVATE_KEY: ${{ secrets.AZP_PRIVATE_KEY }}
+          AZPHALT_PACKAGE_SIGNING_KEY: ${{ secrets.AZPHALT_PACKAGE_SIGNING_KEY }}
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           TAG: ${{ fromJSON(inputs.target_event_json).release.tag_name }}
-        run: "if [ -z \"$AZP_PRIVATE_KEY\" ]; then echo \"::error::AZP_PRIVATE_KEY is not set; refusing to leave .azp assets unsigned\"; exit 1; fi\nTAG=\"${TAG:-$(gh release view -R \"$TARGET_REPOSITORY\" --json tagName -q .tagName 2>/dev/null || true)}\"\nif [ -z \"$TAG\" ]; then echo \"no release to sign\"; exit 0; fi\nnpm install --no-audit --no-fund --ignore-scripts @azphalt/azp@0.7.0\nmkdir sign && cd sign\nif ! gh release download \"$TAG\" -R \"$TARGET_REPOSITORY\" -p '*.azp'; then echo \"no .azp assets\"; exit 0; fi\nnode -e '\n  const fs = require(\"fs\");\n  const { signAzp } = require(\"@azphalt/azp\");\n  const pk = process.env.AZP_PRIVATE_KEY;\n  let n = 0;\n  for (const f of fs.readdirSync(\".\").filter((x) => x.endsWith(\".azp\"))) {\n    fs.writeFileSync(f, signAzp(fs.readFileSync(f), { privateKey: pk }));\n    console.log(\"signed \" + f);\n    n++;\n  }\n  if (!n) console.log(\"no .azp files downloaded\");\n'\ngh release upload \"$TAG\" *.azp --clobber -R \"$TARGET_REPOSITORY\"\n"
+        run: "if [ -z \"$AZPHALT_PACKAGE_SIGNING_KEY\" ]; then echo \"::error::AZPHALT_PACKAGE_SIGNING_KEY is not set; refusing to leave .azp assets unsigned\"; exit 1; fi\nTAG=\"${TAG:-$(gh release view -R \"$TARGET_REPOSITORY\" --json tagName -q .tagName 2>/dev/null || true)}\"\nif [ -z \"$TAG\" ]; then echo \"no release to sign\"; exit 0; fi\nnpm install --no-audit --no-fund --ignore-scripts @azphalt/azp@0.7.0\nmkdir sign && cd sign\nif ! gh release download \"$TAG\" -R \"$TARGET_REPOSITORY\" -p '*.azp'; then echo \"no .azp assets\"; exit 0; fi\nnode -e '\n  const fs = require(\"fs\");\n  const { signAzp } = require(\"@azphalt/azp\");\n  const pk = process.env.AZPHALT_PACKAGE_SIGNING_KEY;\n  let n = 0;\n  for (const f of fs.readdirSync(\".\").filter((x) => x.endsWith(\".azp\"))) {\n    fs.writeFileSync(f, signAzp(fs.readFileSync(f), { privateKey: pk }));\n    console.log(\"signed \" + f);\n    n++;\n  }\n  if (!n) console.log(\"no .azp files downloaded\");\n'\ngh release upload \"$TAG\" *.azp --clobber -R \"$TARGET_REPOSITORY\"\n"
     needs: central_check_start
     if: ${{ inputs.target_event_name != 'pull_request' || fromJSON(inputs.target_event_json).pull_request.head.repo.fork != true }}
     permissions:
@@ -179,7 +179,8 @@ jobs:
       TARGET_RUN_ATTEMPT: ${{ inputs.target_run_attempt }}
       TARGET_WORKFLOW_REF: ${{ inputs.target_workflow_ref }}
       TARGET_WORKFLOW_NAME: ${{ inputs.target_workflow_name }}
-    environment: ${{ inputs.target_repository_name }}
+    # Shared store signing identity, not a target-repository credential.
+    environment: azphalt
   central_check_finish:
     if: ${{ always() }}
     needs:

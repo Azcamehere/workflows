@@ -59,13 +59,19 @@ class CentralSignAzpWorkflow(unittest.TestCase):
         from ruamel.yaml import YAML
 
         doc = YAML(typ="safe").load(read(self.path))
-        steps = doc["jobs"]["sign"]["steps"]
-        self.run = next(s["run"] for s in steps if s.get("name") == "Sign released .azp assets")
+        self.job = doc["jobs"]["sign"]
+        self.step = next(s for s in self.job["steps"] if s.get("name") == "Sign released .azp assets")
+        self.run = self.step["run"]
+
+    def test_shared_azphalt_signing_identity(self):
+        self.assertEqual(self.job["environment"], "azphalt")
+        self.assertEqual(self.step["env"]["AZPHALT_PACKAGE_SIGNING_KEY"],
+                         "${{ secrets.AZPHALT_PACKAGE_SIGNING_KEY }}")
 
     def test_missing_signing_key_fails(self):
-        self.assertIn('[ -z "$AZP_PRIVATE_KEY" ]', self.run)
+        self.assertIn('[ -z "$AZPHALT_PACKAGE_SIGNING_KEY" ]', self.run)
         self.assertNotIn("not set - skipping", self.run)
-        self.assertRegex(self.run, r'AZP_PRIVATE_KEY[^\n]*; exit 1; fi')
+        self.assertRegex(self.run, r'AZPHALT_PACKAGE_SIGNING_KEY[^\n]*; exit 1; fi')
 
     def test_package_is_pinned_without_install_scripts(self):
         self.assertIn("npm install --no-audit --no-fund --ignore-scripts @azphalt/azp@0.7.0", self.run)
