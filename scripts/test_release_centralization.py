@@ -264,7 +264,7 @@ for _path in (".github/workflows/android-play-release.yml", ".github/workflows/a
     _wf = Path(_path).read_text(encoding="utf-8")
     assert "require_google_services // false" in _wf
     assert "The target-named central environment is missing GOOGLE_SERVICES" in _wf
-    assert "GOOGLE_SERVICES is not valid Firebase JSON for $expected_package" in _wf
+    assert "GOOGLE_SERVICES must contain a Firebase client with a nonempty Google App ID for $expected_package" in _wf
     assert "client_info.android_client_info.package_name == $package" in _wf
 
 for _path in (".github/workflows/android-play-release.yml", ".github/workflows/android-github-release.yml"):
