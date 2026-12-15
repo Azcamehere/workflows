@@ -7,93 +7,77 @@
   "groups": [
     {
       "bindings": {
-        "": 34,
-        "curated": 5,
-        "repository": 1
+        "curated": 50
       },
-      "count": 40,
-      "distinct_source_hashes": 35,
-      "effects": [
-        "android-build",
-        "artifact-upload",
-        "github-release",
-        "huggingface-publish",
-        "lint",
-        "tests"
-      ],
+      "count": 50,
+      "distinct_source_hashes": 50,
+      "effects": [],
       "names": [
-        "Android CI",
-        "Android Release Build",
-        "App Release",
-        "Build and Release",
-        "Compile and Release APK",
-        "Merged Build & Release",
-        "Merged Build (Debug)",
-        "On-Demand Release Build",
-        "PR Verification & Merge Release",
-        "Release Desktop Installers"
+        "Android GitHub Release",
+        "Android Play Release",
+        "CueDetat Android GitHub Release",
+        "Desktop Release",
+        "Desktop and TV Release",
+        "Graffux Android GitHub Release",
+        "Graffux Android Play Release",
+        "Guillotine GitHub Release",
+        "IDEaz Android GitHub Release",
+        "IDEaz Android Play Release",
+        "Lamplight Android GitHub Release",
+        "Lamplight Android Play Release",
+        "QaRd Android GitHub Release",
+        "QaRd Android Play Release",
+        "ReUp Android GitHub Release",
+        "ReUp Android Play Release",
+        "illumera Android GitHub Release",
+        "illumera Android Play Release"
       ],
-      "purpose": "android-build-and-github-release",
+      "purpose": "release-other",
       "repositories": [
-        "HereLiesAz/AzNavRail",
-        "HereLiesAz/BarBacker",
-        "HereLiesAz/BluSnu",
-        "HereLiesAz/CaptureTheFlag",
+        "HereLiesAz/BarCodeNcrypt",
+        "HereLiesAz/Burning-iBridge",
         "HereLiesAz/CleanUnderwear",
-        "HereLiesAz/Conveyance",
+        "HereLiesAz/Click",
         "HereLiesAz/CueDetat",
-        "HereLiesAz/Et2Brutus",
-        "HereLiesAz/GraffitiXR",
         "HereLiesAz/Graffux",
         "HereLiesAz/Guillotine",
         "HereLiesAz/IDEaz",
-        "HereLiesAz/IDEaz-android",
-        "HereLiesAz/LeFauxPass",
-        "HereLiesAz/Liperty",
         "HereLiesAz/LogKitty",
-        "HereLiesAz/MCPserved",
         "HereLiesAz/MadeMeDance",
-        "HereLiesAz/MagNom",
+        "HereLiesAz/MeatPiety",
+        "HereLiesAz/Middleman",
         "HereLiesAz/QaRd",
-        "HereLiesAz/RedBlightDistrict",
-        "HereLiesAz/SIMplyManaged",
+        "HereLiesAz/QuicLoc",
+        "HereLiesAz/ReUp",
+        "HereLiesAz/TheLexorcist",
         "HereLiesAz/WaveFrom",
-        "HereLiesAz/WifiHaqueur",
-        "HereLiesAz/azphalt",
-        "HereLiesAz/convey-web",
-        "HereLiesAz/conveyance-bacterium",
-        "HereLiesAz/conveyance-expressive",
-        "HereLiesAz/conveyance-liquid",
-        "HereLiesAz/doxray",
-        "HereLiesAz/lunchheir",
-        "HereLiesAz/sir-match-a-lot"
+        "HereLiesAz/aive",
+        "HereLiesAz/camera-unroll",
+        "HereLiesAz/clappiest",
+        "HereLiesAz/illumera",
+        "HereLiesAz/infinite-prompts",
+        "HereLiesAz/lamplight",
+        "HereLiesAz/morphont",
+        "HereLiesAz/rifling",
+        "HereLiesAz/sir-match-a-lot",
+        "HereLiesAz/stencil-artist"
       ],
       "source_paths": [
-        ".github/workflows/android-ci.yml",
-        ".github/workflows/android-release-apk.yml",
-        ".github/workflows/android_debug_apk_release.yml",
-        ".github/workflows/android_release.yml",
-        ".github/workflows/app-release.yml",
-        ".github/workflows/build-and-release.yml",
-        ".github/workflows/build-apk.yml",
-        ".github/workflows/build-mobile.yml",
-        ".github/workflows/build-release.yml",
-        ".github/workflows/build.yml",
-        ".github/workflows/merged-build.yml",
-        ".github/workflows/merged_build.yml",
-        ".github/workflows/release-apk.yml",
-        ".github/workflows/release-desktop.yml",
-        ".github/workflows/release.yml"
+        ".github/workflows/android-github-release.yml",
+        ".github/workflows/android-play-release.yml",
+        ".github/workflows/desktop-release.yml"
       ]
     },
     {
       "bindings": {
-        "": 38
+        "": 37,
+        "curated": 1
       },
       "count": 38,
-      "distinct_source_hashes": 19,
+      "distinct_source_hashes": 22,
       "effects": [
-        "pages-deploy"
+        "pages-deploy",
+        "repository-visibility"
       ],
       "names": [
         "Deploy Docs",
@@ -107,6 +91,7 @@
         "Deploy docs to GitHub Pages",
         "Deploy static content to Pages",
         "Deploy to GitHub Pages",
+        "GitHub Pages Deploy",
         "Publish specimen to GitHub Pages"
       ],
       "purpose": "github-pages-deploy",
@@ -118,6 +103,7 @@
         "HereLiesAz/CueDetat",
         "HereLiesAz/Damned",
         "HereLiesAz/Dubious",
+        "HereLiesAz/ExtrusionExtraction",
         "HereLiesAz/GraffitiXR",
         "HereLiesAz/Graffux",
         "HereLiesAz/Guillotine",
@@ -154,6 +140,7 @@
         ".github/workflows/deploy-pages.yml",
         ".github/workflows/deploy.yml",
         ".github/workflows/deploy_frontend.yml",
+        ".github/workflows/github-pages-deploy.yml",
         ".github/workflows/jekyll-gh-pages.yml",
         ".github/workflows/pages.yml",
         ".github/workflows/static.yml"
@@ -161,54 +148,77 @@
     },
     {
       "bindings": {
-        "curated": 31,
+        "": 27,
+        "curated": 4,
         "repository": 1
       },
       "count": 32,
-      "distinct_source_hashes": 32,
-      "effects": [],
-      "names": [
-        "Android GitHub Release",
-        "Android Play Release",
-        "Android Release",
-        "CueDetat Android GitHub Release",
-        "Desktop Release",
-        "Desktop and TV Release",
-        "Graffux Android GitHub Release",
-        "Graffux Android Play Release",
-        "Guillotine GitHub Release",
-        "IDEaz Android GitHub Release",
-        "IDEaz Android Play Release",
-        "Lamplight Android GitHub Release",
-        "Lamplight Android Play Release",
-        "illumera Android GitHub Release",
-        "illumera Android Play Release"
+      "distinct_source_hashes": 29,
+      "effects": [
+        "android-build",
+        "artifact-upload",
+        "github-release",
+        "huggingface-publish",
+        "lint",
+        "tests"
       ],
-      "purpose": "release-other",
+      "names": [
+        "Android CI",
+        "Android Release Build",
+        "App Release",
+        "Build and Release",
+        "CI",
+        "Compile and Release APK",
+        "Merged Build & Release",
+        "Merged Build (Debug)",
+        "On-Demand Release Build",
+        "Release Desktop Installers"
+      ],
+      "purpose": "android-build-and-github-release",
       "repositories": [
-        "HereLiesAz/Burning-iBridge",
+        "HereLiesAz/AzNavRail",
+        "HereLiesAz/BarBacker",
+        "HereLiesAz/BluSnu",
         "HereLiesAz/CaptureTheFlag",
         "HereLiesAz/CleanUnderwear",
+        "HereLiesAz/Conveyance",
         "HereLiesAz/CueDetat",
-        "HereLiesAz/Graffux",
+        "HereLiesAz/Et2Brutus",
+        "HereLiesAz/GraffitiXR",
         "HereLiesAz/Guillotine",
         "HereLiesAz/IDEaz",
+        "HereLiesAz/IDEaz-android",
+        "HereLiesAz/Liperty",
         "HereLiesAz/LogKitty",
         "HereLiesAz/MadeMeDance",
-        "HereLiesAz/MeatPiety",
-        "HereLiesAz/TheLexorcist",
-        "HereLiesAz/aive",
-        "HereLiesAz/clappiest",
-        "HereLiesAz/illumera",
-        "HereLiesAz/lamplight",
-        "HereLiesAz/morphont",
+        "HereLiesAz/MagNom",
+        "HereLiesAz/QaRd",
+        "HereLiesAz/RedBlightDistrict",
+        "HereLiesAz/SIMplyManaged",
+        "HereLiesAz/WaveFrom",
+        "HereLiesAz/azphalt",
+        "HereLiesAz/convey-web",
+        "HereLiesAz/conveyance-bacterium",
+        "HereLiesAz/conveyance-expressive",
+        "HereLiesAz/conveyance-liquid",
+        "HereLiesAz/doxray",
+        "HereLiesAz/lunchheir",
         "HereLiesAz/sir-match-a-lot"
       ],
       "source_paths": [
-        ".github/workflows/android-github-release.yml",
-        ".github/workflows/android-play-release.yml",
-        ".github/workflows/android-release.yml",
-        ".github/workflows/desktop-release.yml"
+        ".github/workflows/android-ci.yml",
+        ".github/workflows/android-release-apk.yml",
+        ".github/workflows/android_debug_apk_release.yml",
+        ".github/workflows/android_release.yml",
+        ".github/workflows/app-release.yml",
+        ".github/workflows/build-and-release.yml",
+        ".github/workflows/build-mobile.yml",
+        ".github/workflows/build-release.yml",
+        ".github/workflows/build.yml",
+        ".github/workflows/merged-build.yml",
+        ".github/workflows/merged_build.yml",
+        ".github/workflows/release-apk.yml",
+        ".github/workflows/release-desktop.yml"
       ]
     },
     {
@@ -216,7 +226,7 @@
         "": 21
       },
       "count": 21,
-      "distinct_source_hashes": 7,
+      "distinct_source_hashes": 8,
       "effects": [
         "labeling"
       ],
@@ -253,127 +263,73 @@
     },
     {
       "bindings": {
-        "": 3,
-        "curated": 4,
-        "repository": 1
-      },
-      "count": 8,
-      "distinct_source_hashes": 8,
-      "effects": [
-        "artifact-upload",
-        "lint",
-        "tests"
-      ],
-      "names": [
-        "BITCOS Engine",
-        "Build",
-        "CI",
-        "Deploy Capture Relay",
-        "Deploy MeatPiety Worker",
-        "Deploy Web App",
-        "Deploy Worker",
-        "Experiment 001"
-      ],
-      "purpose": "ci-validation",
-      "repositories": [
-        "HereLiesAz/CueDetat",
-        "HereLiesAz/MeatPiety",
-        "HereLiesAz/aive",
-        "HereLiesAz/convey-web",
-        "HereLiesAz/illumera",
-        "HereLiesAz/onwordly",
-        "HereLiesAz/stremio-soundtrack"
-      ],
-      "source_paths": [
-        ".github/workflows/bitcos-engine.yml",
-        ".github/workflows/build.yml",
-        ".github/workflows/capture-relay-deploy.yml",
-        ".github/workflows/ci.yml",
-        ".github/workflows/deploy.yml",
-        ".github/workflows/experiment.yml",
-        ".github/workflows/web-deploy.yml",
-        ".github/workflows/worker-deploy.yml"
-      ]
-    },
-    {
-      "bindings": {
-        "": 8
-      },
-      "count": 8,
-      "distinct_source_hashes": 8,
-      "effects": [],
-      "names": [
-        "Assign Jules to Issues",
-        "Jules Issue Handler"
-      ],
-      "purpose": "jules-issue-automation",
-      "repositories": [
-        "HereLiesAz/BarBacker",
-        "HereLiesAz/BluSnu",
-        "HereLiesAz/Click",
-        "HereLiesAz/CueDetat",
-        "HereLiesAz/Et2Brutus",
-        "HereLiesAz/LogKitty",
-        "HereLiesAz/TheLexorcist",
-        "HereLiesAz/pwnagotchiOnAndroid"
-      ],
-      "source_paths": [
-        ".github/workflows/assign-jules.yml",
-        ".github/workflows/jules-issue-handler.yml",
-        ".github/workflows/jules.yml"
-      ]
-    },
-    {
-      "bindings": {
-        "": 1,
-        "curated": 5,
+        "": 5,
+        "curated": 7,
         "repository": 2
       },
-      "count": 8,
-      "distinct_source_hashes": 8,
+      "count": 14,
+      "distinct_source_hashes": 13,
       "effects": [],
       "names": [
         "CI",
         "Kaggle Experiment 001",
+        "Native Package Validation",
         "Orchestration Specialist Training",
+        "Pages",
+        "Propose verified A2A agents for signed Azphalt publication",
         "Publish Admin Staging",
-        "Publish to GitHub Packages",
-        "Security Review",
-        "Stroke data \u2192 Kaggle"
+        "Publish Kotlin",
+        "Publish PyPI",
+        "Publish npm",
+        "Stroke data \u2192 Kaggle",
+        "Termux proot watch",
+        "Vendor Azrienoch"
       ],
       "purpose": "needs-manual-review",
       "repositories": [
         "HereLiesAz/CaptureTheFlag",
+        "HereLiesAz/ExtrusionExtraction",
         "HereLiesAz/Graffux",
         "HereLiesAz/aive",
         "HereLiesAz/azphalt",
         "HereLiesAz/convey",
+        "HereLiesAz/convey-web",
         "HereLiesAz/hereliesaz.github.io",
-        "HereLiesAz/onwordly"
+        "HereLiesAz/infinite-prompts",
+        "HereLiesAz/onwordly",
+        "HereLiesAz/otherwise"
       ],
       "source_paths": [
         ".github/workflows/ci.yml",
+        ".github/workflows/desktop-package.yml",
         ".github/workflows/kaggle-experiment.yml",
         ".github/workflows/orchestration-specialist-training.yml",
-        ".github/workflows/publish-packages.yml",
+        ".github/workflows/pages.yml",
+        ".github/workflows/promote-searcha2a.yml",
+        ".github/workflows/publish-kotlin.yml",
+        ".github/workflows/publish-npm.yml",
+        ".github/workflows/publish-pypi.yml",
         ".github/workflows/publish_admin_staging.yml",
-        ".github/workflows/security-review.yml",
-        ".github/workflows/stroke-data-kaggle.yml"
+        ".github/workflows/stroke-data-kaggle.yml",
+        ".github/workflows/termux-proot-watch.yml",
+        ".github/workflows/vendor-azrienoch.yml"
       ]
     },
     {
       "bindings": {
-        "": 5,
+        "": 12,
         "curated": 1
       },
-      "count": 6,
-      "distinct_source_hashes": 6,
+      "count": 13,
+      "distinct_source_hashes": 13,
       "effects": [
         "android-build",
         "artifact-upload"
       ],
       "names": [
         "Android CI",
+        "Android Debug CI",
+        "Build",
         "CI",
         "Merged Build & Release",
         "PR CI",
@@ -382,54 +338,181 @@
       ],
       "purpose": "android-build",
       "repositories": [
+        "HereLiesAz/BarCodeNcrypt",
         "HereLiesAz/CueDetat",
         "HereLiesAz/IDEaz",
+        "HereLiesAz/LeFauxPass",
+        "HereLiesAz/Middleman",
         "HereLiesAz/SphereSLAM",
         "HereLiesAz/TheLexorcist",
-        "HereLiesAz/lamplight"
+        "HereLiesAz/WifiHaqueur",
+        "HereLiesAz/camera-unroll",
+        "HereLiesAz/convey",
+        "HereLiesAz/lamplight",
+        "HereLiesAz/rifling"
       ],
       "source_paths": [
         ".github/workflows/android-ci.yml",
+        ".github/workflows/build-apk.yml",
         ".github/workflows/build.yml",
         ".github/workflows/ci.yml",
         ".github/workflows/play_publish.yml",
         ".github/workflows/pr-ci.yml",
+        ".github/workflows/release.yml",
         ".github/workflows/testapp.yml"
       ]
     },
     {
       "bindings": {
-        "": 3,
-        "curated": 1,
+        "": 6,
+        "curated": 7
+      },
+      "count": 13,
+      "distinct_source_hashes": 13,
+      "effects": [
+        "artifact-upload",
+        "lint",
+        "tests"
+      ],
+      "names": [
+        "BITCOS Engine",
+        "CI",
+        "Deploy Aive Connector",
+        "Deploy Aive Relay",
+        "Deploy Capture Relay",
+        "Deploy MeatPiety Worker",
+        "Deploy Originals Addon",
+        "Deploy Web App",
+        "Deploy Worker",
+        "Experiment 001",
+        "Shift S2.7 visual QA"
+      ],
+      "purpose": "ci-validation",
+      "repositories": [
+        "HereLiesAz/CueDetat",
+        "HereLiesAz/HG2Gui",
+        "HereLiesAz/MeatPiety",
+        "HereLiesAz/aive",
+        "HereLiesAz/convey-web",
+        "HereLiesAz/hahapewpew",
+        "HereLiesAz/illumera",
+        "HereLiesAz/onwordly",
+        "HereLiesAz/stremio-soundtrack"
+      ],
+      "source_paths": [
+        ".github/workflows/bitcos-engine.yml",
+        ".github/workflows/capture-relay-deploy.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/connector-deploy.yml",
+        ".github/workflows/deploy.yml",
+        ".github/workflows/experiment.yml",
+        ".github/workflows/originals-deploy.yml",
+        ".github/workflows/relay-deploy.yml",
+        ".github/workflows/shift-s27-qa.yml",
+        ".github/workflows/web-deploy.yml",
+        ".github/workflows/worker-deploy.yml"
+      ]
+    },
+    {
+      "bindings": {
+        "": 6,
+        "curated": 2,
         "repository": 1
       },
-      "count": 5,
-      "distinct_source_hashes": 5,
+      "count": 9,
+      "distinct_source_hashes": 8,
       "effects": [
         "android-build",
         "artifact-upload",
+        "desktop-build",
         "pages-deploy",
+        "repository-visibility",
         "tests",
         "wasm-build"
       ],
       "names": [
+        "Build and Deploy",
         "CI",
         "GitHub Pages Deploy",
         "Merged Build & Release",
+        "PWA (GitHub Pages)",
         "Publish to GitHub Pages"
       ],
       "purpose": "wasm-ci",
       "repositories": [
+        "HereLiesAz/LeFauxPass",
+        "HereLiesAz/aive",
         "HereLiesAz/azphalt",
+        "HereLiesAz/camera-unroll",
         "HereLiesAz/lamplight",
         "HereLiesAz/morphont",
-        "HereLiesAz/photo-unroll"
+        "HereLiesAz/stencil-artist"
       ],
       "source_paths": [
         ".github/workflows/build-and-release.yml",
         ".github/workflows/ci.yml",
+        ".github/workflows/deploy-pwa.yml",
         ".github/workflows/github-pages-deploy.yml",
+        ".github/workflows/multiplatform.yml",
         ".github/workflows/pages.yml"
+      ]
+    },
+    {
+      "bindings": {
+        "": 3,
+        "repository": 1
+      },
+      "count": 4,
+      "distinct_source_hashes": 4,
+      "effects": [
+        "android-build",
+        "artifact-upload",
+        "lint",
+        "tests"
+      ],
+      "names": [
+        "Merged Build",
+        "Merged Build & Release"
+      ],
+      "purpose": "android-ci",
+      "repositories": [
+        "HereLiesAz/GraffitiXR",
+        "HereLiesAz/Graffux",
+        "HereLiesAz/Guillotine",
+        "HereLiesAz/MCPserved"
+      ],
+      "source_paths": [
+        ".github/workflows/merged-build.yml"
+      ]
+    },
+    {
+      "bindings": {
+        "": 2,
+        "repository": 2
+      },
+      "count": 4,
+      "distinct_source_hashes": 4,
+      "effects": [
+        "artifact-upload"
+      ],
+      "names": [
+        "Build dist",
+        "CI",
+        "Dedup Scan",
+        "Fetch and inspect Victoria GLB"
+      ],
+      "purpose": "artifact-build",
+      "repositories": [
+        "HereLiesAz/clappiest",
+        "HereLiesAz/hahapewpew",
+        "HereLiesAz/hereliesaz.github.io",
+        "HereLiesAz/otherwise"
+      ],
+      "source_paths": [
+        ".github/workflows/build-dist.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/dedup_scan.yml",
+        ".github/workflows/tab-victoria-source.yml"
       ]
     },
     {
@@ -503,89 +586,28 @@
     },
     {
       "bindings": {
-        "": 3
-      },
-      "count": 3,
-      "distinct_source_hashes": 3,
-      "effects": [],
-      "names": [
-        "\ud83d\udccb Gemini Scheduled Issue Triage"
-      ],
-      "purpose": "gemini-issue-triage",
-      "repositories": [
-        "HereLiesAz/CleanUnderwear",
-        "HereLiesAz/LogKitty",
-        "HereLiesAz/MCPserved"
-      ],
-      "source_paths": [
-        ".github/workflows/gemini-scheduled-triage.yml"
-      ]
-    },
-    {
-      "bindings": {
-        "": 3
-      },
-      "count": 3,
-      "distinct_source_hashes": 3,
-      "effects": [],
-      "names": [
-        "\ud83d\udd00 Gemini Dispatch"
-      ],
-      "purpose": "gemini-task-dispatch",
-      "repositories": [
-        "HereLiesAz/CleanUnderwear",
-        "HereLiesAz/LogKitty",
-        "HereLiesAz/MCPserved"
-      ],
-      "source_paths": [
-        ".github/workflows/gemini-dispatch.yml"
-      ]
-    },
-    {
-      "bindings": {
-        "": 3
-      },
-      "count": 3,
-      "distinct_source_hashes": 3,
-      "effects": [
-        "jules-agent"
-      ],
-      "names": [
-        "Jules Agent"
-      ],
-      "purpose": "jules-agent",
-      "repositories": [
-        "HereLiesAz/HalfHashedKitty",
-        "HereLiesAz/kFizzix",
-        "HereLiesAz/pwnagotchiOnAndroid"
-      ],
-      "source_paths": [
-        ".github/workflows/jules-agent.yml",
-        ".github/workflows/jules.yml"
-      ]
-    },
-    {
-      "bindings": {
-        "": 1,
+        "curated": 2,
         "repository": 1
       },
-      "count": 2,
-      "distinct_source_hashes": 2,
+      "count": 3,
+      "distinct_source_hashes": 3,
       "effects": [
-        "artifact-upload"
+        "maven-publish"
       ],
       "names": [
-        "CI",
-        "Dedup Scan"
+        "Publish multiplatform libraries",
+        "Publish multiplatform library",
+        "Publish to GitHub Packages"
       ],
-      "purpose": "artifact-build",
+      "purpose": "maven-publish",
       "repositories": [
-        "HereLiesAz/clappiest",
-        "HereLiesAz/hereliesaz.github.io"
+        "HereLiesAz/Conveyance",
+        "HereLiesAz/convey",
+        "HereLiesAz/conveyance-h2g2"
       ],
       "source_paths": [
-        ".github/workflows/ci.yml",
-        ".github/workflows/dedup_scan.yml"
+        ".github/workflows/publish-multiplatform.yml",
+        ".github/workflows/publish-packages.yml"
       ]
     },
     {
@@ -595,7 +617,6 @@
       "count": 2,
       "distinct_source_hashes": 2,
       "effects": [
-        "android-build",
         "artifact-upload",
         "cache-clear",
         "tests"
@@ -616,6 +637,30 @@
     },
     {
       "bindings": {
+        "": 1,
+        "curated": 1
+      },
+      "count": 2,
+      "distinct_source_hashes": 2,
+      "effects": [
+        "github-release"
+      ],
+      "names": [
+        "Merged Build & Release",
+        "Publish release"
+      ],
+      "purpose": "github-release",
+      "repositories": [
+        "HereLiesAz/HalfHashedKitty",
+        "HereLiesAz/azrienoch"
+      ],
+      "source_paths": [
+        ".github/workflows/build.yml",
+        ".github/workflows/release.yml"
+      ]
+    },
+    {
+      "bindings": {
         "": 2
       },
       "count": 2,
@@ -632,49 +677,6 @@
       "source_paths": [
         ".github/workflows/gradle.yaml",
         ".github/workflows/gradle.yml"
-      ]
-    },
-    {
-      "bindings": {
-        "": 2
-      },
-      "count": 2,
-      "distinct_source_hashes": 2,
-      "effects": [],
-      "names": [
-        "Jules Branch Handler",
-        "Jules Branch PR Handler"
-      ],
-      "purpose": "jules-branch-automation",
-      "repositories": [
-        "HereLiesAz/BarBacker",
-        "HereLiesAz/TheLexorcist"
-      ],
-      "source_paths": [
-        ".github/workflows/jules-branch-handler.yml",
-        ".github/workflows/jules_branch_pr.yml"
-      ]
-    },
-    {
-      "bindings": {
-        "": 1
-      },
-      "count": 1,
-      "distinct_source_hashes": 1,
-      "effects": [
-        "android-build",
-        "artifact-upload",
-        "tests"
-      ],
-      "names": [
-        "Merged Build & Release"
-      ],
-      "purpose": "android-ci",
-      "repositories": [
-        "HereLiesAz/GraffitiXR"
-      ],
-      "source_paths": [
-        ".github/workflows/merged-build.yml"
       ]
     },
     {
@@ -707,32 +709,14 @@
       "distinct_source_hashes": 1,
       "effects": [],
       "names": [
-        "\ud83d\udccb Antigravity Scheduled Issue Triage"
+        "Regenerate Tab reference GLB"
       ],
-      "purpose": "antigravity-issue-triage",
+      "purpose": "build-other",
       "repositories": [
-        "HereLiesAz/IDEaz"
+        "HereLiesAz/hahapewpew"
       ],
       "source_paths": [
-        ".github/workflows/antigravity-scheduled-triage.yml"
-      ]
-    },
-    {
-      "bindings": {
-        "": 1
-      },
-      "count": 1,
-      "distinct_source_hashes": 1,
-      "effects": [],
-      "names": [
-        "\ud83d\udd00 Antigravity Dispatch"
-      ],
-      "purpose": "antigravity-task-dispatch",
-      "repositories": [
-        "HereLiesAz/IDEaz"
-      ],
-      "source_paths": [
-        ".github/workflows/antigravity-dispatch.yml"
+        ".github/workflows/tab-asset-build.yml"
       ]
     },
     {
@@ -798,17 +782,61 @@
       "count": 1,
       "distinct_source_hashes": 1,
       "effects": [
+        "android-build",
+        "desktop-build",
+        "tests"
+      ],
+      "names": [
+        "CI"
+      ],
+      "purpose": "desktop-build",
+      "repositories": [
+        "HereLiesAz/infinite-prompts"
+      ],
+      "source_paths": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "bindings": {
+        "curated": 1
+      },
+      "count": 1,
+      "distinct_source_hashes": 1,
+      "effects": [
+        "artifact-upload",
+        "desktop-build",
         "github-release"
       ],
       "names": [
-        "Merged Build & Release"
+        "Build Desktop Executables"
       ],
-      "purpose": "github-release",
+      "purpose": "desktop-build-and-github-release",
       "repositories": [
-        "HereLiesAz/HalfHashedKitty"
+        "HereLiesAz/MCPserved"
       ],
       "source_paths": [
-        ".github/workflows/build.yml"
+        ".github/workflows/desktop.yml"
+      ]
+    },
+    {
+      "bindings": {
+        "": 1
+      },
+      "count": 1,
+      "distinct_source_hashes": 1,
+      "effects": [
+        "huggingface-publish"
+      ],
+      "names": [
+        "Depth model comparison"
+      ],
+      "purpose": "huggingface-publish",
+      "repositories": [
+        "HereLiesAz/stencil-artist"
+      ],
+      "source_paths": [
+        ".github/workflows/depth-model-comparison.yml"
       ]
     },
     {
@@ -831,44 +859,6 @@
     },
     {
       "bindings": {
-        "": 1
-      },
-      "count": 1,
-      "distinct_source_hashes": 1,
-      "effects": [
-        "jules-auto-merge"
-      ],
-      "names": [
-        "Jules Auto-Merge Branch"
-      ],
-      "purpose": "jules-branch-auto-merge",
-      "repositories": [
-        "HereLiesAz/pwnagotchiOnAndroid"
-      ],
-      "source_paths": [
-        ".github/workflows/jules-auto-merge.yml"
-      ]
-    },
-    {
-      "bindings": {
-        "": 1
-      },
-      "count": 1,
-      "distinct_source_hashes": 1,
-      "effects": [],
-      "names": [
-        "Jules Security Fixer"
-      ],
-      "purpose": "jules-security-remediation",
-      "repositories": [
-        "HereLiesAz/CueDetat"
-      ],
-      "source_paths": [
-        ".github/workflows/jules-security-fixer.yml"
-      ]
-    },
-    {
-      "bindings": {
         "repository": 1
       },
       "count": 1,
@@ -883,29 +873,6 @@
       ],
       "source_paths": [
         ".github/workflows/live-runtime-verification.yml"
-      ]
-    },
-    {
-      "bindings": {
-        "": 1
-      },
-      "count": 1,
-      "distinct_source_hashes": 1,
-      "effects": [
-        "android-build",
-        "artifact-upload",
-        "maven-publish",
-        "pages-deploy"
-      ],
-      "names": [
-        "Build and Deploy"
-      ],
-      "purpose": "maven-publish",
-      "repositories": [
-        "HereLiesAz/aive"
-      ],
-      "source_paths": [
-        ".github/workflows/multiplatform.yml"
       ]
     },
     {
@@ -995,6 +962,26 @@
     },
     {
       "bindings": {
+        "curated": 1
+      },
+      "count": 1,
+      "distinct_source_hashes": 1,
+      "effects": [
+        "glee-audit"
+      ],
+      "names": [
+        "Glee Audit"
+      ],
+      "purpose": "pull-request-audit",
+      "repositories": [
+        "HereLiesAz/ExtrusionExtraction"
+      ],
+      "source_paths": [
+        ".github/workflows/jules-glee.yml"
+      ]
+    },
+    {
+      "bindings": {
         "repository": 1
       },
       "count": 1,
@@ -1012,27 +999,6 @@
       ],
       "source_paths": [
         ".github/workflows/registry-sync.yml"
-      ]
-    },
-    {
-      "bindings": {
-        "repository": 1
-      },
-      "count": 1,
-      "distinct_source_hashes": 1,
-      "effects": [
-        "artifact-upload",
-        "repository-visibility"
-      ],
-      "names": [
-        "Aive OpenCode Agent"
-      ],
-      "purpose": "repository-visibility-policy",
-      "repositories": [
-        "HereLiesAz/hahapewpew"
-      ],
-      "source_paths": [
-        ".github/workflows/aive-opencode-agent.yml"
       ]
     },
     {
@@ -1096,21 +1062,32 @@
       "uses": []
     },
     {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/opencode-security-review.yml",
+      "binding": "",
+      "central_workflow": "",
       "effects": [],
-      "name": "Security Review",
+      "name": "Termux proot watch",
       "purpose": "needs-manual-review",
-      "registry_source": "registry/1031039591/security-review-b21b9f89.source.yml",
+      "registry_source": "registry/1031039591/termux-proot-watch-de206b22.source.yml",
       "repository": "HereLiesAz/aive",
-      "source_path": ".github/workflows/security-review.yml",
-      "source_sha256": "55f030125ce375812f93a4a36b512a7be7d7ddab055ee120c7f1148f9ad8273d",
-      "status": "active",
-      "step_names": [],
-      "triggers": [
-        "pull_request"
+      "source_path": ".github/workflows/termux-proot-watch.yml",
+      "source_sha256": "3d533b61d54f7e4787df1c209dfc11eb0b05ec206b681b511d5a8f3074a95a97",
+      "status": "local",
+      "step_names": [
+        "Check out repository",
+        "Compare Termux's index with the pins",
+        "Open an issue when the packages changed",
+        "Fail when the pins do not match Termux",
+        "Report CI"
       ],
-      "uses": []
+      "triggers": [
+        "release",
+        "workflow_dispatch",
+        "workflow_run"
+      ],
+      "uses": [
+        "HereLiesAz/workflows/.github/actions/ci-report@main",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+      ]
     },
     {
       "binding": "repository",
@@ -1121,7 +1098,7 @@
       "registry_source": "registry/1148736516/publish_admin_staging-b67d7468.source.yml",
       "repository": "HereLiesAz/hereliesaz.github.io",
       "source_path": ".github/workflows/publish_admin_staging.yml",
-      "source_sha256": "77f050ecc9e683b29e8da6841df77b82899dbd52debcdd1053cd1dd4ad486b58",
+      "source_sha256": "0e5a476aa9356266b64c60ada22b39521fe088529f449d9bf68b9e576814c464",
       "status": "active",
       "step_names": [
         "Check out main",
@@ -1141,20 +1118,32 @@
     },
     {
       "binding": "curated",
-      "central_workflow": ".github/workflows/opencode-security-review.yml",
+      "central_workflow": ".github/workflows/reviewed-source-promotion.yml",
       "effects": [],
-      "name": "Security Review",
+      "name": "Propose verified A2A agents for signed Azphalt publication",
       "purpose": "needs-manual-review",
-      "registry_source": "registry/1296954472/security-review-b21b9f89.source.yml",
+      "registry_source": "registry/1296954472/promote-searcha2a-69473779.source.yml",
       "repository": "HereLiesAz/azphalt",
-      "source_path": ".github/workflows/security-review.yml",
-      "source_sha256": "f92c8098bd65c2f6c0b73de4010998467baf20ddbb76202d2dddf4db75b28399",
+      "source_path": ".github/workflows/promote-searcha2a.yml",
+      "source_sha256": "ca4010a07b5d7174fde62c877348cb59078b105cf81964a57c1463983eed68c4",
       "status": "active",
-      "step_names": [],
-      "triggers": [
-        "pull_request"
+      "step_names": [
+        "Require real package signer",
+        "Skip while a promotion is under review",
+        "Check SearchA2A promotion tests",
+        "Generate candidate source from fresh verified Agent Cards",
+        "Validate generated source with Azphalt's actual package verifier",
+        "Create reviewed submission PR"
       ],
-      "uses": []
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "actions/checkout@v7",
+        "actions/setup-node@v7",
+        "actions/setup-python@v7"
+      ]
     },
     {
       "binding": "repository",
@@ -1165,12 +1154,14 @@
       "registry_source": "registry/1305186158/stroke-data-kaggle-ace8dbfc.source.yml",
       "repository": "HereLiesAz/Graffux",
       "source_path": ".github/workflows/stroke-data-kaggle.yml",
-      "source_sha256": "3551e4b916ebea23fec28d18ef39f83b94f48b2602df1b8227f7b83fa55e2f43",
+      "source_sha256": "1c9587bb1228a029ce98b5e297b80f762f6eb3981ae9b0309be946f78c758815",
       "status": "active",
       "step_names": [
-        "Check out stroke data",
         "Check out schema",
-        "Skip if this commit was already uploaded",
+        "Check R2 read access",
+        "Install AWS CLI",
+        "Mirror stroke data from R2",
+        "Skip if this data was already uploaded",
         "Install Kaggle CLI",
         "Upload",
         "Mark uploaded"
@@ -1185,30 +1176,40 @@
       ]
     },
     {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/maven-package-publish.yml",
+      "binding": "",
+      "central_workflow": "",
       "effects": [],
-      "name": "Publish to GitHub Packages",
+      "name": "Vendor Azrienoch",
       "purpose": "needs-manual-review",
-      "registry_source": "registry/1345844890/publish-packages-20eadf1a.source.yml",
+      "registry_source": "registry/1345844890/vendor-azrienoch-17d43599.source.yml",
       "repository": "HereLiesAz/convey",
-      "source_path": ".github/workflows/publish-packages.yml",
-      "source_sha256": "215e8d0a4edb6b84b3bb8540240e82560de074b24b06b424da07771c49b06bc7",
-      "status": "active",
-      "step_names": [
-        "Set up JDK",
-        "Set up Gradle",
-        "Publish"
-      ],
+      "source_path": ".github/workflows/vendor-azrienoch.yml",
+      "source_sha256": "3d2179ecb09110307bf536806f50f8e7bb02a25983cf615c2aefadc403ad0253",
+      "status": "local",
+      "step_names": [],
       "triggers": [
         "push",
         "workflow_dispatch"
       ],
-      "uses": [
-        "actions/checkout@v7",
-        "actions/setup-java@v5",
-        "gradle/actions/setup-gradle@v6"
-      ]
+      "uses": []
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [],
+      "name": "Vendor Azrienoch",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1352170302/vendor-azrienoch-17d43599.source.yml",
+      "repository": "HereLiesAz/convey-web",
+      "source_path": ".github/workflows/vendor-azrienoch.yml",
+      "source_sha256": "3d2179ecb09110307bf536806f50f8e7bb02a25983cf615c2aefadc403ad0253",
+      "status": "local",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
     },
     {
       "binding": "",
@@ -1250,9 +1251,118 @@
         "workflow_dispatch"
       ],
       "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/desktop-package.yml",
+      "effects": [],
+      "name": "Native Package Validation",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1471718709/desktop-package-9eb1d66a.source.yml",
+      "repository": "HereLiesAz/ExtrusionExtraction",
+      "source_path": ".github/workflows/desktop-package.yml",
+      "source_sha256": "15b3989d7767c0ada488f03be48277293081de805c15290490d0795e1244d9ed",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [],
+      "name": "Pages",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1481805475/pages-80c02bfb.source.yml",
+      "repository": "HereLiesAz/infinite-prompts",
+      "source_path": ".github/workflows/pages.yml",
+      "source_sha256": "0b7f8c2b23b05c5eb8877f7abeccb6b0f914bb3a31750de5972f1280a61cb6fc",
+      "status": "local",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/maven-package-publish.yml",
+      "effects": [],
+      "name": "Publish Kotlin",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1484472913/publish-kotlin-84247397.source.yml",
+      "repository": "HereLiesAz/otherwise",
+      "source_path": ".github/workflows/publish-kotlin.yml",
+      "source_sha256": "2c2dd91424df209158b4f7d54dc3d861840d0fbdd03a3db937e52f908439e7fd",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/node-package-publish.yml",
+      "effects": [],
+      "name": "Publish npm",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1484472913/publish-npm-106ed605.source.yml",
+      "repository": "HereLiesAz/otherwise",
+      "source_path": ".github/workflows/publish-npm.yml",
+      "source_sha256": "0d8787616d9f45bf57691ca5e5f434a44d8355d318c842746b29c25931332f57",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/python-package-publish.yml",
+      "effects": [],
+      "name": "Publish PyPI",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1484472913/publish-pypi-62da0379.source.yml",
+      "repository": "HereLiesAz/otherwise",
+      "source_path": ".github/workflows/publish-pypi.yml",
+      "source_sha256": "224d0192bad804d4457d274e9a0f0860f440e467c700c366d4bf9284af0ca638",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
     }
   ],
   "same_repository_same_purpose": [
+    {
+      "count": 2,
+      "purpose": "release-other",
+      "repository": "HereLiesAz/BarCodeNcrypt",
+      "workflows": [
+        {
+          "effects": [],
+          "name": "Android GitHub Release",
+          "source_path": ".github/workflows/android-github-release.yml",
+          "source_sha256": "7e2589947ac5662d2fa61136bb131c8a413bbfdea5229f9850060ec0886d3098"
+        },
+        {
+          "effects": [],
+          "name": "Android Play Release",
+          "source_path": ".github/workflows/android-play-release.yml",
+          "source_sha256": "e9c5ba36a9b494bf92d79514d40dc97110d9331eeb2b7ec7060df8782501ce47"
+        }
+      ]
+    },
     {
       "count": 2,
       "purpose": "android-build-and-github-release",
@@ -1274,34 +1384,7 @@
           ],
           "name": "Merged Build (Debug)",
           "source_path": ".github/workflows/merged-build.yml",
-          "source_sha256": "d478295aa59569ef4a57073c6059ee6c0e5c435c90c687a08b1b708bd7aeaa0d"
-        }
-      ]
-    },
-    {
-      "count": 2,
-      "purpose": "android-build-and-github-release",
-      "repository": "HereLiesAz/CleanUnderwear",
-      "workflows": [
-        {
-          "effects": [
-            "android-build",
-            "artifact-upload",
-            "github-release",
-            "tests"
-          ],
-          "name": "Android CI",
-          "source_path": ".github/workflows/android-ci.yml",
-          "source_sha256": "0e4c6b15551e220e9c5df59656d8b528b12658c914855d6acb6184e0b8340b9d"
-        },
-        {
-          "effects": [
-            "android-build",
-            "github-release"
-          ],
-          "name": "PR Verification & Merge Release",
-          "source_path": ".github/workflows/merged-build.yml",
-          "source_sha256": "7decd62604177fe914e6cd5b8fd85fba4e01d88e5ac8f3991399a57dde4a1697"
+          "source_sha256": "706407de51d43c0dd94e318f21af7d8be8883ada2e18950ff058e7283fb22f67"
         }
       ]
     },
@@ -1325,6 +1408,25 @@
       ]
     },
     {
+      "count": 2,
+      "purpose": "release-other",
+      "repository": "HereLiesAz/Click",
+      "workflows": [
+        {
+          "effects": [],
+          "name": "Android GitHub Release",
+          "source_path": ".github/workflows/android-github-release.yml",
+          "source_sha256": "465d3ade7631f4fa8395951316b1eb88d4a5c0a54313be1068417c3d90b1085c"
+        },
+        {
+          "effects": [],
+          "name": "Android Play Release",
+          "source_path": ".github/workflows/android-play-release.yml",
+          "source_sha256": "02db3644ad2cb6dda28a37c0226802872ce9670073e3be40ac705092a23db6f6"
+        }
+      ]
+    },
+    {
       "count": 3,
       "purpose": "android-build-and-github-release",
       "repository": "HereLiesAz/CueDetat",
@@ -1338,7 +1440,7 @@
           ],
           "name": "Android CI",
           "source_path": ".github/workflows/android-ci.yml",
-          "source_sha256": "be1771b61b806e2c4b192f2f145d1a6e23f075e80720e053ecc14bf3d9619e8b"
+          "source_sha256": "e8a68d1249f2d21f6c20b2768a1e7d7c4fa5ec6a9cd62302f152b6ac55ccf308"
         },
         {
           "effects": [
@@ -1348,7 +1450,7 @@
           ],
           "name": "Merged Build & Release",
           "source_path": ".github/workflows/android_debug_apk_release.yml",
-          "source_sha256": "7d1e2b63a3e0781774453a7d5a0ecc7e732e091168dc73efa6494d8d303b87d7"
+          "source_sha256": "bfea55006bcfd18de154355d87dfc52c1f35ed549696d07f2bebb76658d4d9bf"
         },
         {
           "effects": [
@@ -1410,33 +1512,6 @@
     },
     {
       "count": 2,
-      "purpose": "android-build-and-github-release",
-      "repository": "HereLiesAz/Guillotine",
-      "workflows": [
-        {
-          "effects": [
-            "android-build",
-            "artifact-upload",
-            "github-release",
-            "tests"
-          ],
-          "name": "Merged Build & Release",
-          "source_path": ".github/workflows/merged-build.yml",
-          "source_sha256": "092ea5b52257a34215117e104e5a535fa6f236f86d71805a88a56e56a914510f"
-        },
-        {
-          "effects": [
-            "android-build",
-            "github-release"
-          ],
-          "name": "Release Desktop Installers",
-          "source_path": ".github/workflows/release-desktop.yml",
-          "source_sha256": "551f7087dee0c2a6b8752bbecb6e5c61baebabede5003427150faeeb52fe64f7"
-        }
-      ]
-    },
-    {
-      "count": 2,
       "purpose": "release-other",
       "repository": "HereLiesAz/IDEaz",
       "workflows": [
@@ -1451,42 +1526,6 @@
           "name": "IDEaz Android Play Release",
           "source_path": ".github/workflows/android-play-release.yml",
           "source_sha256": "c7e122f70a64cbbe2e7ea3f19b61c68313686693ada5e2b804f766f2fc7bb361"
-        }
-      ]
-    },
-    {
-      "count": 3,
-      "purpose": "android-build-and-github-release",
-      "repository": "HereLiesAz/LogKitty",
-      "workflows": [
-        {
-          "effects": [
-            "android-build",
-            "artifact-upload",
-            "github-release",
-            "tests"
-          ],
-          "name": "Android CI",
-          "source_path": ".github/workflows/android-ci.yml",
-          "source_sha256": "94d65c5852faecfa4ae9b7d597ff2e3c6b922bed0565a65d0c5c53ef6b39672d"
-        },
-        {
-          "effects": [
-            "android-build",
-            "github-release"
-          ],
-          "name": "Compile and Release APK",
-          "source_path": ".github/workflows/android-release-apk.yml",
-          "source_sha256": "41ccb8c30d393fdc42a44d3b208b179f948ebc44e1c316c4e78b76f627f3bb3c"
-        },
-        {
-          "effects": [
-            "android-build",
-            "github-release"
-          ],
-          "name": "Merged Build & Release",
-          "source_path": ".github/workflows/build-and-release.yml",
-          "source_sha256": "6d5895fdc82ecc277a0c727284cd813f7a4a7c2399dfb0300b0231ce38203f0e"
         }
       ]
     },
@@ -1549,6 +1588,82 @@
     },
     {
       "count": 2,
+      "purpose": "release-other",
+      "repository": "HereLiesAz/Middleman",
+      "workflows": [
+        {
+          "effects": [],
+          "name": "Android GitHub Release",
+          "source_path": ".github/workflows/android-github-release.yml",
+          "source_sha256": "5a0dcbd891f28129e9994754ae5633768603aeabd45025b4670eb672416e4003"
+        },
+        {
+          "effects": [],
+          "name": "Desktop Release",
+          "source_path": ".github/workflows/desktop-release.yml",
+          "source_sha256": "3a5b92d9fba6c2af0272f1dd00a7a6ff6c96e8899accbd880a3c15d0d4e24ec6"
+        }
+      ]
+    },
+    {
+      "count": 2,
+      "purpose": "release-other",
+      "repository": "HereLiesAz/QaRd",
+      "workflows": [
+        {
+          "effects": [],
+          "name": "QaRd Android GitHub Release",
+          "source_path": ".github/workflows/android-github-release.yml",
+          "source_sha256": "1b216cda59456992848c94116ff84b1760cd611f23b95abec42abd128021936d"
+        },
+        {
+          "effects": [],
+          "name": "QaRd Android Play Release",
+          "source_path": ".github/workflows/android-play-release.yml",
+          "source_sha256": "617566c4513d3e88abea339ba9723714bccf7390b9e5d7a1354933621e7555bd"
+        }
+      ]
+    },
+    {
+      "count": 2,
+      "purpose": "release-other",
+      "repository": "HereLiesAz/QuicLoc",
+      "workflows": [
+        {
+          "effects": [],
+          "name": "Android GitHub Release",
+          "source_path": ".github/workflows/android-github-release.yml",
+          "source_sha256": "406ccaf4c0bda72c474888723e92296231db69a7f0b58052336064fa6295d417"
+        },
+        {
+          "effects": [],
+          "name": "Android Play Release",
+          "source_path": ".github/workflows/android-play-release.yml",
+          "source_sha256": "ac44188d4c7565cc56dbd79c4923ba865a3fbe72084b9c6f661beb3a008e5325"
+        }
+      ]
+    },
+    {
+      "count": 2,
+      "purpose": "release-other",
+      "repository": "HereLiesAz/ReUp",
+      "workflows": [
+        {
+          "effects": [],
+          "name": "ReUp Android GitHub Release",
+          "source_path": ".github/workflows/android-github-release.yml",
+          "source_sha256": "57b8630e4ef406195f2679abd1ce8165213ddddb1f068ccd47692c090b20d6d6"
+        },
+        {
+          "effects": [],
+          "name": "ReUp Android Play Release",
+          "source_path": ".github/workflows/android-play-release.yml",
+          "source_sha256": "56aed18f0f8622ba8e2a36d4c9dfb07fb172e5eb87771aa2210cfc38f1ebe18a"
+        }
+      ]
+    },
+    {
+      "count": 2,
       "purpose": "android-build",
       "repository": "HereLiesAz/SphereSLAM",
       "workflows": [
@@ -1558,7 +1673,7 @@
           ],
           "name": "CI",
           "source_path": ".github/workflows/ci.yml",
-          "source_sha256": "f69f6fee213ffa2ab686d9886e1f0dc4793282bd3943b57541c36beb639afbf4"
+          "source_sha256": "95561c69e28baf6d74196ecebffb553093e2d3d418e6049945085b82a6fefd62"
         },
         {
           "effects": [
@@ -1567,7 +1682,7 @@
           ],
           "name": "Test app",
           "source_path": ".github/workflows/testapp.yml",
-          "source_sha256": "47df697e4504e1e80dae274e50764dbb5df58f48b532a36500d08ecfe2bc22bb"
+          "source_sha256": "0bba0fb46dcbeb74356d619689f730cf8f89267e585d09291bc25dd12d5b0689"
         }
       ]
     },
@@ -1592,6 +1707,57 @@
     },
     {
       "count": 2,
+      "purpose": "release-other",
+      "repository": "HereLiesAz/WaveFrom",
+      "workflows": [
+        {
+          "effects": [],
+          "name": "Android GitHub Release",
+          "source_path": ".github/workflows/android-github-release.yml",
+          "source_sha256": "aacfe59fcc6db506f1ec38a106c1a6b93789902edc33668b4c935040939a2694"
+        },
+        {
+          "effects": [],
+          "name": "Android Play Release",
+          "source_path": ".github/workflows/android-play-release.yml",
+          "source_sha256": "e8e02324dee6816c38b4d1c042ca463f6918ade0bf3ebed3c94f385e1dca1d1b"
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "purpose": "ci-validation",
+      "repository": "HereLiesAz/aive",
+      "workflows": [
+        {
+          "effects": [
+            "lint",
+            "tests"
+          ],
+          "name": "BITCOS Engine",
+          "source_path": ".github/workflows/bitcos-engine.yml",
+          "source_sha256": "1c6c66c8f113281eefd1bb3ad08572b3009e671d7464949f853c1c4d9002f1f8"
+        },
+        {
+          "effects": [
+            "tests"
+          ],
+          "name": "Deploy Aive Connector",
+          "source_path": ".github/workflows/connector-deploy.yml",
+          "source_sha256": "461ba61a5837a98e8984f1c7850afb54c2fb7a9293956e982646ed815401a9ee"
+        },
+        {
+          "effects": [
+            "tests"
+          ],
+          "name": "Deploy Aive Relay",
+          "source_path": ".github/workflows/relay-deploy.yml",
+          "source_sha256": "ee3f8edad7ea0ac0b65b3c568c130a957692c7bbf94feb09c2439c50e99e67c8"
+        }
+      ]
+    },
+    {
+      "count": 2,
       "purpose": "needs-manual-review",
       "repository": "HereLiesAz/aive",
       "workflows": [
@@ -1603,9 +1769,9 @@
         },
         {
           "effects": [],
-          "name": "Security Review",
-          "source_path": ".github/workflows/security-review.yml",
-          "source_sha256": "55f030125ce375812f93a4a36b512a7be7d7ddab055ee120c7f1148f9ad8273d"
+          "name": "Termux proot watch",
+          "source_path": ".github/workflows/termux-proot-watch.yml",
+          "source_sha256": "3d533b61d54f7e4787df1c209dfc11eb0b05ec206b681b511d5a8f3074a95a97"
         }
       ]
     },
@@ -1630,24 +1796,24 @@
     },
     {
       "count": 2,
-      "purpose": "github-pages-deploy",
-      "repository": "HereLiesAz/convey",
+      "purpose": "ci-validation",
+      "repository": "HereLiesAz/illumera",
       "workflows": [
         {
           "effects": [
-            "pages-deploy"
+            "tests"
           ],
-          "name": "Deploy Jekyll with GitHub Pages dependencies preinstalled",
-          "source_path": ".github/workflows/jekyll-gh-pages.yml",
-          "source_sha256": "bc38315952dc5a20fa874a45475051dd81a7cdde23084779920690407903ba63"
+          "name": "Deploy Originals Addon",
+          "source_path": ".github/workflows/originals-deploy.yml",
+          "source_sha256": "e4fc4ab5c4a78c41bcf9b2fc94e1d7692fc8c475a08d935d608d7c30443d23f6"
         },
         {
           "effects": [
-            "pages-deploy"
+            "tests"
           ],
-          "name": "Deploy static content to Pages",
-          "source_path": ".github/workflows/static.yml",
-          "source_sha256": "8d2cf0a167b2b2b5c1ac7ed44dcf5aafb16c96bfbcddcb93b0e295ae359ee8ea"
+          "name": "Deploy Web App",
+          "source_path": ".github/workflows/web-deploy.yml",
+          "source_sha256": "a90a3f56cdc247d4df2f4a53a7f68a18123e71759f2b88d0e5fa0bb97df18034"
         }
       ]
     },
@@ -1732,7 +1898,7 @@
           ],
           "name": "CI",
           "source_path": ".github/workflows/ci.yml",
-          "source_sha256": "4382e807d2e1cafc762fe433a656f22e2961f7270d7b36a4ccfd1c02afede762"
+          "source_sha256": "edc73164b3b4fdd4d5fe5ac36ae8e4281de10bed1ec4029fc639dc6f136d9bd0"
         },
         {
           "effects": [
@@ -1771,6 +1937,31 @@
     },
     {
       "count": 3,
+      "purpose": "needs-manual-review",
+      "repository": "HereLiesAz/otherwise",
+      "workflows": [
+        {
+          "effects": [],
+          "name": "Publish Kotlin",
+          "source_path": ".github/workflows/publish-kotlin.yml",
+          "source_sha256": "2c2dd91424df209158b4f7d54dc3d861840d0fbdd03a3db937e52f908439e7fd"
+        },
+        {
+          "effects": [],
+          "name": "Publish npm",
+          "source_path": ".github/workflows/publish-npm.yml",
+          "source_sha256": "0d8787616d9f45bf57691ca5e5f434a44d8355d318c842746b29c25931332f57"
+        },
+        {
+          "effects": [],
+          "name": "Publish PyPI",
+          "source_path": ".github/workflows/publish-pypi.yml",
+          "source_sha256": "224d0192bad804d4457d274e9a0f0860f440e467c700c366d4bf9284af0ca638"
+        }
+      ]
+    },
+    {
+      "count": 3,
       "purpose": "release-other",
       "repository": "HereLiesAz/sir-match-a-lot",
       "workflows": [
@@ -1793,23 +1984,67 @@
           "source_sha256": "954da55c4f56dca0fff3cd1e01e7ca2fc3105be9ae6891e72cf005d7af5987f0"
         }
       ]
+    },
+    {
+      "count": 2,
+      "purpose": "release-other",
+      "repository": "HereLiesAz/stencil-artist",
+      "workflows": [
+        {
+          "effects": [],
+          "name": "Android GitHub Release",
+          "source_path": ".github/workflows/android-github-release.yml",
+          "source_sha256": "e4f9b2089ad57815c39095c220f29dcdc9fc835477bc070c55a44503b29aaa2a"
+        },
+        {
+          "effects": [],
+          "name": "Android Play Release",
+          "source_path": ".github/workflows/android-play-release.yml",
+          "source_sha256": "d290efe171c9d2fe5a8ed1fe2ee00c4a1447fad0f60cfe7ff26f6a9788a989c5"
+        }
+      ]
+    },
+    {
+      "count": 2,
+      "purpose": "wasm-ci",
+      "repository": "HereLiesAz/stencil-artist",
+      "workflows": [
+        {
+          "effects": [
+            "android-build",
+            "artifact-upload",
+            "desktop-build",
+            "wasm-build"
+          ],
+          "name": "CI",
+          "source_path": ".github/workflows/ci.yml",
+          "source_sha256": "2ff1b01031e0e780923d1bda1e289713c470aaba615dc657f744954c643072d8"
+        },
+        {
+          "effects": [
+            "pages-deploy",
+            "wasm-build"
+          ],
+          "name": "GitHub Pages Deploy",
+          "source_path": ".github/workflows/github-pages-deploy.yml",
+          "source_sha256": "9bd5fb364cd651740b033f1ecb695a2d30320c49855e4d4adb8a0db0304c964a"
+        }
+      ]
     }
   ],
   "summary": {
-    "active_workflows": 65,
+    "active_workflows": 95,
     "blocked_workflows": 0,
-    "live_workflows": 214,
-    "local_workflows": 149,
-    "manifest_count": 263,
-    "needs_manual_review": 8,
-    "purpose_groups": 40,
-    "same_repository_same_purpose_groups": 23,
+    "live_workflows": 235,
+    "local_workflows": 140,
+    "manifest_count": 272,
+    "needs_manual_review": 14,
+    "purpose_groups": 35,
+    "same_repository_same_purpose_groups": 31,
     "workflow_entries_by_status": {
-      "active": 65,
-      "library": 55,
-      "local": 152,
-      "obsolete": 700,
-      "retired": 1
+      "active": 95,
+      "library": 1,
+      "local": 143
     }
   },
   "workflows": [
@@ -2005,7 +2240,6 @@
       "binding": "",
       "central_workflow": "",
       "effects": [
-        "android-build",
         "artifact-upload",
         "cache-clear",
         "tests"
@@ -2015,55 +2249,45 @@
       "registry_source": "registry/1031039591/android-ci-3798bddf.source.yml",
       "repository": "HereLiesAz/aive",
       "source_path": ".github/workflows/android-ci.yml",
-      "source_sha256": "b7166f4ae91b19f862d667329ae87891b89f4ee716d0ac595899a6e0512888e6",
+      "source_sha256": "811ddc7ff09560fe956942aa38ca50951688f7ed5456eab1f9c8ca5eb09eb23e",
       "status": "local",
       "step_names": [
         "Checkout",
-        "Check out pinned h2g2",
-        "Check out pinned Conveyance",
         "Set up JDK 21",
+        "Install ffmpeg",
         "Setup Gradle",
         "Relay Worker tests",
-        "Puppet-rig editor tests",
+        "Azphalt package tests",
         "Clear compose-resource build cache entries",
         "Run unit tests",
         "Upload test reports",
+        "Upload screenshots",
         "Report CI",
         "Checkout",
-        "Check out pinned h2g2",
-        "Check out pinned Conveyance",
-        "Set up JDK 21",
-        "Setup Gradle",
-        "Replace legacy dependency snapshot with filtered runtime graph",
-        "Report CI",
-        "Checkout",
-        "Check out pinned h2g2",
-        "Check out pinned Conveyance",
         "Set up JDK 21",
         "Install Rust Android toolchain",
+        "Install Rust Android toolchain (retry after a failed download)",
         "Install cargo-ndk",
+        "Install cargo-ndk (retry after a failed download)",
         "Setup Gradle",
         "Grant execute permission for gradlew",
-        "Build Android debug distributions",
         "Run Android release lint",
         "Report build failure",
         "Report CI"
       ],
       "triggers": [
-        "pull_request",
         "push",
         "workflow_dispatch"
       ],
       "uses": [
         "HereLiesAz/workflows/.github/actions/ci-report@main",
-        "actions/checkout@v7",
-        "actions/github-script@v9",
-        "actions/setup-java@v6",
-        "actions/upload-artifact@v7",
-        "dtolnay/rust-toolchain@v1",
-        "gradle/actions/dependency-submission@v6",
-        "gradle/actions/setup-gradle@v6",
-        "taiki-e/install-action@v2"
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3",
+        "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31",
+        "gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c",
+        "taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6"
       ]
     },
     {
@@ -2096,13 +2320,12 @@
       "registry_source": "registry/1031039591/bitcos-engine-2de7dc9e.source.yml",
       "repository": "HereLiesAz/aive",
       "source_path": ".github/workflows/bitcos-engine.yml",
-      "source_sha256": "5bb9cbcb799422e3c4a216b5ade062003008b9dc618b8ec29037399760ab55ac",
+      "source_sha256": "1c6c66c8f113281eefd1bb3ad08572b3009e671d7464949f853c1c4d9002f1f8",
       "status": "local",
       "step_names": [
         "Check out repository",
-        "Check out pinned h2g2",
-        "Check out pinned Conveyance",
         "Install stable Rust",
+        "Install stable Rust (retry after a failed download)",
         "Rust tests",
         "Release build",
         "Format check",
@@ -2118,10 +2341,34 @@
       ],
       "uses": [
         "HereLiesAz/workflows/.github/actions/ci-report@main",
-        "actions/checkout@v7",
-        "actions/setup-java@v6",
-        "dtolnay/rust-toolchain@stable",
-        "gradle/actions/setup-gradle@v6"
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+        "dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31",
+        "gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c"
+      ]
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/cloudflare-worker-deploy.yml",
+      "effects": [
+        "tests"
+      ],
+      "name": "Deploy Aive Connector",
+      "purpose": "ci-validation",
+      "registry_source": "registry/1031039591/connector-deploy-753f2607.source.yml",
+      "repository": "HereLiesAz/aive",
+      "source_path": ".github/workflows/connector-deploy.yml",
+      "source_sha256": "461ba61a5837a98e8984f1c7850afb54c2fb7a9293956e982646ed815401a9ee",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "actions/checkout@v4",
+        "actions/setup-node@v4",
+        "cloudflare/wrangler-action@v4"
       ]
     },
     {
@@ -2133,12 +2380,10 @@
       "registry_source": "registry/1031039591/dependency-submission-a80520d4.source.yml",
       "repository": "HereLiesAz/aive",
       "source_path": ".github/workflows/dependency-submission.yml",
-      "source_sha256": "93a42ba014806059aa1b53fcddb1a4f3340d19627bf03404b7ec183fb9dd51c0",
+      "source_sha256": "09972507e9abf0f69371f6f6828b5c6e5a1e2088082ecf1e065dea277090393c",
       "status": "local",
       "step_names": [
         "Check out repository",
-        "Check out pinned h2g2",
-        "Check out pinned Conveyance",
         "Set up JDK 21",
         "Submit runtime dependency graph",
         "Report CI"
@@ -2149,9 +2394,9 @@
       ],
       "uses": [
         "HereLiesAz/workflows/.github/actions/ci-report@main",
-        "actions/checkout@v7",
-        "actions/setup-java@v6",
-        "gradle/actions/dependency-submission@v6"
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+        "gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c"
       ]
     },
     {
@@ -2163,10 +2408,11 @@
       "registry_source": "registry/1031039591/live-runtime-verification-914e86e3.source.yml",
       "repository": "HereLiesAz/aive",
       "source_path": ".github/workflows/live-runtime-verification.yml",
-      "source_sha256": "dcde98c32b2ad86c469f225891ee5ac29fa2a6bf92dfce9b25361539f026b599",
+      "source_sha256": "6d56e1f0d040e3b6e35198399a19a784ba0957ccd118709b29126540cd690057",
       "status": "active",
       "step_names": [
         "Check out repository",
+        "Resolve vendor versions from Aive catalog",
         "Check out pinned h2g2",
         "Check out pinned Conveyance",
         "Select or bootstrap live provider",
@@ -2191,63 +2437,69 @@
       "effects": [
         "android-build",
         "artifact-upload",
-        "maven-publish",
-        "pages-deploy"
+        "pages-deploy",
+        "repository-visibility",
+        "tests",
+        "wasm-build"
       ],
       "name": "Build and Deploy",
-      "purpose": "maven-publish",
+      "purpose": "wasm-ci",
       "registry_source": "registry/1031039591/multiplatform-ef9dd5d6.source.yml",
       "repository": "HereLiesAz/aive",
       "source_path": ".github/workflows/multiplatform.yml",
-      "source_sha256": "785046a51f9e15aacc41c983e4d238b6cc576abe5223b99aeb4ed2b322f8bd64",
+      "source_sha256": "5835a92fca53946488b99962078ad9236a2f66b975d059b1fe48982e54f78769",
       "status": "local",
       "step_names": [
         "Check out repository",
         "Resolve four-part build version",
         "Check out repository",
         "Resolve four-part build version",
-        "Check out pinned h2g2",
-        "Check out pinned Conveyance",
         "Set up JDK 21",
+        "Install ffmpeg",
         "Set up Rust native toolchain",
+        "Set up Rust native toolchain (retry after a failed download)",
         "Install cargo-ndk",
+        "Install cargo-ndk (retry after a failed download)",
         "Set up Gradle",
         "Reconstruct and verify Android signing keystore",
         "Export Android signing path",
         "Select Android release versionCode",
         "Verify release immutability policy",
+        "Verify navigation map",
         "Verify orchestration and memory training tooling",
+        "Refresh cached dependency lookups",
         "Test shared domain",
+        "Test desktop app",
         "Test distributed compute relay",
-        "Test semantic workflow renderer",
+        "Test the command-line app and the MCP bridge",
         "Test LLM providers",
         "Test Android provider bootstrap",
         "Test LLM providers on the Android host",
         "Build Android distributions",
         "Verify Android native runtime packaging",
         "Verify 16 KB native library alignment",
-        "Publish pinned Conveyance for isolated web builds",
-        "Publish pinned h2g2 for isolated web builds",
-        "Build Web JS",
+        "Free memory before web bundles",
         "Build Web Wasm",
+        "Assemble web app distribution",
+        "Upload web app",
         "Generate release notes",
         "Verify Play build excludes accessibility bridge",
         "Verify GitHub build keeps accessibility bridge",
         "Upload GitHub Android release",
         "Upload GitHub Android R8 mapping",
+        "Upload Play Android R8 mapping",
         "Upload Play Android release",
         "Upload release notes",
         "Report CI",
         "Check out repository",
+        "Test the connector Worker",
+        "Check out repository",
         "Use central four-part build version",
-        "Check out pinned h2g2",
-        "Check out pinned Conveyance",
         "Set up JDK 21",
         "Set up Rust native toolchain",
+        "Set up Rust native toolchain (retry after a failed download)",
         "Set up Gradle",
         "Generate and verify desktop icons",
-        "Publish pinned Conveyance to Maven Local",
-        "Publish pinned h2g2 to Maven Local",
         "Package native installer",
         "Verify desktop native runtime packaging",
         "Upload native installer",
@@ -2262,14 +2514,17 @@
         "Prepare release assets",
         "Publish grouped patch release",
         "Check out repository",
-        "Verify standalone puppet-rig",
-        "Stage standalone puppet-rig editor",
+        "Test the privacy and terms page generator",
+        "Stage static site",
+        "Download web app",
+        "Say so when the web app is missing",
+        "Stage web app under /app/",
         "Configure GitHub Pages",
         "Upload GitHub Pages artifact",
+        "Wait for Pages artifact visibility",
         "Deploy GitHub Pages"
       ],
       "triggers": [
-        "pull_request",
         "push",
         "workflow_dispatch"
       ],
@@ -2277,17 +2532,18 @@
         "./.github/actions/android-keystore",
         "HereLiesAz/workflows/.github/actions/ci-report@main",
         "HereLiesAz/workflows/.github/actions/four-part-version@main",
-        "HereLiesAz/workflows/.github/actions/patch-grouped-release@main",
-        "actions/checkout@v7",
-        "actions/configure-pages@v6",
-        "actions/deploy-pages@v5",
-        "actions/download-artifact@v8",
-        "actions/setup-java@v6",
-        "actions/upload-artifact@v7",
-        "actions/upload-pages-artifact@v5",
-        "dtolnay/rust-toolchain@v1",
-        "gradle/actions/setup-gradle@v6",
-        "taiki-e/install-action@v2"
+        "HereLiesAz/workflows/.github/actions/minor-grouped-release@main",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+        "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
+        "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+        "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+        "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9",
+        "dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31",
+        "gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c",
+        "taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6"
       ]
     },
     {
@@ -2310,20 +2566,55 @@
     },
     {
       "binding": "curated",
-      "central_workflow": ".github/workflows/opencode-security-review.yml",
-      "effects": [],
-      "name": "Security Review",
-      "purpose": "needs-manual-review",
-      "registry_source": "registry/1031039591/security-review-b21b9f89.source.yml",
+      "central_workflow": ".github/workflows/cloudflare-worker-deploy.yml",
+      "effects": [
+        "tests"
+      ],
+      "name": "Deploy Aive Relay",
+      "purpose": "ci-validation",
+      "registry_source": "registry/1031039591/relay-deploy-880d418a.source.yml",
       "repository": "HereLiesAz/aive",
-      "source_path": ".github/workflows/security-review.yml",
-      "source_sha256": "55f030125ce375812f93a4a36b512a7be7d7ddab055ee120c7f1148f9ad8273d",
+      "source_path": ".github/workflows/relay-deploy.yml",
+      "source_sha256": "ee3f8edad7ea0ac0b65b3c568c130a957692c7bbf94feb09c2439c50e99e67c8",
       "status": "active",
       "step_names": [],
       "triggers": [
-        "pull_request"
+        "push",
+        "workflow_dispatch"
       ],
-      "uses": []
+      "uses": [
+        "actions/checkout@v4",
+        "actions/setup-node@v4",
+        "cloudflare/wrangler-action@v4"
+      ]
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [],
+      "name": "Termux proot watch",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1031039591/termux-proot-watch-de206b22.source.yml",
+      "repository": "HereLiesAz/aive",
+      "source_path": ".github/workflows/termux-proot-watch.yml",
+      "source_sha256": "3d533b61d54f7e4787df1c209dfc11eb0b05ec206b681b511d5a8f3074a95a97",
+      "status": "local",
+      "step_names": [
+        "Check out repository",
+        "Compare Termux's index with the pins",
+        "Open an issue when the packages changed",
+        "Fail when the pins do not match Termux",
+        "Report CI"
+      ],
+      "triggers": [
+        "release",
+        "workflow_dispatch",
+        "workflow_run"
+      ],
+      "uses": [
+        "HereLiesAz/workflows/.github/actions/ci-report@main",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+      ]
     },
     {
       "binding": "",
@@ -2358,18 +2649,20 @@
       "binding": "",
       "central_workflow": "",
       "effects": [
-        "android-build",
-        "github-release"
+        "android-build"
       ],
       "name": "Merged Build & Release",
-      "purpose": "android-build-and-github-release",
+      "purpose": "android-build",
       "registry_source": "registry/1033739213/release-16911b98.source.yml",
       "repository": "HereLiesAz/WifiHaqueur",
       "source_path": ".github/workflows/release.yml",
-      "source_sha256": "598b101ba6eff047033c081e067e666a1f16fc3b596f2711a01302b58f890914",
+      "source_sha256": "a06400bc160299603f61e3c1b58b73ba3977c18b76dc698f208d2a5f3fe2ea40",
       "status": "local",
       "step_names": [
         "Checkout",
+        "Allocate canonical version",
+        "Resolve next Android version code",
+        "Restore triggering source",
         "Inject Google Services",
         "Generate Keystore from Secrets",
         "Set up JDK 17",
@@ -2377,20 +2670,59 @@
         "Grant execute permission for gradlew",
         "Build with Gradle",
         "Report Failure to Jules",
-        "Prepare Release Variables",
-        "Publish Release"
+        "Verify APK metadata and prepare assets",
+        "Publish release",
+        "Record published Android version code"
       ],
       "triggers": [
-        "pull_request",
         "push",
         "workflow_dispatch"
       ],
       "uses": [
+        "HereLiesAz/workflows/.github/actions/android-version@95935c9e46a965bc9e8c52927156bc3debf4e183",
+        "HereLiesAz/workflows/.github/actions/patch-grouped-release@95935c9e46a965bc9e8c52927156bc3debf4e183",
+        "HereLiesAz/workflows/.github/actions/version-contract@95935c9e46a965bc9e8c52927156bc3debf4e183",
         "actions/checkout@v4",
         "actions/github-script@v7",
         "actions/setup-java@v4",
         "gradle/actions/setup-gradle@v4"
       ]
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-github-release.yml",
+      "effects": [],
+      "name": "QaRd Android GitHub Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1034746740/android-github-release-57374b22.source.yml",
+      "repository": "HereLiesAz/QaRd",
+      "source_path": ".github/workflows/android-github-release.yml",
+      "source_sha256": "1b216cda59456992848c94116ff84b1760cd611f23b95abec42abd128021936d",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-play-release.yml",
+      "effects": [],
+      "name": "QaRd Android Play Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1034746740/android-play-release-900abeb1.source.yml",
+      "repository": "HereLiesAz/QaRd",
+      "source_path": ".github/workflows/android-play-release.yml",
+      "source_sha256": "617566c4513d3e88abea339ba9723714bccf7390b9e5d7a1354933621e7555bd",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
     },
     {
       "binding": "",
@@ -2470,7 +2802,7 @@
       "registry_source": "registry/1035821887/build-fe77d5d1.source.yml",
       "repository": "HereLiesAz/HalfHashedKitty",
       "source_path": ".github/workflows/build.yml",
-      "source_sha256": "5c98a949ff14d655ad5d5de676735f18a50eedcfbb873ae9fa01e387c790cb1c",
+      "source_sha256": "7c6962c8e43f2716f32095ccc9aec4466e439cc5954744f17b053395666c8e93",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -2500,36 +2832,14 @@
       "binding": "",
       "central_workflow": "",
       "effects": [
-        "jules-agent"
+        "android-build"
       ],
-      "name": "Jules Agent",
-      "purpose": "jules-agent",
-      "registry_source": "registry/1035821887/jules-f6e68594.source.yml",
-      "repository": "HereLiesAz/HalfHashedKitty",
-      "source_path": ".github/workflows/jules.yml",
-      "source_sha256": "d7da86a671ecff0147df9b3f49f574338222bd3ff7ea1af574257e3515ccf8a4",
-      "status": "local",
-      "step_names": [],
-      "triggers": [
-        "issues"
-      ],
-      "uses": [
-        "google-labs-code/jules-invoke@v1"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [
-        "android-build",
-        "github-release"
-      ],
-      "name": "Merged Build & Release",
-      "purpose": "android-build-and-github-release",
+      "name": "Android Debug CI",
+      "purpose": "android-build",
       "registry_source": "registry/1036746177/build-apk-41b848bf.source.yml",
       "repository": "HereLiesAz/LeFauxPass",
       "source_path": ".github/workflows/build-apk.yml",
-      "source_sha256": "fb434ed1f7547160a9bd1a5e20749654dd18beeea4bec8784a33878056c23633",
+      "source_sha256": "5293d089e3bfe0b54e7de91c8173d6b9f6e2b920df727c217f7879816010d3b4",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -2539,9 +2849,7 @@
         "Setup Gradle",
         "Grant execute permission for gradlew",
         "Build with Gradle",
-        "Report Failure to Jules",
-        "Prepare Release Variables",
-        "Publish Release"
+        "Report Failure to Jules"
       ],
       "triggers": [
         "pull_request",
@@ -2552,6 +2860,41 @@
         "actions/checkout@v4",
         "actions/github-script@v7",
         "actions/setup-java@v4",
+        "gradle/actions/setup-gradle@v4"
+      ]
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [
+        "pages-deploy",
+        "wasm-build"
+      ],
+      "name": "PWA (GitHub Pages)",
+      "purpose": "wasm-ci",
+      "registry_source": "registry/1036746177/deploy-pwa-edf094fe.source.yml",
+      "repository": "HereLiesAz/LeFauxPass",
+      "source_path": ".github/workflows/deploy-pwa.yml",
+      "source_sha256": "357f7fc02204dc6d7bc329f977cc4f82a737c28181d24a0045f0e98b8eaef197",
+      "status": "local",
+      "step_names": [
+        "Checkout",
+        "Set up JDK 21",
+        "Setup Gradle",
+        "Build PWA",
+        "Upload Pages artifact",
+        "Deploy to GitHub Pages"
+      ],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "actions/checkout@v4",
+        "actions/deploy-pages@v4",
+        "actions/setup-java@v4",
+        "actions/upload-pages-artifact@v3",
         "gradle/actions/setup-gradle@v4"
       ]
     },
@@ -2569,7 +2912,7 @@
       "registry_source": "registry/1038280487/android-ci-3798bddf.source.yml",
       "repository": "HereLiesAz/AzNavRail",
       "source_path": ".github/workflows/android-ci.yml",
-      "source_sha256": "6efdfa90f505e7c40bc86a33fe89e05c45cc6c828c36d83280ab68d3746fc478",
+      "source_sha256": "9b3d060f562a768f93796fd8052d3eeab475a8ba6d1c87bca5ef38664bc9df3c",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -2728,32 +3071,6 @@
       ]
     },
     {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [
-        "jules-agent"
-      ],
-      "name": "Jules Agent",
-      "purpose": "jules-agent",
-      "registry_source": "registry/1044025085/jules-f6e68594.source.yml",
-      "repository": "HereLiesAz/kFizzix",
-      "source_path": ".github/workflows/jules.yml",
-      "source_sha256": "75d7cb943dd6427157dcf9dffaabb48368f1f28b0fd66b4b877694078da4a812",
-      "status": "local",
-      "step_names": [
-        "Invoke Jules"
-      ],
-      "triggers": [
-        "pull_request",
-        "pull_request_review",
-        "push"
-      ],
-      "uses": [
-        "actions/checkout@v4",
-        "google-labs-code/jules-invoke@main"
-      ]
-    },
-    {
       "binding": "curated",
       "central_workflow": ".github/workflows/android-github-release.yml",
       "effects": [],
@@ -2800,7 +3117,7 @@
       "registry_source": "registry/1044343870/build-fe77d5d1.source.yml",
       "repository": "HereLiesAz/TheLexorcist",
       "source_path": ".github/workflows/build.yml",
-      "source_sha256": "0358f526d505241046fe60e4ae4040b29c5f8e1bc9a86620a06591c9c366787d",
+      "source_sha256": "64b0be216409dddf1f185805230e3f38592b305c4a0ce41dca5d157a26f644e6",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -2858,68 +3175,118 @@
       ]
     },
     {
-      "binding": "",
-      "central_workflow": "",
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-github-release.yml",
       "effects": [],
-      "name": "Jules Issue Handler",
-      "purpose": "jules-issue-automation",
-      "registry_source": "registry/1044343870/jules-f6e68594.source.yml",
-      "repository": "HereLiesAz/TheLexorcist",
-      "source_path": ".github/workflows/jules.yml",
-      "source_sha256": "c689a44e89bf2d058dac94e528148b35680dca9517028026bdc7d9a275fb615a",
-      "status": "local",
-      "step_names": [
-        "Invoke Jules"
-      ],
+      "name": "Android GitHub Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1051919467/android-github-release-57374b22.source.yml",
+      "repository": "HereLiesAz/BarCodeNcrypt",
+      "source_path": ".github/workflows/android-github-release.yml",
+      "source_sha256": "7e2589947ac5662d2fa61136bb131c8a413bbfdea5229f9850060ec0886d3098",
+      "status": "active",
+      "step_names": [],
       "triggers": [
-        "issues"
+        "push",
+        "workflow_dispatch"
       ],
-      "uses": [
-        "google-labs-code/jules-invoke@main"
-      ]
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-play-release.yml",
+      "effects": [],
+      "name": "Android Play Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1051919467/android-play-release-900abeb1.source.yml",
+      "repository": "HereLiesAz/BarCodeNcrypt",
+      "source_path": ".github/workflows/android-play-release.yml",
+      "source_sha256": "e9c5ba36a9b494bf92d79514d40dc97110d9331eeb2b7ec7060df8782501ce47",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
     },
     {
       "binding": "",
       "central_workflow": "",
-      "effects": [],
-      "name": "Jules Branch PR Handler",
-      "purpose": "jules-branch-automation",
-      "registry_source": "registry/1044343870/jules_branch_pr-3fa70349.source.yml",
-      "repository": "HereLiesAz/TheLexorcist",
-      "source_path": ".github/workflows/jules_branch_pr.yml",
-      "source_sha256": "0b6425cfb535149b5cfd3db7d15c40f4489de4f3b7ee92f36319991150e519ae",
+      "effects": [
+        "android-build",
+        "artifact-upload"
+      ],
+      "name": "CI",
+      "purpose": "android-build",
+      "registry_source": "registry/1051919467/ci-899ce9c2.source.yml",
+      "repository": "HereLiesAz/BarCodeNcrypt",
+      "source_path": ".github/workflows/ci.yml",
+      "source_sha256": "762ca0e66ac8fbf982a2ac1e2722b4a7314302030d55751e2f1ce0a2543d0b5a",
       "status": "local",
       "step_names": [
-        "Invoke Jules"
+        "Check out",
+        "Check documentation links",
+        "Set up JDK 21",
+        "Set up Gradle",
+        "Make gradlew executable",
+        "Assemble debug",
+        "Unit tests",
+        "Lint",
+        "Release APK and bundle",
+        "Check merged manifest permissions",
+        "Upload release outputs",
+        "Upload lint report",
+        "Upload exported Room schemas",
+        "Report CI outcome"
       ],
       "triggers": [
-        "create"
+        "pull_request",
+        "push"
       ],
       "uses": [
-        "google-labs-code/jules-invoke@main"
+        "HereLiesAz/workflows/.github/actions/ci-report@main",
+        "actions/checkout@v4",
+        "actions/setup-java@v4",
+        "actions/upload-artifact@v4",
+        "gradle/actions/setup-gradle@v4"
       ]
     },
     {
-      "binding": "",
-      "central_workflow": "",
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-github-release.yml",
       "effects": [],
-      "name": "Assign Jules to Issues",
-      "purpose": "jules-issue-automation",
-      "registry_source": "registry/1065113129/assign-jules-1e80757f.source.yml",
+      "name": "Android GitHub Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1065113129/android-github-release-57374b22.source.yml",
       "repository": "HereLiesAz/Click",
-      "source_path": ".github/workflows/assign-jules.yml",
-      "source_sha256": "aa8c2cf1b190d64d24f2c0d41a95d859af8323a75a2f322c69ea70b375de3e7f",
-      "status": "local",
-      "step_names": [
-        "Invoke Jules"
-      ],
+      "source_path": ".github/workflows/android-github-release.yml",
+      "source_sha256": "465d3ade7631f4fa8395951316b1eb88d4a5c0a54313be1068417c3d90b1085c",
+      "status": "active",
+      "step_names": [],
       "triggers": [
-        "issues",
-        "repository_advisory"
+        "push",
+        "workflow_dispatch"
       ],
-      "uses": [
-        "google-labs-code/jules-invoke@v1"
-      ]
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-play-release.yml",
+      "effects": [],
+      "name": "Android Play Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1065113129/android-play-release-900abeb1.source.yml",
+      "repository": "HereLiesAz/Click",
+      "source_path": ".github/workflows/android-play-release.yml",
+      "source_sha256": "02db3644ad2cb6dda28a37c0226802872ce9670073e3be40ac705092a23db6f6",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
     },
     {
       "binding": "",
@@ -2933,11 +3300,10 @@
       "registry_source": "registry/1079279619/build-release-ebcb732a.source.yml",
       "repository": "HereLiesAz/MagNom",
       "source_path": ".github/workflows/build-release.yml",
-      "source_sha256": "4a02f77190b85f0cba4b54e0e05a39e5c3a806c7174947d518fdc30a85293553",
+      "source_sha256": "a41dd8b988cc60f0227ac762870aad51f28fe48e6db9b185200cd25668dd74ad",
       "status": "local",
       "step_names": [
         "Checkout",
-        "Inject Google Services",
         "Set up JDK 21",
         "Setup Gradle",
         "Grant execute permission for gradlew",
@@ -2956,77 +3322,6 @@
         "actions/github-script@v7",
         "actions/setup-java@v4",
         "gradle/actions/setup-gradle@v4"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [
-        "jules-agent"
-      ],
-      "name": "Jules Agent",
-      "purpose": "jules-agent",
-      "registry_source": "registry/1082265303/jules-agent-e0063890.source.yml",
-      "repository": "HereLiesAz/pwnagotchiOnAndroid",
-      "source_path": ".github/workflows/jules-agent.yml",
-      "source_sha256": "c70af099487391978aefb76ce818520a944c13219a2b3e7693014b8b17156f5c",
-      "status": "local",
-      "step_names": [
-        "Checkout code",
-        "Invoke Jules"
-      ],
-      "triggers": [
-        "issues"
-      ],
-      "uses": [
-        "actions/checkout@v4",
-        "google-labs-code/jules-invoke@v1"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [
-        "jules-auto-merge"
-      ],
-      "name": "Jules Auto-Merge Branch",
-      "purpose": "jules-branch-auto-merge",
-      "registry_source": "registry/1082265303/jules-auto-merge-9008b8c6.source.yml",
-      "repository": "HereLiesAz/pwnagotchiOnAndroid",
-      "source_path": ".github/workflows/jules-auto-merge.yml",
-      "source_sha256": "782286d4c59457bc50331f9f0b9c8fc4898f0328b28eb4f945ed3d0e469003d3",
-      "status": "local",
-      "step_names": [
-        "Checkout code",
-        "Invoke Jules"
-      ],
-      "triggers": [
-        "create"
-      ],
-      "uses": [
-        "actions/checkout@v4",
-        "google-labs-code/jules-invoke@v1"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [],
-      "name": "Jules Issue Handler",
-      "purpose": "jules-issue-automation",
-      "registry_source": "registry/1082265303/jules-issue-handler-f9e1d4df.source.yml",
-      "repository": "HereLiesAz/pwnagotchiOnAndroid",
-      "source_path": ".github/workflows/jules-issue-handler.yml",
-      "source_sha256": "054b614a9d2ee730100b644a3c9dcd350c2e39999ff33cb3d676287d1dcde3c1",
-      "status": "local",
-      "step_names": [
-        "Invoke Jules"
-      ],
-      "triggers": [
-        "issues"
-      ],
-      "uses": [
-        "google-labs-code/jules-invoke@v1"
       ]
     },
     {
@@ -3061,7 +3356,7 @@
       "registry_source": "registry/1082265303/merged-build-7328551a.source.yml",
       "repository": "HereLiesAz/pwnagotchiOnAndroid",
       "source_path": ".github/workflows/merged-build.yml",
-      "source_sha256": "812d6ecfc7a55b21cd52ca0478b7658252df9c4ab9161b0f6457337924384025",
+      "source_sha256": "2b887f80de97cf5cb7106ecd59204020dae83da8e97dd7df7dffd07bef0fa453",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -3129,71 +3424,6 @@
     {
       "binding": "",
       "central_workflow": "",
-      "effects": [],
-      "name": "\ud83d\udd00 Antigravity Dispatch",
-      "purpose": "antigravity-task-dispatch",
-      "registry_source": "registry/1085343418/antigravity-dispatch-1d3b5794.source.yml",
-      "repository": "HereLiesAz/IDEaz",
-      "source_path": ".github/workflows/antigravity-dispatch.yml",
-      "source_sha256": "3c47f0c69741d1c16bb7057b5620d9a2701b00ef9fe50a8aaaa3ec78a8b6c93a",
-      "status": "local",
-      "step_names": [
-        "Print context for debugging",
-        "Mint identity token",
-        "Extract command",
-        "Mint identity token",
-        "Send failure comment"
-      ],
-      "triggers": [
-        "issue_comment",
-        "issues",
-        "pull_request",
-        "pull_request_review",
-        "pull_request_review_comment"
-      ],
-      "uses": [
-        "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
-        "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [],
-      "name": "\ud83d\udccb Antigravity Scheduled Issue Triage",
-      "purpose": "antigravity-issue-triage",
-      "registry_source": "registry/1085343418/antigravity-scheduled-triage-a345106b.source.yml",
-      "repository": "HereLiesAz/IDEaz",
-      "source_path": ".github/workflows/antigravity-scheduled-triage.yml",
-      "source_sha256": "873c558c37f673ba972c7bb04a63c70bc78fa06c9a12fa9e397756de77e00c4a",
-      "status": "local",
-      "step_names": [
-        "Print context for debugging",
-        "Mint identity token",
-        "Checkout repository",
-        "Get available labels",
-        "Find issues to triage",
-        "Ensure telemetry directory exists",
-        "Run Antigravity scheduled issue triage",
-        "Mint identity token",
-        "Apply labels"
-      ],
-      "triggers": [
-        "pull_request",
-        "push",
-        "schedule",
-        "workflow_dispatch"
-      ],
-      "uses": [
-        "actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0",
-        "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
-        "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3",
-        "google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
       "effects": [
         "android-build",
         "github-release",
@@ -3240,7 +3470,7 @@
       "registry_source": "registry/1085343418/dependency-submission-a80520d4.source.yml",
       "repository": "HereLiesAz/IDEaz",
       "source_path": ".github/workflows/dependency-submission.yml",
-      "source_sha256": "79d9f2a7416d805d26de80e67914e69848df1848d61dea4e828daec7bd2438a6",
+      "source_sha256": "3e9fc699b300c28143337d6d0c6a8f73e8ada4e9593b567d6337554e12661e13",
       "status": "local",
       "step_names": [
         "Set up JDK 21",
@@ -3299,7 +3529,7 @@
       "registry_source": "registry/1085343418/pr-ci-4039be1f.source.yml",
       "repository": "HereLiesAz/IDEaz",
       "source_path": ".github/workflows/pr-ci.yml",
-      "source_sha256": "f330c415db112456fc8a72f64d280f86c2b953cd76da2386b4e2ddd6d577af40",
+      "source_sha256": "c37a0c5bb97d4569357e9fa94feaef548575a4a92a94bdcf3133cace34769829",
       "status": "local",
       "step_names": [
         "Set up JDK 21",
@@ -3325,7 +3555,7 @@
       "registry_source": "registry/1085343418/pr-contribution-guidelines-review-fc3ba3ac.source.yml",
       "repository": "HereLiesAz/IDEaz",
       "source_path": ".github/workflows/pr-contribution-guidelines-review.yml",
-      "source_sha256": "6873f51ecf09113df28fa84cc35e810821d9068af81b35a1a098a80f8bf200e7",
+      "source_sha256": "0f41e9cc3ccc2782811357a40e5ade5fc0acd253d1ea614d1034ae477445e2b6",
       "status": "local",
       "step_names": [
         "Checkout repository",
@@ -3343,7 +3573,7 @@
       ],
       "uses": [
         "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-        "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+        "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
         "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3",
         "google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489"
       ]
@@ -3360,7 +3590,7 @@
       "registry_source": "registry/1123444926/merged-build-7328551a.source.yml",
       "repository": "HereLiesAz/SIMplyManaged",
       "source_path": ".github/workflows/merged-build.yml",
-      "source_sha256": "3a18bb510f4807296642bd2f54977a19aed6f28e37473dab12558873683a86b3",
+      "source_sha256": "166a6d8d6620da403bcac9df85aaa780254be28f12bef7c0ceb9bff2f7d96c81",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -3396,7 +3626,7 @@
       "registry_source": "registry/1128933564/deploy_frontend-392e2b88.source.yml",
       "repository": "HereLiesAz/Dubious",
       "source_path": ".github/workflows/deploy_frontend.yml",
-      "source_sha256": "3b9cad6f7d2bf3c61b1baae9281a7bd9880a183cc63319da2eb7d50da562a05c",
+      "source_sha256": "98ea47d03d492ae5d6f9408f386f8517a29dc5d5737e292f8ae547935d2025d6",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -3428,7 +3658,7 @@
       "registry_source": "registry/1131545750/build-mobile-7d48179b.source.yml",
       "repository": "HereLiesAz/BarBacker",
       "source_path": ".github/workflows/build-mobile.yml",
-      "source_sha256": "02a87c399aa5a39da277a44999b97204fb1b1b671d861ae72858bdc2d271dd8b",
+      "source_sha256": "93169a501af2de968db99226a3d444a79427f8c6f3b23de9fa2dc298cbe680c3",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -3518,44 +3748,6 @@
       "binding": "",
       "central_workflow": "",
       "effects": [],
-      "name": "Jules Branch Handler",
-      "purpose": "jules-branch-automation",
-      "registry_source": "registry/1131545750/jules-branch-handler-00af785c.source.yml",
-      "repository": "HereLiesAz/BarBacker",
-      "source_path": ".github/workflows/jules-branch-handler.yml",
-      "source_sha256": "4308e844362c941be366bd600b242f0321e5d8acd4f456d67469e2259aae2132",
-      "status": "local",
-      "step_names": [],
-      "triggers": [
-        "issue_comment"
-      ],
-      "uses": [
-        "google-labs-code/jules-action@v1.0.0"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [],
-      "name": "Jules Issue Handler",
-      "purpose": "jules-issue-automation",
-      "registry_source": "registry/1131545750/jules-issue-handler-f9e1d4df.source.yml",
-      "repository": "HereLiesAz/BarBacker",
-      "source_path": ".github/workflows/jules-issue-handler.yml",
-      "source_sha256": "1e31e1b503805c4a24cf2942a4d7c157a0e272ebca4153699560bcb72c811162",
-      "status": "local",
-      "step_names": [],
-      "triggers": [
-        "issues"
-      ],
-      "uses": [
-        "google-labs-code/jules-action@v1.0.0"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [],
       "name": "The Nag Bot",
       "purpose": "issue-reminder-automation",
       "registry_source": "registry/1131545750/nag-094d3713.source.yml",
@@ -3593,7 +3785,7 @@
       "registry_source": "registry/1135328959/android-ci-3798bddf.source.yml",
       "repository": "HereLiesAz/LogKitty",
       "source_path": ".github/workflows/android-ci.yml",
-      "source_sha256": "94d65c5852faecfa4ae9b7d597ff2e3c6b922bed0565a65d0c5c53ef6b39672d",
+      "source_sha256": "c177f688780d0e74fc77583c798efac5c9db371ce3bde9e3863d9acf6498a5b1",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -3623,7 +3815,7 @@
         "actions/checkout@v7",
         "actions/github-script@v9",
         "actions/setup-java@v6",
-        "actions/upload-artifact@v6",
+        "actions/upload-artifact@v7",
         "gradle/actions/setup-gradle@v6"
       ]
     },
@@ -3663,79 +3855,6 @@
       "uses": []
     },
     {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/android-github-release.yml",
-      "effects": [
-        "android-build",
-        "github-release"
-      ],
-      "name": "Compile and Release APK",
-      "purpose": "android-build-and-github-release",
-      "registry_source": "registry/1135328959/android-release-apk-f927747f.source.yml",
-      "repository": "HereLiesAz/LogKitty",
-      "source_path": ".github/workflows/android-release-apk.yml",
-      "source_sha256": "41ccb8c30d393fdc42a44d3b208b179f948ebc44e1c316c4e78b76f627f3bb3c",
-      "status": "active",
-      "step_names": [
-        "Checkout repository",
-        "Inject Google Services",
-        "Decode signing keystore",
-        "Set up JDK 21",
-        "Setup Gradle",
-        "Grant execute permission for gradlew",
-        "Build Release APK",
-        "Prepare Release"
-      ],
-      "triggers": [
-        "workflow_dispatch"
-      ],
-      "uses": [
-        "actions/checkout@v4",
-        "actions/setup-java@v4",
-        "gradle/actions/setup-gradle@v4"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [
-        "android-build",
-        "github-release"
-      ],
-      "name": "Merged Build & Release",
-      "purpose": "android-build-and-github-release",
-      "registry_source": "registry/1135328959/build-and-release-45f9c346.source.yml",
-      "repository": "HereLiesAz/LogKitty",
-      "source_path": ".github/workflows/build-and-release.yml",
-      "source_sha256": "6d5895fdc82ecc277a0c727284cd813f7a4a7c2399dfb0300b0231ce38203f0e",
-      "status": "local",
-      "step_names": [
-        "Checkout",
-        "Inject Google Services",
-        "Set up JDK 21",
-        "Setup Gradle",
-        "Grant execute permission for gradlew",
-        "Prepare Keystore from Secrets",
-        "Build with Gradle",
-        "Build universal APK from bundle",
-        "Destroy Keystore",
-        "Report Failure to Jules",
-        "Prepare Release Variables",
-        "Publish Release"
-      ],
-      "triggers": [
-        "pull_request",
-        "push",
-        "workflow_dispatch"
-      ],
-      "uses": [
-        "actions/checkout@v4",
-        "actions/github-script@v7",
-        "actions/setup-java@v5",
-        "gradle/actions/setup-gradle@v4"
-      ]
-    },
-    {
       "binding": "",
       "central_workflow": "",
       "effects": [],
@@ -3759,66 +3878,6 @@
         "actions/checkout@v4",
         "actions/setup-java@v5",
         "gradle/actions/dependency-submission@v4"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [],
-      "name": "\ud83d\udd00 Gemini Dispatch",
-      "purpose": "gemini-task-dispatch",
-      "registry_source": "registry/1135328959/gemini-dispatch-b7ca9237.source.yml",
-      "repository": "HereLiesAz/LogKitty",
-      "source_path": ".github/workflows/gemini-dispatch.yml",
-      "source_sha256": "dc6e24f68447410e978c7756288a848ff7da326b6a29faef09569913115bff6a",
-      "status": "local",
-      "step_names": [
-        "Print context for debugging",
-        "Mint identity token",
-        "Extract command",
-        "Mint identity token",
-        "Send failure comment"
-      ],
-      "triggers": [
-        "issue_comment",
-        "issues",
-        "pull_request",
-        "pull_request_review",
-        "pull_request_review_comment"
-      ],
-      "uses": [
-        "actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1",
-        "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [],
-      "name": "\ud83d\udccb Gemini Scheduled Issue Triage",
-      "purpose": "gemini-issue-triage",
-      "registry_source": "registry/1135328959/gemini-scheduled-triage-cdff38b9.source.yml",
-      "repository": "HereLiesAz/LogKitty",
-      "source_path": ".github/workflows/gemini-scheduled-triage.yml",
-      "source_sha256": "204b4b6f6b9761ca4b7cdcfb2ae229efa0346e2b7bb46aebdad360bf5dfeeeb6",
-      "status": "local",
-      "step_names": [
-        "Get repository labels",
-        "Find untriaged issues",
-        "Run Gemini Issue Analysis",
-        "Mint identity token",
-        "Apply labels"
-      ],
-      "triggers": [
-        "pull_request",
-        "push",
-        "schedule",
-        "workflow_dispatch"
-      ],
-      "uses": [
-        "actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1",
-        "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3",
-        "google-github-actions/run-gemini-cli@v0"
       ]
     },
     {
@@ -3856,29 +3915,6 @@
     {
       "binding": "",
       "central_workflow": "",
-      "effects": [],
-      "name": "Jules Issue Handler",
-      "purpose": "jules-issue-automation",
-      "registry_source": "registry/1135328959/jules-issue-handler-f9e1d4df.source.yml",
-      "repository": "HereLiesAz/LogKitty",
-      "source_path": ".github/workflows/jules-issue-handler.yml",
-      "source_sha256": "8d504258fe040887be20c9132c1bb7d110e28314f9957b94de37c462e4764330",
-      "status": "local",
-      "step_names": [
-        "Assign Jules",
-        "Invoke Jules"
-      ],
-      "triggers": [
-        "issues"
-      ],
-      "uses": [
-        "actions/github-script@v9",
-        "google-labs-code/jules-invoke@v1"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
       "effects": [
         "labeling"
       ],
@@ -3904,7 +3940,7 @@
       "registry_source": "registry/1135328959/pr-contribution-guidelines-review-fc3ba3ac.source.yml",
       "repository": "HereLiesAz/LogKitty",
       "source_path": ".github/workflows/pr-contribution-guidelines-review.yml",
-      "source_sha256": "d39bc23bdb290d7cdf020d003bcd42ddf8fa212142f6262e309a8bba638359a4",
+      "source_sha256": "35c04de348fcf3a034c9827f7cf90930e8fb8f27468ccc22389e37b5521cd195",
       "status": "local",
       "step_names": [
         "Checkout repository",
@@ -3922,9 +3958,52 @@
       ],
       "uses": [
         "actions/checkout@v7",
-        "actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1",
+        "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
         "actions/github-script@v9",
         "google-github-actions/run-gemini-cli@v0"
+      ]
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [
+        "artifact-upload",
+        "lint"
+      ],
+      "name": "CI",
+      "purpose": "ci-validation",
+      "registry_source": "registry/1148245553/ci-899ce9c2.source.yml",
+      "repository": "HereLiesAz/HG2Gui",
+      "source_path": ".github/workflows/ci.yml",
+      "source_sha256": "d5f4431a4042f2a0a29038fba6ffca8003f8cd5bf5445707f9c20e31e6577a86",
+      "status": "local",
+      "step_names": [
+        "Checkout",
+        "Set up JDK 21",
+        "Install Android SDK components",
+        "Grant execute permission for gradlew",
+        "Unit tests (shared, terminal-emulator)",
+        "Static analysis (non-blocking)",
+        "Report CI result",
+        "Checkout",
+        "Set up JDK 21",
+        "Install Android SDK components",
+        "Grant execute permission for gradlew",
+        "Unit tests (composeApp)",
+        "Compile composeApp (release)",
+        "Android lint (non-blocking)",
+        "Upload lint report",
+        "Report CI result"
+      ],
+      "triggers": [
+        "pull_request",
+        "push"
+      ],
+      "uses": [
+        "HereLiesAz/workflows/.github/actions/ci-report@de579d34aee1d8a18b9d5329afdd94632258f621",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
       ]
     },
     {
@@ -3970,7 +4049,7 @@
       "registry_source": "registry/1148245553/label-04cea97c.source.yml",
       "repository": "HereLiesAz/HG2Gui",
       "source_path": ".github/workflows/label.yml",
-      "source_sha256": "9e4ca08e0ce167c9f1ee6c3add108323047fe6af5cecbde30037314360a8c7da",
+      "source_sha256": "ef659612eaf9616c22557d05db95a200d1daf95bd74f98a7666250fc6b88b68b",
       "status": "local",
       "step_names": [],
       "triggers": [
@@ -4024,7 +4103,7 @@
       "registry_source": "registry/1148736516/deploy-f130ad0d.source.yml",
       "repository": "HereLiesAz/hereliesaz.github.io",
       "source_path": ".github/workflows/deploy.yml",
-      "source_sha256": "ef19a9986257d41e26391776ddccca0f08cb1cfa653485bf26a9c7044a1f8b8b",
+      "source_sha256": "a0bc703a6f9f7ec36aaa2ede4d07c918d81b5fa8da073a1624ed40960bd4b267",
       "status": "local",
       "step_names": [
         "Checkout Source",
@@ -4082,7 +4161,7 @@
       "registry_source": "registry/1148736516/publish_admin_staging-b67d7468.source.yml",
       "repository": "HereLiesAz/hereliesaz.github.io",
       "source_path": ".github/workflows/publish_admin_staging.yml",
-      "source_sha256": "77f050ecc9e683b29e8da6841df77b82899dbd52debcdd1053cd1dd4ad486b58",
+      "source_sha256": "0e5a476aa9356266b64c60ada22b39521fe088529f449d9bf68b9e576814c464",
       "status": "active",
       "step_names": [
         "Check out main",
@@ -4184,7 +4263,7 @@
       "registry_source": "registry/1162249949/build-fe77d5d1.source.yml",
       "repository": "HereLiesAz/Liperty",
       "source_path": ".github/workflows/build.yml",
-      "source_sha256": "b6b8b2443edc59ae2ffc7d9894b8b6131bfa3461560b9e80aca1cf5d41f6b77e",
+      "source_sha256": "8dda63b83ba7cb4f88c28d889231584c4e5a815851189405dcfe8f7b78a60487",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -4217,6 +4296,78 @@
         "actions/setup-python@v5",
         "gradle/actions/setup-gradle@v4"
       ]
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-github-release.yml",
+      "effects": [],
+      "name": "Android GitHub Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1177478037/android-github-release-57374b22.source.yml",
+      "repository": "HereLiesAz/QuicLoc",
+      "source_path": ".github/workflows/android-github-release.yml",
+      "source_sha256": "406ccaf4c0bda72c474888723e92296231db69a7f0b58052336064fa6295d417",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-play-release.yml",
+      "effects": [],
+      "name": "Android Play Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1177478037/android-play-release-900abeb1.source.yml",
+      "repository": "HereLiesAz/QuicLoc",
+      "source_path": ".github/workflows/android-play-release.yml",
+      "source_sha256": "ac44188d4c7565cc56dbd79c4923ba865a3fbe72084b9c6f661beb3a008e5325",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-github-release.yml",
+      "effects": [],
+      "name": "ReUp Android GitHub Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1187493919/android-github-release-57374b22.source.yml",
+      "repository": "HereLiesAz/ReUp",
+      "source_path": ".github/workflows/android-github-release.yml",
+      "source_sha256": "57b8630e4ef406195f2679abd1ce8165213ddddb1f068ccd47692c090b20d6d6",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-play-release.yml",
+      "effects": [],
+      "name": "ReUp Android Play Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1187493919/android-play-release-900abeb1.source.yml",
+      "repository": "HereLiesAz/ReUp",
+      "source_path": ".github/workflows/android-play-release.yml",
+      "source_sha256": "56aed18f0f8622ba8e2a36d4c9dfb07fb172e5eb87771aa2210cfc38f1ebe18a",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
     },
     {
       "binding": "",
@@ -4262,7 +4413,7 @@
       "registry_source": "registry/1220715027/android-ci-3798bddf.source.yml",
       "repository": "HereLiesAz/CleanUnderwear",
       "source_path": ".github/workflows/android-ci.yml",
-      "source_sha256": "0e4c6b15551e220e9c5df59656d8b528b12658c914855d6acb6184e0b8340b9d",
+      "source_sha256": "d769951d5244ba47dafebf77fd433d8f68b15fe628ef430e45f37983400b1aba",
       "status": "active",
       "step_names": [
         "Checkout",
@@ -4330,67 +4481,6 @@
     {
       "binding": "",
       "central_workflow": "",
-      "effects": [],
-      "name": "\ud83d\udd00 Gemini Dispatch",
-      "purpose": "gemini-task-dispatch",
-      "registry_source": "registry/1220715027/gemini-dispatch-b7ca9237.source.yml",
-      "repository": "HereLiesAz/CleanUnderwear",
-      "source_path": ".github/workflows/gemini-dispatch.yml",
-      "source_sha256": "3a3184f894de3084e8dabc8c7dce8d185ab243cdcbb0248112ac565232f920c4",
-      "status": "local",
-      "step_names": [
-        "Print context for debugging",
-        "Mint identity token",
-        "Extract command",
-        "Acknowledge request",
-        "Mint identity token",
-        "Send failure comment"
-      ],
-      "triggers": [
-        "issue_comment",
-        "issues",
-        "pull_request",
-        "pull_request_review",
-        "pull_request_review_comment"
-      ],
-      "uses": [
-        "actions/create-github-app-token@29824e69f54612133e76f7eaac726eef6c875baf",
-        "actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [],
-      "name": "\ud83d\udccb Gemini Scheduled Issue Triage",
-      "purpose": "gemini-issue-triage",
-      "registry_source": "registry/1220715027/gemini-scheduled-triage-cdff38b9.source.yml",
-      "repository": "HereLiesAz/CleanUnderwear",
-      "source_path": ".github/workflows/gemini-scheduled-triage.yml",
-      "source_sha256": "7628e090fdd9cbb704ad1a5e5c46d5d6f286b8f28e8b59337049caff58de5049",
-      "status": "local",
-      "step_names": [
-        "Get repository labels",
-        "Find untriaged issues",
-        "Run Gemini Issue Analysis",
-        "Mint identity token",
-        "Apply labels"
-      ],
-      "triggers": [
-        "pull_request",
-        "push",
-        "schedule",
-        "workflow_dispatch"
-      ],
-      "uses": [
-        "actions/create-github-app-token@29824e69f54612133e76f7eaac726eef6c875baf",
-        "actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd",
-        "google-github-actions/run-gemini-cli@v0"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
       "effects": [
         "pages-deploy"
       ],
@@ -4443,41 +4533,6 @@
       "binding": "",
       "central_workflow": "",
       "effects": [
-        "android-build",
-        "github-release"
-      ],
-      "name": "PR Verification & Merge Release",
-      "purpose": "android-build-and-github-release",
-      "registry_source": "registry/1220715027/merged-build-7328551a.source.yml",
-      "repository": "HereLiesAz/CleanUnderwear",
-      "source_path": ".github/workflows/merged-build.yml",
-      "source_sha256": "7decd62604177fe914e6cd5b8fd85fba4e01d88e5ac8f3991399a57dde4a1697",
-      "status": "local",
-      "step_names": [
-        "Checkout",
-        "Set up JDK 21",
-        "Setup Gradle",
-        "Grant execute permission for gradlew",
-        "Build with Gradle",
-        "Report Failure to Jules",
-        "Prepare Release Variables",
-        "Publish Release"
-      ],
-      "triggers": [
-        "pull_request",
-        "push"
-      ],
-      "uses": [
-        "actions/checkout@v4",
-        "actions/github-script@v7",
-        "actions/setup-java@v4",
-        "gradle/actions/setup-gradle@v4"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [
         "pages-deploy"
       ],
       "name": "Deploy to GitHub Pages",
@@ -4485,7 +4540,7 @@
       "registry_source": "registry/1221749046/deploy-f130ad0d.source.yml",
       "repository": "HereLiesAz/Damned",
       "source_path": ".github/workflows/deploy.yml",
-      "source_sha256": "c8ebb5a1f11c38c4dc3909a27054118808244088a86645fa940ad480a265e648",
+      "source_sha256": "3ee2c4fb40870f54a313be4eee308a9b1300e6857a05bd1aa14fc61165e89a61",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -4508,32 +4563,92 @@
       ]
     },
     {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/hahapewpew-aive-opencode-agent.yml",
+      "binding": "",
+      "central_workflow": "",
       "effects": [
         "artifact-upload",
-        "repository-visibility"
+        "tests"
       ],
-      "name": "Aive OpenCode Agent",
-      "purpose": "repository-visibility-policy",
-      "registry_source": "registry/1223020502/aive-opencode-agent-e9106c40.source.yml",
+      "name": "Shift S2.7 visual QA",
+      "purpose": "ci-validation",
+      "registry_source": "registry/1223020502/shift-s27-qa-d5822d1e.source.yml",
       "repository": "HereLiesAz/hahapewpew",
-      "source_path": ".github/workflows/aive-opencode-agent.yml",
-      "source_sha256": "5d7bcc590011921bc790dfd3673080b8b103191900d934dd0ab1121cd589ec8b",
-      "status": "active",
+      "source_path": ".github/workflows/shift-s27-qa.yml",
+      "source_sha256": "061594443e973e5dc892b19e488acfa1e1225287a460395582c1ce079a8c8e4d",
+      "status": "local",
       "step_names": [
-        "Install OpenCode",
-        "Isolate the agent",
-        "Run OpenCode",
-        "Publish Aive result"
+        "Existing repository regression tests",
+        "Python generator dependencies",
+        "Complete Python GLB generators and structure",
+        "Chromium browser setup",
+        "Motion recording encoder",
+        "Capture actual in-game front/side/turn/weapon/fallback",
+        "Capture production Qwerty scale and Shift circular-dome views",
+        "Report CI result"
       ],
       "triggers": [
+        "pull_request",
+        "push",
         "workflow_dispatch"
       ],
       "uses": [
-        "actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
-        "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
-        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        "HereLiesAz/workflows/.github/actions/ci-report@de579d34aee1d8a18b9d5329afdd94632258f621",
+        "actions/checkout@v4",
+        "actions/setup-node@v4",
+        "actions/setup-python@v5",
+        "actions/upload-artifact@v4"
+      ]
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [],
+      "name": "Regenerate Tab reference GLB",
+      "purpose": "build-other",
+      "registry_source": "registry/1223020502/tab-asset-build-c1100cc8.source.yml",
+      "repository": "HereLiesAz/hahapewpew",
+      "source_path": ".github/workflows/tab-asset-build.yml",
+      "source_sha256": "10c7076d44f662b4a3198fe9e55d5a0aaaa2c851c269ca1c69b6235f3fdef594",
+      "status": "local",
+      "step_names": [
+        "Commit reproducible Tab asset on feature branch"
+      ],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "actions/checkout@v4",
+        "actions/setup-python@v5"
+      ]
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [
+        "artifact-upload"
+      ],
+      "name": "Fetch and inspect Victoria GLB",
+      "purpose": "artifact-build",
+      "registry_source": "registry/1223020502/tab-victoria-source-7ddf6a05.source.yml",
+      "repository": "HereLiesAz/hahapewpew",
+      "source_path": ".github/workflows/tab-victoria-source.yml",
+      "source_sha256": "ba9c27ccb991705ac81b98c5ba4f69fa29cb07c3656b4644e524c1964d7235fa",
+      "status": "local",
+      "step_names": [
+        "Decode Draco mesh dependency",
+        "Fetch exact public Rex Mun asset from official API",
+        "Assemble intact Tab costume over Victoria's rigged body",
+        "Commit generated candidate on feature branch only"
+      ],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "actions/checkout@v4",
+        "actions/upload-artifact@v4"
       ]
     },
     {
@@ -4586,7 +4701,7 @@
       "registry_source": "registry/1239036327/merged-build-7328551a.source.yml",
       "repository": "HereLiesAz/doxray",
       "source_path": ".github/workflows/merged-build.yml",
-      "source_sha256": "8816e19752adf27e43f9a43a7fc627de2d63f815822c3ab49533a896d0a77eeb",
+      "source_sha256": "313b02d5e6eddc8d62c43abbf6aa4d03fda307aadfb904fd2ef0a513528dfbc1",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -4624,7 +4739,7 @@
       "registry_source": "registry/1250914459/build-and-release-45f9c346.source.yml",
       "repository": "HereLiesAz/IDEaz-android",
       "source_path": ".github/workflows/build-and-release.yml",
-      "source_sha256": "d11f72ac7912483e46ac2999235e92129437454a55b12ef830ac6005045f7170",
+      "source_sha256": "1c295bc9cd5ab5f71fd79b632bf8120a9f596d0caf4480b786831f3359e69139",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -4660,7 +4775,7 @@
       "registry_source": "registry/1250943982/deploy-f130ad0d.source.yml",
       "repository": "HereLiesAz/IDEaz-react",
       "source_path": ".github/workflows/deploy.yml",
-      "source_sha256": "6271b5704c4e80ab24e89524594fbe8647c06242e9da8e420552c5b8558fe31f",
+      "source_sha256": "d12590149d0a47bd6e5caffb678406824eacdfe56baae7d1ca6d4d24aa939273",
       "status": "local",
       "step_names": [],
       "triggers": [
@@ -4686,7 +4801,7 @@
       "registry_source": "registry/1251361877/deploy-f130ad0d.source.yml",
       "repository": "HereLiesAz/test",
       "source_path": ".github/workflows/deploy.yml",
-      "source_sha256": "6271b5704c4e80ab24e89524594fbe8647c06242e9da8e420552c5b8558fe31f",
+      "source_sha256": "d12590149d0a47bd6e5caffb678406824eacdfe56baae7d1ca6d4d24aa939273",
       "status": "local",
       "step_names": [],
       "triggers": [
@@ -4744,15 +4859,14 @@
       "effects": [
         "android-build",
         "artifact-upload",
-        "github-release",
         "tests"
       ],
-      "name": "Merged Build & Release",
-      "purpose": "android-build-and-github-release",
+      "name": "Merged Build",
+      "purpose": "android-ci",
       "registry_source": "registry/1269434928/merged-build-7328551a.source.yml",
       "repository": "HereLiesAz/Guillotine",
       "source_path": ".github/workflows/merged-build.yml",
-      "source_sha256": "092ea5b52257a34215117e104e5a535fa6f236f86d71805a88a56e56a914510f",
+      "source_sha256": "867bbe3fba8f7e4110abad97bfedec19075274c8e975409183d94e26ab0af4ac",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -4766,11 +4880,8 @@
         "Set up JDK 21",
         "Setup Gradle",
         "Grant execute permission for gradlew",
-        "Decode release keystore",
         "Build with Gradle",
-        "Report build failure",
-        "Prepare Release Variables",
-        "Publish Release"
+        "Report build failure"
       ],
       "triggers": [
         "pull_request",
@@ -4780,9 +4891,9 @@
       "uses": [
         "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
         "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3",
-        "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+        "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
         "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-        "gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6"
+        "gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c"
       ]
     },
     {
@@ -4912,7 +5023,7 @@
       "registry_source": "registry/1278503184/merged_build-7fa3cae7.source.yml",
       "repository": "HereLiesAz/lunchheir",
       "source_path": ".github/workflows/merged_build.yml",
-      "source_sha256": "c5aec8f438dce5d231517d616ce63a673f7a6dbe44c6cea9dbc296893c9845b0",
+      "source_sha256": "d0c921d085b13d3345283e2e859e4be4c9c920cf5cdcc349a6e5aeccf5af9ed8",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -4962,7 +5073,7 @@
       "registry_source": "registry/1278553598/android-ci-3798bddf.source.yml",
       "repository": "HereLiesAz/WaveFrom",
       "source_path": ".github/workflows/android-ci.yml",
-      "source_sha256": "f648cd6f5789f3e09cacb9ff9a1f8dd1132f7ac3223f14587757ae9f3474302e",
+      "source_sha256": "8ea051598e85bada27954a4792b2a80af0c8354534fb5236498bcaf2e50adec1",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -4994,6 +5105,42 @@
         "actions/upload-artifact@v4",
         "gradle/actions/setup-gradle@v4"
       ]
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-github-release.yml",
+      "effects": [],
+      "name": "Android GitHub Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1278553598/android-github-release-57374b22.source.yml",
+      "repository": "HereLiesAz/WaveFrom",
+      "source_path": ".github/workflows/android-github-release.yml",
+      "source_sha256": "aacfe59fcc6db506f1ec38a106c1a6b93789902edc33668b4c935040939a2694",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-play-release.yml",
+      "effects": [],
+      "name": "Android Play Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1278553598/android-play-release-900abeb1.source.yml",
+      "repository": "HereLiesAz/WaveFrom",
+      "source_path": ".github/workflows/android-play-release.yml",
+      "source_sha256": "e8e02324dee6816c38b4d1c042ca463f6918ade0bf3ebed3c94f385e1dca1d1b",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
     },
     {
       "binding": "",
@@ -5207,7 +5354,7 @@
       "registry_source": "registry/1296954472/deploy-docs-4325b45b.source.yml",
       "repository": "HereLiesAz/azphalt",
       "source_path": ".github/workflows/deploy-docs.yml",
-      "source_sha256": "2d9038a7eecf213f4435285f44e994c913f27c5b86fedb3f29f35fddbf097f86",
+      "source_sha256": "a32ce0ef31a4aca606ef111f448d0985d88fa317471c257e9f84d54ab60332a4",
       "status": "local",
       "step_names": [],
       "triggers": [
@@ -5215,10 +5362,10 @@
         "workflow_dispatch"
       ],
       "uses": [
-        "actions/checkout@v7",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
         "actions/configure-pages@v6",
         "actions/deploy-pages@v5",
-        "actions/setup-node@v7",
+        "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
         "actions/upload-pages-artifact@v5"
       ]
     },
@@ -5250,6 +5397,35 @@
       ]
     },
     {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/reviewed-source-promotion.yml",
+      "effects": [],
+      "name": "Propose verified A2A agents for signed Azphalt publication",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1296954472/promote-searcha2a-69473779.source.yml",
+      "repository": "HereLiesAz/azphalt",
+      "source_path": ".github/workflows/promote-searcha2a.yml",
+      "source_sha256": "ca4010a07b5d7174fde62c877348cb59078b105cf81964a57c1463983eed68c4",
+      "status": "active",
+      "step_names": [
+        "Require real package signer",
+        "Skip while a promotion is under review",
+        "Check SearchA2A promotion tests",
+        "Generate candidate source from fresh verified Agent Cards",
+        "Validate generated source with Azphalt's actual package verifier",
+        "Create reviewed submission PR"
+      ],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "actions/checkout@v7",
+        "actions/setup-node@v7",
+        "actions/setup-python@v7"
+      ]
+    },
+    {
       "binding": "repository",
       "central_workflow": ".github/workflows/azphalt-registry-sync.yml",
       "effects": [
@@ -5261,7 +5437,7 @@
       "registry_source": "registry/1296954472/registry-sync-9340fed1.source.yml",
       "repository": "HereLiesAz/azphalt",
       "source_path": ".github/workflows/registry-sync.yml",
-      "source_sha256": "6741a866bf33f30967c88f97bb0ae4fb4c2e976cd8c076e1ceea30fd7bd5c116",
+      "source_sha256": "83d22958273b14621647b426ff3e0f35527aa76b061a0e10f45778b9516fdf70",
       "status": "active",
       "step_names": [
         "Build the workspace packages these scripts import at runtime",
@@ -5313,23 +5489,6 @@
         "actions/setup-node@v4",
         "changesets/action@v1"
       ]
-    },
-    {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/opencode-security-review.yml",
-      "effects": [],
-      "name": "Security Review",
-      "purpose": "needs-manual-review",
-      "registry_source": "registry/1296954472/security-review-b21b9f89.source.yml",
-      "repository": "HereLiesAz/azphalt",
-      "source_path": ".github/workflows/security-review.yml",
-      "source_sha256": "f92c8098bd65c2f6c0b73de4010998467baf20ddbb76202d2dddf4db75b28399",
-      "status": "active",
-      "step_names": [],
-      "triggers": [
-        "pull_request"
-      ],
-      "uses": []
     },
     {
       "binding": "curated",
@@ -5392,31 +5551,36 @@
       "effects": [
         "android-build",
         "artifact-upload",
-        "github-release",
         "lint",
         "tests"
       ],
       "name": "Merged Build & Release",
-      "purpose": "android-build-and-github-release",
+      "purpose": "android-ci",
       "registry_source": "registry/1305186158/merged-build-7328551a.source.yml",
       "repository": "HereLiesAz/Graffux",
       "source_path": ".github/workflows/merged-build.yml",
-      "source_sha256": "19f33edf536c673670fd76143b7ad367c805ab84a2937f9e89b6349382a57ff9",
+      "source_sha256": "fbe368979fb9809a0f4bb55bab0359e50d47dd854ab2b69bc6171746c316a532",
       "status": "local",
       "step_names": [
         "Checkout",
-        "Inject Google Services",
         "Set up JDK 21",
         "Setup Gradle",
+        "Make screenshot directories",
         "Run unit tests",
+        "Upload screenshots and golden diffs",
+        "Upload test reports",
+        "Submit dependency graph",
         "Checkout",
         "Install a software Vulkan driver",
         "Run cargo test",
-        "Upload test reports",
         "Checkout",
         "Set up JDK 21",
         "Setup Gradle",
         "Run detekt",
+        "Checkout",
+        "Test the checks",
+        "No disabled test without an issue",
+        "R8 keep rules cover JNI",
         "Checkout",
         "Inject Google Services",
         "Set up JDK 21",
@@ -5424,9 +5588,13 @@
         "Add the Rust Android targets (arm64-v8a, armeabi-v7a)",
         "Grant execute permission for gradlew",
         "Build with Gradle",
-        "Report Failure to Jules",
-        "Prepare Release Variables",
-        "Publish Release"
+        "Native libraries are 16 KB aligned",
+        "Name the rolling debug APK",
+        "Upload APK for the release job",
+        "Checkout release script",
+        "Download APK",
+        "Publish rolling release",
+        "Report Failure to Jules"
       ],
       "triggers": [
         "pull_request",
@@ -5435,10 +5603,12 @@
       ],
       "uses": [
         "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
         "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3",
-        "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+        "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
         "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-        "gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6"
+        "gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c",
+        "gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c"
       ]
     },
     {
@@ -5480,12 +5650,14 @@
       "registry_source": "registry/1305186158/stroke-data-kaggle-ace8dbfc.source.yml",
       "repository": "HereLiesAz/Graffux",
       "source_path": ".github/workflows/stroke-data-kaggle.yml",
-      "source_sha256": "3551e4b916ebea23fec28d18ef39f83b94f48b2602df1b8227f7b83fa55e2f43",
+      "source_sha256": "1c9587bb1228a029ce98b5e297b80f762f6eb3981ae9b0309be946f78c758815",
       "status": "active",
       "step_names": [
-        "Check out stroke data",
         "Check out schema",
-        "Skip if this commit was already uploaded",
+        "Check R2 read access",
+        "Install AWS CLI",
+        "Mirror stroke data from R2",
+        "Skip if this data was already uploaded",
         "Install Kaggle CLI",
         "Upload",
         "Mark uploaded"
@@ -5506,32 +5678,28 @@
         "android-build",
         "artifact-upload",
         "github-release",
-        "tests"
+        "lint"
       ],
-      "name": "Android CI",
+      "name": "CI",
       "purpose": "android-build-and-github-release",
       "registry_source": "registry/1305294832/android-ci-3798bddf.source.yml",
       "repository": "HereLiesAz/Conveyance",
       "source_path": ".github/workflows/android-ci.yml",
-      "source_sha256": "3e547cd9afd611d74b4792ff1ecac8203d712aafcfbf71d02a013c911c6532cb",
+      "source_sha256": "d4f97120523083fc0700c1368559b679e3dfec9bb7e952eeb2730d7e9da3cb26",
       "status": "local",
       "step_names": [
-        "Checkout",
-        "Inject Google Services",
-        "Set up JDK 21",
-        "Setup Gradle",
-        "Run unit tests",
+        "Tag matches version.properties",
+        "Test",
+        "Every target compiles",
         "Upload test reports",
-        "Checkout",
-        "Inject Google Services",
-        "Decode signing keystore",
-        "Set up JDK 21",
-        "Setup Gradle",
-        "Grant execute permission for gradlew",
-        "Build with Gradle",
-        "Report Failure to Jules",
-        "Prepare Release Variables",
-        "Publish Release"
+        "detekt and API reference",
+        "Upload reports",
+        "Demo tests and debug APK",
+        "Upload demo films",
+        "Name the APK",
+        "Upload APK",
+        "Attach APK to the release",
+        "Resolve the published modules' dependencies"
       ],
       "triggers": [
         "pull_request",
@@ -5539,11 +5707,11 @@
         "workflow_dispatch"
       ],
       "uses": [
+        "./.github/actions/setup-build",
+        "HereLiesAz/workflows/.github/actions/ci-report@main",
         "actions/checkout@v7",
         "actions/github-script@v9",
-        "actions/setup-java@v6",
-        "actions/upload-artifact@v7",
-        "gradle/actions/setup-gradle@v6"
+        "actions/upload-artifact@v7"
       ]
     },
     {
@@ -5552,15 +5720,16 @@
       "effects": [
         "pages-deploy"
       ],
-      "name": "Deploy Jekyll with GitHub Pages dependencies preinstalled",
+      "name": "Deploy docs to GitHub Pages",
       "purpose": "github-pages-deploy",
       "registry_source": "registry/1305294832/jekyll-gh-pages-5de61e74.source.yml",
       "repository": "HereLiesAz/Conveyance",
       "source_path": ".github/workflows/jekyll-gh-pages.yml",
-      "source_sha256": "bc38315952dc5a20fa874a45475051dd81a7cdde23084779920690407903ba63",
+      "source_sha256": "84ab67f2cf3d432f380bf5565b0c32f5c2509376f2d2b0cf3ba7a9eb408be1fb",
       "status": "local",
       "step_names": [
         "Checkout",
+        "Stage site",
         "Setup Pages",
         "Build with Jekyll",
         "Upload artifact",
@@ -5598,82 +5767,91 @@
       "uses": []
     },
     {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [],
-      "name": "\ud83d\udd00 Gemini Dispatch",
-      "purpose": "gemini-task-dispatch",
-      "registry_source": "registry/1305527054/gemini-dispatch-b7ca9237.source.yml",
-      "repository": "HereLiesAz/MCPserved",
-      "source_path": ".github/workflows/gemini-dispatch.yml",
-      "source_sha256": "4c38ed6b02e5f5bc72753cb18d920011e2e9e8438493ea097ee0ba2fac2b2849",
-      "status": "local",
+      "binding": "curated",
+      "central_workflow": ".github/workflows/maven-package-publish.yml",
+      "effects": [
+        "maven-publish"
+      ],
+      "name": "Publish multiplatform libraries",
+      "purpose": "maven-publish",
+      "registry_source": "registry/1305294832/publish-multiplatform-4a41c1a2.source.yml",
+      "repository": "HereLiesAz/Conveyance",
+      "source_path": ".github/workflows/publish-multiplatform.yml",
+      "source_sha256": "fcb626db662fd8d35363e93aabc259e7cbefefabb3a5529ffca0dbff68df19b9",
+      "status": "active",
       "step_names": [
-        "Print context for debugging",
-        "Mint identity token",
-        "Extract command",
-        "Acknowledge request",
-        "Mint identity token",
-        "Send failure comment"
+        "Resolve the version",
+        "Install Android SDK platform and build-tools",
+        "Test and publish",
+        "Tag the released commit",
+        "Build the tag on JitPack"
       ],
       "triggers": [
-        "issue_comment",
-        "issues",
-        "pull_request",
-        "pull_request_review",
-        "pull_request_review_comment"
+        "push",
+        "workflow_dispatch"
       ],
       "uses": [
-        "actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1",
-        "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3"
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880"
       ]
     },
     {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [],
-      "name": "\ud83d\udccb Gemini Scheduled Issue Triage",
-      "purpose": "gemini-issue-triage",
-      "registry_source": "registry/1305527054/gemini-scheduled-triage-cdff38b9.source.yml",
+      "binding": "curated",
+      "central_workflow": ".github/workflows/desktop-package.yml",
+      "effects": [
+        "artifact-upload",
+        "desktop-build",
+        "github-release"
+      ],
+      "name": "Build Desktop Executables",
+      "purpose": "desktop-build-and-github-release",
+      "registry_source": "registry/1305527054/desktop-6b2aeac3.source.yml",
       "repository": "HereLiesAz/MCPserved",
-      "source_path": ".github/workflows/gemini-scheduled-triage.yml",
-      "source_sha256": "1590491211e5d85ef69c82e5ceb66e3e2c34a8fefca07c7d2dab22784521c500",
-      "status": "local",
+      "source_path": ".github/workflows/desktop.yml",
+      "source_sha256": "f085283d13372c3d20dfeb8e47b3fe2541f7c912f15c30547257aa22c11be7c2",
+      "status": "active",
       "step_names": [
-        "Get repository labels",
-        "Find untriaged issues",
-        "Run Gemini Issue Analysis",
-        "Mint identity token",
-        "Apply labels"
+        "Checkout repository",
+        "Set up JDK 21",
+        "Setup Gradle",
+        "Install Linux packaging tools",
+        "Resolve installer version",
+        "Build native distributables",
+        "Collect installers",
+        "Upload build artifacts",
+        "Checkout repository",
+        "Download all installers",
+        "Resolve release tag",
+        "Publish installers"
       ],
       "triggers": [
         "pull_request",
         "push",
-        "schedule",
         "workflow_dispatch"
       ],
       "uses": [
-        "actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1",
-        "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3",
-        "google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489"
+        "actions/checkout@v7",
+        "actions/download-artifact@v4",
+        "actions/setup-java@v5",
+        "actions/upload-artifact@v4",
+        "gradle/actions/setup-gradle@v6"
       ]
     },
     {
-      "binding": "",
-      "central_workflow": "",
+      "binding": "repository",
+      "central_workflow": ".github/workflows/mcpserved-merged-build.yml",
       "effects": [
         "android-build",
         "artifact-upload",
-        "github-release",
         "tests"
       ],
       "name": "Merged Build & Release",
-      "purpose": "android-build-and-github-release",
+      "purpose": "android-ci",
       "registry_source": "registry/1305527054/merged-build-7328551a.source.yml",
       "repository": "HereLiesAz/MCPserved",
       "source_path": ".github/workflows/merged-build.yml",
-      "source_sha256": "d6e647c9371366a0577041fe16934e658336d8c01296e6f6183acfd4d360d4a0",
-      "status": "local",
+      "source_sha256": "9be0cc4439f80e548b13d25c8a862b50755354bd87819a0f1df9e35d0c4fa4ec",
+      "status": "active",
       "step_names": [
         "Checkout",
         "Set up Node",
@@ -5688,15 +5866,16 @@
         "Run unit tests",
         "Upload test reports",
         "Checkout",
+        "Allocate shared version",
+        "Restore immutable build source",
         "Inject Google Services",
         "Decode signing keystore",
         "Set up JDK 21",
         "Setup Gradle",
         "Grant execute permission for gradlew",
         "Build with Gradle",
-        "Report Failure to Jules",
         "Prepare Release Variables",
-        "Publish Release"
+        "Publish versioned Android release"
       ],
       "triggers": [
         "pull_request",
@@ -5704,8 +5883,9 @@
         "workflow_dispatch"
       ],
       "uses": [
+        "HereLiesAz/workflows/.github/actions/patch-grouped-release@175e2d6e1d7c3a6ac8ab2c1bca98cd0611a8a5ef",
+        "HereLiesAz/workflows/.github/actions/version-contract@ce4ab5dcbe24754160f61558f85095e3f5d1093c",
         "actions/checkout@v7",
-        "actions/github-script@v9",
         "actions/setup-java@v5",
         "actions/setup-node@v4",
         "actions/upload-artifact@v7",
@@ -5716,19 +5896,21 @@
       "binding": "",
       "central_workflow": "",
       "effects": [
-        "pages-deploy"
+        "pages-deploy",
+        "repository-visibility"
       ],
       "name": "Deploy static content to Pages",
       "purpose": "github-pages-deploy",
       "registry_source": "registry/1305527054/static-876bb641.source.yml",
       "repository": "HereLiesAz/MCPserved",
       "source_path": ".github/workflows/static.yml",
-      "source_sha256": "8d2cf0a167b2b2b5c1ac7ed44dcf5aafb16c96bfbcddcb93b0e295ae359ee8ea",
+      "source_sha256": "2e9c595b26ab09aa98dd75dd794da1a0ed86d139d71a68f4662fddbecc2f5c7c",
       "status": "local",
       "step_names": [
         "Checkout",
         "Setup Pages",
         "Upload artifact",
+        "Wait for Pages artifact visibility",
         "Deploy to GitHub Pages"
       ],
       "triggers": [
@@ -5757,7 +5939,7 @@
       "registry_source": "registry/1308046744/android-ci-3798bddf.source.yml",
       "repository": "HereLiesAz/sir-match-a-lot",
       "source_path": ".github/workflows/android-ci.yml",
-      "source_sha256": "1cc6f0c9d1c257445dfa4b050cb8bf7301835a45652fb91f9769885db9f4768e",
+      "source_sha256": "07fe9413da999b2f5bb636c26fec1ecefe20dee3bcd60e5129ce0d6e68d17f71",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -5765,6 +5947,7 @@
         "Set up JDK 21",
         "Setup Gradle",
         "Run unit tests",
+        "Run shared module tests",
         "Run Android lint",
         "Upload test and lint reports",
         "Checkout",
@@ -5786,11 +5969,11 @@
       ],
       "uses": [
         "actions/checkout@v7",
-        "actions/download-artifact@v4",
+        "actions/download-artifact@v8",
         "actions/github-script@v9",
-        "actions/setup-java@v5",
-        "actions/upload-artifact@v4",
-        "gradle/actions/setup-gradle@v4"
+        "actions/setup-java@v6",
+        "actions/upload-artifact@v7",
+        "gradle/actions/setup-gradle@v6"
       ]
     },
     {
@@ -5892,7 +6075,7 @@
       "registry_source": "registry/1308046744/dependency-graph-f230e471.source.yml",
       "repository": "HereLiesAz/sir-match-a-lot",
       "source_path": ".github/workflows/dependency-graph.yml",
-      "source_sha256": "1ba7c71bf5938c66b58f53aa4f920d9bca328274c8519844db814f3beddb9658",
+      "source_sha256": "dc1feaeda7154e01e71586f3c81893e9c5eef9398433b96e23638c66371ff91d",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -5905,8 +6088,8 @@
       ],
       "uses": [
         "actions/checkout@v7",
-        "actions/setup-java@v5",
-        "gradle/actions/dependency-submission@v4"
+        "actions/setup-java@v6",
+        "gradle/actions/dependency-submission@v6"
       ]
     },
     {
@@ -5920,7 +6103,7 @@
       "registry_source": "registry/1308046744/deploy-pages-b6062a76.source.yml",
       "repository": "HereLiesAz/sir-match-a-lot",
       "source_path": ".github/workflows/deploy-pages.yml",
-      "source_sha256": "a7d5b042dd66d3e335369564946ce999382c8064cd015efbc35197a5a4bd5023",
+      "source_sha256": "a6466ca9777ed55af6fb0d4b94d422a5b0cf112d613d412c0fee393906dbc228",
       "status": "local",
       "step_names": [
         "Checkout repository",
@@ -5935,8 +6118,8 @@
       "uses": [
         "actions/checkout@v7",
         "actions/configure-pages@v6",
-        "actions/deploy-pages@v4",
-        "actions/upload-pages-artifact@v3"
+        "actions/deploy-pages@v5",
+        "actions/upload-pages-artifact@v5"
       ]
     },
     {
@@ -5985,7 +6168,7 @@
       "registry_source": "registry/1308046744/pr-contribution-guidelines-review-fc3ba3ac.source.yml",
       "repository": "HereLiesAz/sir-match-a-lot",
       "source_path": ".github/workflows/pr-contribution-guidelines-review.yml",
-      "source_sha256": "49ecd6cd4481fed23332ccffcc7a8ee218067ebe15b0f4a605af2c391cd4b891",
+      "source_sha256": "099c06ba8a518f5a2603d56df44fb52e5652743a1318bb636df5abec8fab1761",
       "status": "local",
       "step_names": [
         "Checkout repository",
@@ -6003,7 +6186,7 @@
       ],
       "uses": [
         "actions/checkout@v7",
-        "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+        "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
         "actions/github-script@v9",
         "google-github-actions/run-gemini-cli@v0"
       ]
@@ -6156,6 +6339,31 @@
         "pull_request_target"
       ],
       "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/maven-package-publish.yml",
+      "effects": [
+        "maven-publish"
+      ],
+      "name": "Publish multiplatform library",
+      "purpose": "maven-publish",
+      "registry_source": "registry/1345202913/publish-multiplatform-4a41c1a2.source.yml",
+      "repository": "HereLiesAz/conveyance-h2g2",
+      "source_path": ".github/workflows/publish-multiplatform.yml",
+      "source_sha256": "998889580873f8e8b9c8a87a9af03e19bcbbed0660d90ec3205e1b2830e3ba5c",
+      "status": "active",
+      "step_names": [
+        "Validate version",
+        "Test and publish all library targets"
+      ],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880"
+      ]
     },
     {
       "binding": "",
@@ -6467,6 +6675,30 @@
       "effects": [
         "tests"
       ],
+      "name": "Deploy Originals Addon",
+      "purpose": "ci-validation",
+      "registry_source": "registry/1345505866/originals-deploy-1fd29c49.source.yml",
+      "repository": "HereLiesAz/illumera",
+      "source_path": ".github/workflows/originals-deploy.yml",
+      "source_sha256": "e4fc4ab5c4a78c41bcf9b2fc94e1d7692fc8c475a08d935d608d7c30443d23f6",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "actions/checkout@v4",
+        "actions/setup-node@v4",
+        "cloudflare/wrangler-action@v4"
+      ]
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/cloudflare-worker-deploy.yml",
+      "effects": [
+        "tests"
+      ],
       "name": "Deploy Web App",
       "purpose": "ci-validation",
       "registry_source": "registry/1345505866/web-deploy-0208aaef.source.yml",
@@ -6489,18 +6721,59 @@
       "binding": "",
       "central_workflow": "",
       "effects": [
+        "android-build",
+        "artifact-upload"
+      ],
+      "name": "Build",
+      "purpose": "android-build",
+      "registry_source": "registry/1345844890/build-fe77d5d1.source.yml",
+      "repository": "HereLiesAz/convey",
+      "source_path": ".github/workflows/build.yml",
+      "source_sha256": "fd56d7781fac5286440927e11553ba9e1b5c51781c28e9e4c5c3437f7f8902da",
+      "status": "local",
+      "step_names": [
+        "Checkout",
+        "Set up JDK 21",
+        "Install Android SDK platform and build-tools",
+        "Set up Gradle",
+        "Locate Chrome for the wasmJs browser tests",
+        "Install Pillow for the demo GIF encoder",
+        "Desktop tests",
+        "Build and test the library",
+        "Hotswap tests and dev modules",
+        "Upload test reports",
+        "Report to the central CI ledger"
+      ],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "HereLiesAz/workflows/.github/actions/ci-report@main",
+        "actions/checkout@v7",
+        "actions/setup-java@v6",
+        "actions/upload-artifact@v7",
+        "gradle/actions/setup-gradle@v6"
+      ]
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [
         "pages-deploy"
       ],
-      "name": "Deploy Jekyll with GitHub Pages dependencies preinstalled",
+      "name": "Deploy docs to GitHub Pages",
       "purpose": "github-pages-deploy",
       "registry_source": "registry/1345844890/jekyll-gh-pages-5de61e74.source.yml",
       "repository": "HereLiesAz/convey",
       "source_path": ".github/workflows/jekyll-gh-pages.yml",
-      "source_sha256": "bc38315952dc5a20fa874a45475051dd81a7cdde23084779920690407903ba63",
+      "source_sha256": "100a3a4844d405ab4fe890972022a13f127dea0a151d1605255642b38edc01df",
       "status": "local",
       "step_names": [
         "Checkout",
         "Setup Pages",
+        "Point repository links at GitHub",
         "Build with Jekyll",
         "Upload artifact",
         "Deploy to GitHub Pages"
@@ -6540,19 +6813,25 @@
       ]
     },
     {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/maven-package-publish.yml",
-      "effects": [],
+      "binding": "repository",
+      "central_workflow": ".github/workflows/convey-publish-packages.yml",
+      "effects": [
+        "maven-publish"
+      ],
       "name": "Publish to GitHub Packages",
-      "purpose": "needs-manual-review",
+      "purpose": "maven-publish",
       "registry_source": "registry/1345844890/publish-packages-20eadf1a.source.yml",
       "repository": "HereLiesAz/convey",
       "source_path": ".github/workflows/publish-packages.yml",
-      "source_sha256": "215e8d0a4edb6b84b3bb8540240e82560de074b24b06b424da07771c49b06bc7",
+      "source_sha256": "54e20a27d3b54321e8ae47fcb14aa5c6abf949635065a2cb5c94c2e7e8498685",
       "status": "active",
       "step_names": [
-        "Set up JDK",
+        "Checkout",
+        "Set up JDK 21",
+        "Install Android SDK platform and build-tools",
         "Set up Gradle",
+        "Check the tag against version.properties",
+        "Test",
         "Publish"
       ],
       "triggers": [
@@ -6561,39 +6840,27 @@
       ],
       "uses": [
         "actions/checkout@v7",
-        "actions/setup-java@v5",
-        "gradle/actions/setup-gradle@v6"
+        "actions/setup-java@v4",
+        "gradle/actions/setup-gradle@v4"
       ]
     },
     {
       "binding": "",
       "central_workflow": "",
-      "effects": [
-        "pages-deploy"
-      ],
-      "name": "Deploy static content to Pages",
-      "purpose": "github-pages-deploy",
-      "registry_source": "registry/1345844890/static-876bb641.source.yml",
+      "effects": [],
+      "name": "Vendor Azrienoch",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1345844890/vendor-azrienoch-17d43599.source.yml",
       "repository": "HereLiesAz/convey",
-      "source_path": ".github/workflows/static.yml",
-      "source_sha256": "8d2cf0a167b2b2b5c1ac7ed44dcf5aafb16c96bfbcddcb93b0e295ae359ee8ea",
+      "source_path": ".github/workflows/vendor-azrienoch.yml",
+      "source_sha256": "3d2179ecb09110307bf536806f50f8e7bb02a25983cf615c2aefadc403ad0253",
       "status": "local",
-      "step_names": [
-        "Checkout",
-        "Setup Pages",
-        "Upload artifact",
-        "Deploy to GitHub Pages"
-      ],
+      "step_names": [],
       "triggers": [
         "push",
         "workflow_dispatch"
       ],
-      "uses": [
-        "actions/checkout@v7",
-        "actions/configure-pages@v6",
-        "actions/deploy-pages@v5",
-        "actions/upload-pages-artifact@v5"
-      ]
+      "uses": []
     },
     {
       "binding": "",
@@ -6607,7 +6874,7 @@
       "registry_source": "registry/1347018402/android-ci-3798bddf.source.yml",
       "repository": "HereLiesAz/lamplight",
       "source_path": ".github/workflows/android-ci.yml",
-      "source_sha256": "ed1fe45a949cbd04177ab414d256639f9f47b42452e7ed8944fcab4a74dc343c",
+      "source_sha256": "9e4ba3731c4c335774aa4d568e88dd98d1531b001121cabe1a2b1b48063b644d",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -6688,7 +6955,7 @@
       "registry_source": "registry/1347018402/build-and-release-45f9c346.source.yml",
       "repository": "HereLiesAz/lamplight",
       "source_path": ".github/workflows/build-and-release.yml",
-      "source_sha256": "959c330db306a0ff8cbb908f8a499cc28aab020e8bc6050e9584ad369fd48c88",
+      "source_sha256": "3ce5a69a067ea2cc0e0e7b5a5536aee40936b8dded9e8fcc91b8319e213cac1a",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -6815,6 +7082,37 @@
       ]
     },
     {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/artifact-github-release.yml",
+      "effects": [
+        "github-release"
+      ],
+      "name": "Publish release",
+      "purpose": "github-release",
+      "registry_source": "registry/1350968130/release-16911b98.source.yml",
+      "repository": "HereLiesAz/azrienoch",
+      "source_path": ".github/workflows/release.yml",
+      "source_sha256": "3ee242e7f4214889ba314e70ef51aec8553ec25bfe5965b9bfb7a89ea08e4a9d",
+      "status": "active",
+      "step_names": [
+        "Check out repository",
+        "Set up Python",
+        "Install build dependencies",
+        "Determine release version",
+        "Build and validate the font",
+        "Publish release"
+      ],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "actions/checkout@v4",
+        "actions/setup-python@v5",
+        "softprops/action-gh-release@v2"
+      ]
+    },
+    {
       "binding": "",
       "central_workflow": "",
       "effects": [
@@ -6862,24 +7160,28 @@
       ]
     },
     {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/convey-web-build.yml",
+      "binding": "",
+      "central_workflow": "",
       "effects": [
         "tests"
       ],
-      "name": "Build",
+      "name": "CI",
       "purpose": "ci-validation",
-      "registry_source": "registry/1352170302/build-fe77d5d1.source.yml",
+      "registry_source": "registry/1352170302/ci-899ce9c2.source.yml",
       "repository": "HereLiesAz/convey-web",
-      "source_path": ".github/workflows/build.yml",
-      "source_sha256": "53de9910faffdae72dbc8528e840802520f7c80851d8984c0d8c246b01f11a88",
-      "status": "active",
-      "step_names": [],
+      "source_path": ".github/workflows/ci.yml",
+      "source_sha256": "ce71aeee3d3a56df736eb8ef1a74071429801577423bc10e6680c551a64f103a",
+      "status": "local",
+      "step_names": [
+        "Fetch the sibling Kotlin lexicon data",
+        "Report to the central CI ledger"
+      ],
       "triggers": [
         "pull_request",
         "push"
       ],
       "uses": [
+        "HereLiesAz/workflows/.github/actions/ci-report@main",
         "actions/checkout@v7",
         "actions/setup-node@v4"
       ]
@@ -6914,7 +7216,7 @@
       "registry_source": "registry/1352170302/pages-80c02bfb.source.yml",
       "repository": "HereLiesAz/convey-web",
       "source_path": ".github/workflows/pages.yml",
-      "source_sha256": "eb5f858dd98d06741c97e60cdb9fa1cc5d3a7c434fdebfd40683f4eec6856ef8",
+      "source_sha256": "1f40aee01b428bafa52948fa1ff8e46befdb063bda95ea4258cfe381b69bb8be",
       "status": "local",
       "step_names": [
         "Set up Node",
@@ -6934,6 +7236,24 @@
         "actions/setup-node@v4",
         "actions/upload-pages-artifact@v3"
       ]
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [],
+      "name": "Vendor Azrienoch",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1352170302/vendor-azrienoch-17d43599.source.yml",
+      "repository": "HereLiesAz/convey-web",
+      "source_path": ".github/workflows/vendor-azrienoch.yml",
+      "source_sha256": "3d2179ecb09110307bf536806f50f8e7bb02a25983cf615c2aefadc403ad0253",
+      "status": "local",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
     },
     {
       "binding": "curated",
@@ -6983,7 +7303,7 @@
       "registry_source": "registry/1356357185/ci-899ce9c2.source.yml",
       "repository": "HereLiesAz/morphont",
       "source_path": ".github/workflows/ci.yml",
-      "source_sha256": "4382e807d2e1cafc762fe433a656f22e2961f7270d7b36a4ccfd1c02afede762",
+      "source_sha256": "edc73164b3b4fdd4d5fe5ac36ae8e4281de10bed1ec4029fc639dc6f136d9bd0",
       "status": "local",
       "step_names": [
         "Check out repository",
@@ -7218,24 +7538,6 @@
       ]
     },
     {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/capturetheflag-android-release.yml",
-      "effects": [],
-      "name": "Android Release",
-      "purpose": "release-other",
-      "registry_source": "registry/1387531037/android-release-e36f09c9.source.yml",
-      "repository": "HereLiesAz/CaptureTheFlag",
-      "source_path": ".github/workflows/android-release.yml",
-      "source_sha256": "b34445bad4ec762db141d3264b75a0a42220d30d5a6093a768164411a9f7ed63",
-      "status": "active",
-      "step_names": [],
-      "triggers": [
-        "push",
-        "workflow_dispatch"
-      ],
-      "uses": []
-    },
-    {
       "binding": "",
       "central_workflow": "",
       "effects": [],
@@ -7339,7 +7641,7 @@
       "registry_source": "registry/1405770542/ci-899ce9c2.source.yml",
       "repository": "HereLiesAz/SphereSLAM",
       "source_path": ".github/workflows/ci.yml",
-      "source_sha256": "f69f6fee213ffa2ab686d9886e1f0dc4793282bd3943b57541c36beb639afbf4",
+      "source_sha256": "95561c69e28baf6d74196ecebffb553093e2d3d418e6049945085b82a6fefd62",
       "status": "local",
       "step_names": [
         "Verify the pinned artoolkitX commit",
@@ -7377,7 +7679,7 @@
       "registry_source": "registry/1405770542/testapp-f798687b.source.yml",
       "repository": "HereLiesAz/SphereSLAM",
       "source_path": ".github/workflows/testapp.yml",
-      "source_sha256": "47df697e4504e1e80dae274e50764dbb5df58f48b532a36500d08ecfe2bc22bb",
+      "source_sha256": "0bba0fb46dcbeb74356d619689f730cf8f89267e585d09291bc25dd12d5b0689",
       "status": "local",
       "step_names": [
         "Install CMake 4.4.4",
@@ -7418,6 +7720,54 @@
     },
     {
       "binding": "curated",
+      "central_workflow": ".github/workflows/android-github-release.yml",
+      "effects": [],
+      "name": "Android GitHub Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1429950641/android-github-release-57374b22.source.yml",
+      "repository": "HereLiesAz/camera-unroll",
+      "source_path": ".github/workflows/android-github-release.yml",
+      "source_sha256": "b34709045b554c7da6641350bf3161e94e4a0aa66f1bedb27ee084c24947a104",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [
+        "android-build"
+      ],
+      "name": "CI",
+      "purpose": "android-build",
+      "registry_source": "registry/1429950641/ci-899ce9c2.source.yml",
+      "repository": "HereLiesAz/camera-unroll",
+      "source_path": ".github/workflows/ci.yml",
+      "source_sha256": "1567d4e2f7d4d3a03c5d1cde2169c835a3886d36089fdf5129e5b12c62696acc",
+      "status": "local",
+      "step_names": [
+        "Unit tests",
+        "Compile web and desktop",
+        "Build, test and lint"
+      ],
+      "triggers": [
+        "pull_request",
+        "push"
+      ],
+      "uses": [
+        "HereLiesAz/workflows/.github/actions/ci-report@main",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+        "gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6",
+        "gradle/actions/wrapper-validation@3f5f9adaf7d9fecd50b5935e54106014257a94e6"
+      ]
+    },
+    {
+      "binding": "curated",
       "central_workflow": ".github/workflows/github-pages-deploy.yml",
       "effects": [
         "pages-deploy",
@@ -7426,7 +7776,7 @@
       "name": "GitHub Pages Deploy",
       "purpose": "wasm-ci",
       "registry_source": "registry/1429950641/github-pages-deploy-d3d5180a.source.yml",
-      "repository": "HereLiesAz/photo-unroll",
+      "repository": "HereLiesAz/camera-unroll",
       "source_path": ".github/workflows/github-pages-deploy.yml",
       "source_sha256": "9bd5fb364cd651740b033f1ecb695a2d30320c49855e4d4adb8a0db0304c964a",
       "status": "active",
@@ -7490,7 +7840,7 @@
       "registry_source": "registry/1432045972/ci-899ce9c2.source.yml",
       "repository": "HereLiesAz/clappiest",
       "source_path": ".github/workflows/ci.yml",
-      "source_sha256": "44cadd5240350833101388a77e678c8544732010db941ae4033083cb617c356f",
+      "source_sha256": "a0f4be85a74bf8ebc0aaf53891460a4aa6976fb0b28631b6684d8ae2262eff1a",
       "status": "local",
       "step_names": [
         "Accept Android SDK licenses",
@@ -7510,6 +7860,478 @@
         "actions/upload-artifact@v4",
         "gradle/actions/setup-gradle@v4"
       ]
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-github-release.yml",
+      "effects": [],
+      "name": "Android GitHub Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1443013223/android-github-release-57374b22.source.yml",
+      "repository": "HereLiesAz/Middleman",
+      "source_path": ".github/workflows/android-github-release.yml",
+      "source_sha256": "5a0dcbd891f28129e9994754ae5633768603aeabd45025b4670eb672416e4003",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [
+        "android-build"
+      ],
+      "name": "Build",
+      "purpose": "android-build",
+      "registry_source": "registry/1443013223/build-fe77d5d1.source.yml",
+      "repository": "HereLiesAz/Middleman",
+      "source_path": ".github/workflows/build.yml",
+      "source_sha256": "f58be34e2b7e9c3d52cb76247e4e98ef891d24cff89e559a7075712d6729544b",
+      "status": "local",
+      "step_names": [
+        "Test",
+        "Compile every target"
+      ],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "HereLiesAz/workflows/.github/actions/ci-report@main",
+        "actions/checkout@v4",
+        "actions/setup-java@v4",
+        "gradle/actions/setup-gradle@v4"
+      ]
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/multi-platform-app-release.yml",
+      "effects": [],
+      "name": "Desktop Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1443013223/desktop-release-1e558e6c.source.yml",
+      "repository": "HereLiesAz/Middleman",
+      "source_path": ".github/workflows/desktop-release.yml",
+      "source_sha256": "3a5b92d9fba6c2af0272f1dd00a7a6ff6c96e8899accbd880a3c15d0d4e24ec6",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-github-release.yml",
+      "effects": [],
+      "name": "Android GitHub Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1467921409/android-github-release-57374b22.source.yml",
+      "repository": "HereLiesAz/stencil-artist",
+      "source_path": ".github/workflows/android-github-release.yml",
+      "source_sha256": "e4f9b2089ad57815c39095c220f29dcdc9fc835477bc070c55a44503b29aaa2a",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-play-release.yml",
+      "effects": [],
+      "name": "Android Play Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1467921409/android-play-release-900abeb1.source.yml",
+      "repository": "HereLiesAz/stencil-artist",
+      "source_path": ".github/workflows/android-play-release.yml",
+      "source_sha256": "d290efe171c9d2fe5a8ed1fe2ee00c4a1447fad0f60cfe7ff26f6a9788a989c5",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [
+        "android-build",
+        "artifact-upload",
+        "desktop-build",
+        "wasm-build"
+      ],
+      "name": "CI",
+      "purpose": "wasm-ci",
+      "registry_source": "registry/1467921409/ci-899ce9c2.source.yml",
+      "repository": "HereLiesAz/stencil-artist",
+      "source_path": ".github/workflows/ci.yml",
+      "source_sha256": "2ff1b01031e0e780923d1bda1e289713c470aaba615dc657f744954c643072d8",
+      "status": "local",
+      "step_names": [
+        "Core tests",
+        "Physical validation kit (digital files only)",
+        "Controlled material evaluation",
+        "Service worker cache regression tests",
+        "Original MTN 94 packshot verification",
+        "Build and lint",
+        "App unit tests",
+        "APK carries the app's own Compose resources",
+        "Public APK carries no paint catalogue or private fonts",
+        "Play bundle and real R8 mapping (unsigned)",
+        "Public bundle carries no paint catalogue or private fonts",
+        "Compile and test (common code on the desktop JVM)",
+        "Package (Deb, unsigned)",
+        "Package carries the bundled models and no private fonts",
+        "Build local Compose Wasm application",
+        "Public web build carries no paint catalogue, private fonts or source map",
+        "Install browser and photo fixture",
+        "Transparent-image baseline",
+        "Photograph to stencil and physical exports",
+        "Capture browser screenshots and downloaded stencil files",
+        "Build installable debug APK",
+        "Install emulator and test readers",
+        "Boot Android and execute real stencil workflow",
+        "Android screenshots and exported files"
+      ],
+      "triggers": [
+        "pull_request",
+        "push"
+      ],
+      "uses": [
+        "HereLiesAz/workflows/.github/actions/ci-report@9c386275aee67bfdda7125f426b5d9a0d97f8759",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6",
+        "gradle/actions/wrapper-validation@3f5f9adaf7d9fecd50b5935e54106014257a94e6"
+      ]
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [
+        "huggingface-publish"
+      ],
+      "name": "Depth model comparison",
+      "purpose": "huggingface-publish",
+      "registry_source": "registry/1467921409/depth-model-comparison-905032de.source.yml",
+      "repository": "HereLiesAz/stencil-artist",
+      "source_path": ".github/workflows/depth-model-comparison.yml",
+      "source_sha256": "b17dc5001e52cf71e019aaaf8b27bea7ae8de2bc8ba8972984471309be6ac46d",
+      "status": "local",
+      "step_names": [
+        "Install runtime for public ONNX model comparison",
+        "Verify actual model inputs, outputs and CPU inference"
+      ],
+      "triggers": [
+        "pull_request"
+      ],
+      "uses": [
+        "HereLiesAz/workflows/.github/actions/ci-report@9c386275aee67bfdda7125f426b5d9a0d97f8759",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+      ]
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/github-pages-deploy.yml",
+      "effects": [
+        "pages-deploy",
+        "wasm-build"
+      ],
+      "name": "GitHub Pages Deploy",
+      "purpose": "wasm-ci",
+      "registry_source": "registry/1467921409/github-pages-deploy-d3d5180a.source.yml",
+      "repository": "HereLiesAz/stencil-artist",
+      "source_path": ".github/workflows/github-pages-deploy.yml",
+      "source_sha256": "9bd5fb364cd651740b033f1ecb695a2d30320c49855e4d4adb8a0db0304c964a",
+      "status": "active",
+      "step_names": [
+        "Publish to gh-pages"
+      ],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "actions/checkout@v4",
+        "actions/setup-java@v4",
+        "gradle/actions/setup-gradle@v4"
+      ]
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/desktop-package.yml",
+      "effects": [],
+      "name": "Native Package Validation",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1471718709/desktop-package-9eb1d66a.source.yml",
+      "repository": "HereLiesAz/ExtrusionExtraction",
+      "source_path": ".github/workflows/desktop-package.yml",
+      "source_sha256": "15b3989d7767c0ada488f03be48277293081de805c15290490d0795e1244d9ed",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/github-pages-deploy.yml",
+      "effects": [
+        "pages-deploy"
+      ],
+      "name": "GitHub Pages Deploy",
+      "purpose": "github-pages-deploy",
+      "registry_source": "registry/1471718709/github-pages-deploy-d3d5180a.source.yml",
+      "repository": "HereLiesAz/ExtrusionExtraction",
+      "source_path": ".github/workflows/github-pages-deploy.yml",
+      "source_sha256": "d1844a01e1857f3511fc8aa6bf0f90a668d82829dbe34e58111beabfaa0bb106",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "actions/checkout@v4",
+        "actions/setup-java@v4",
+        "gradle/actions/setup-gradle@v4"
+      ]
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/jules-glee.yml",
+      "effects": [
+        "glee-audit"
+      ],
+      "name": "Glee Audit",
+      "purpose": "pull-request-audit",
+      "registry_source": "registry/1471718709/jules-glee-0de23ac9.source.yml",
+      "repository": "HereLiesAz/ExtrusionExtraction",
+      "source_path": ".github/workflows/jules-glee.yml",
+      "source_sha256": "fc0f966c271d0e7ea6aa8d4b02279b34cfae6ac4e16b0477e8401e22e6e3662f",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "pull_request_target"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-github-release.yml",
+      "effects": [],
+      "name": "Android GitHub Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1481805475/android-github-release-57374b22.source.yml",
+      "repository": "HereLiesAz/infinite-prompts",
+      "source_path": ".github/workflows/android-github-release.yml",
+      "source_sha256": "dd64a91405ca854bee21af8fd26a5a6dbef71c7e74257e368510ba31c13f24a3",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [
+        "android-build",
+        "desktop-build",
+        "tests"
+      ],
+      "name": "CI",
+      "purpose": "desktop-build",
+      "registry_source": "registry/1481805475/ci-899ce9c2.source.yml",
+      "repository": "HereLiesAz/infinite-prompts",
+      "source_path": ".github/workflows/ci.yml",
+      "source_sha256": "543d77876c5eaecf5295fce5887ab0f849509a115bdea4b80c066ae94e214636",
+      "status": "local",
+      "step_names": [],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "HereLiesAz/workflows/.github/actions/ci-report@main",
+        "actions/checkout@v4",
+        "actions/setup-java@v4",
+        "actions/setup-node@v4",
+        "actions/setup-python@v5"
+      ]
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [],
+      "name": "Pages",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1481805475/pages-80c02bfb.source.yml",
+      "repository": "HereLiesAz/infinite-prompts",
+      "source_path": ".github/workflows/pages.yml",
+      "source_sha256": "0b7f8c2b23b05c5eb8877f7abeccb6b0f914bb3a31750de5972f1280a61cb6fc",
+      "status": "local",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "repository",
+      "central_workflow": ".github/workflows/otherwise-build-dist.yml",
+      "effects": [
+        "artifact-upload"
+      ],
+      "name": "Build dist",
+      "purpose": "artifact-build",
+      "registry_source": "registry/1484472913/build-dist-ffa28b3c.source.yml",
+      "repository": "HereLiesAz/otherwise",
+      "source_path": ".github/workflows/build-dist.yml",
+      "source_sha256": "3d36e048db05f2e39922a06b6307fb3a97df701526d2eb8cb82d858da42e8ced",
+      "status": "active",
+      "step_names": [
+        "Build the skill",
+        "Build and verify the .azp",
+        "Commit changed artifacts and push without force"
+      ],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+        "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+        "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+        "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+      ]
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/maven-package-publish.yml",
+      "effects": [],
+      "name": "Publish Kotlin",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1484472913/publish-kotlin-84247397.source.yml",
+      "repository": "HereLiesAz/otherwise",
+      "source_path": ".github/workflows/publish-kotlin.yml",
+      "source_sha256": "2c2dd91424df209158b4f7d54dc3d861840d0fbdd03a3db937e52f908439e7fd",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/node-package-publish.yml",
+      "effects": [],
+      "name": "Publish npm",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1484472913/publish-npm-106ed605.source.yml",
+      "repository": "HereLiesAz/otherwise",
+      "source_path": ".github/workflows/publish-npm.yml",
+      "source_sha256": "0d8787616d9f45bf57691ca5e5f434a44d8355d318c842746b29c25931332f57",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/python-package-publish.yml",
+      "effects": [],
+      "name": "Publish PyPI",
+      "purpose": "needs-manual-review",
+      "registry_source": "registry/1484472913/publish-pypi-62da0379.source.yml",
+      "repository": "HereLiesAz/otherwise",
+      "source_path": ".github/workflows/publish-pypi.yml",
+      "source_sha256": "224d0192bad804d4457d274e9a0f0860f440e467c700c366d4bf9284af0ca638",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
+    },
+    {
+      "binding": "",
+      "central_workflow": "",
+      "effects": [
+        "android-build",
+        "artifact-upload"
+      ],
+      "name": "Android CI",
+      "purpose": "android-build",
+      "registry_source": "registry/1495600748/android-ci-3798bddf.source.yml",
+      "repository": "HereLiesAz/rifling",
+      "source_path": ".github/workflows/android-ci.yml",
+      "source_sha256": "56477cd916c8dbbc547034de2fc8aab3ac1c6ca1d87346e2e17dac212071ec40",
+      "status": "local",
+      "step_names": [
+        "Build and test debug app",
+        "Lint and assemble the release configuration",
+        "Enable KVM for the emulator",
+        "Instrumented tests on API ${{ matrix.api-level }}"
+      ],
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": [
+        "HereLiesAz/workflows/.github/actions/ci-report@9cba8f60258799dbf490b8f7181c43f252e1e15d",
+        "ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
+        "gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6"
+      ]
+    },
+    {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-github-release.yml",
+      "effects": [],
+      "name": "Android GitHub Release",
+      "purpose": "release-other",
+      "registry_source": "registry/1495600748/android-github-release-57374b22.source.yml",
+      "repository": "HereLiesAz/rifling",
+      "source_path": ".github/workflows/android-github-release.yml",
+      "source_sha256": "28da03bee80979b975e8dd8f5d9d278de59957a9b31e665638038b1bd48f426d",
+      "status": "active",
+      "step_names": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "uses": []
     },
     {
       "binding": "",
@@ -7582,7 +8404,7 @@
       "registry_source": "registry/936307432/jekyll-gh-pages-5de61e74.source.yml",
       "repository": "HereLiesAz/GraffitiXR",
       "source_path": ".github/workflows/jekyll-gh-pages.yml",
-      "source_sha256": "43bae3bda7b47162fb16381f2ed58e410ecffe0faccebca53b8307bd865cfb14",
+      "source_sha256": "26b25820aa1de31f5ec7b5f4456299981386d658cc098bfb0cc9f58e791af88a",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -7743,27 +8565,6 @@
     {
       "binding": "",
       "central_workflow": "",
-      "effects": [],
-      "name": "Assign Jules to Issues",
-      "purpose": "jules-issue-automation",
-      "registry_source": "registry/962304765/assign-jules-1e80757f.source.yml",
-      "repository": "HereLiesAz/BluSnu",
-      "source_path": ".github/workflows/assign-jules.yml",
-      "source_sha256": "3037744580394b3f582bc3f39e94d76de6c71557fb98c1fb0445ff707b600a75",
-      "status": "local",
-      "step_names": [
-        "Invoke Jules"
-      ],
-      "triggers": [
-        "issues"
-      ],
-      "uses": [
-        "google-labs-code/jules-invoke@v1"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
       "effects": [
         "android-build",
         "github-release"
@@ -7833,7 +8634,7 @@
       "registry_source": "registry/962304765/merged-build-7328551a.source.yml",
       "repository": "HereLiesAz/BluSnu",
       "source_path": ".github/workflows/merged-build.yml",
-      "source_sha256": "d478295aa59569ef4a57073c6059ee6c0e5c435c90c687a08b1b708bd7aeaa0d",
+      "source_sha256": "706407de51d43c0dd94e318f21af7d8be8883ada2e18950ff058e7283fb22f67",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -7871,7 +8672,7 @@
       "registry_source": "registry/963515961/build-release-ebcb732a.source.yml",
       "repository": "HereLiesAz/Et2Brutus",
       "source_path": ".github/workflows/build-release.yml",
-      "source_sha256": "2b6f6434e3988a68493ba03de0b8dd2e9245bce350a189b2ec002e76339c1f41",
+      "source_sha256": "66c59311002a1af1060cf830216eb59dada32ad4c146eaf6b755bd5007492dad",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -7894,25 +8695,6 @@
         "actions/github-script@v7",
         "actions/setup-java@v4",
         "gradle/actions/setup-gradle@v4"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [],
-      "name": "Jules Issue Handler",
-      "purpose": "jules-issue-automation",
-      "registry_source": "registry/963515961/jules-f6e68594.source.yml",
-      "repository": "HereLiesAz/Et2Brutus",
-      "source_path": ".github/workflows/jules.yml",
-      "source_sha256": "01157cc386b753d97c48cf34f71ef7d71e287b00098e5a1d3d258aa5d94579fb",
-      "status": "local",
-      "step_names": [],
-      "triggers": [
-        "issues"
-      ],
-      "uses": [
-        "google-labs-code/jules-invoke@v1"
       ]
     },
     {
@@ -7959,7 +8741,7 @@
       "registry_source": "registry/988574413/android-ci-3798bddf.source.yml",
       "repository": "HereLiesAz/CueDetat",
       "source_path": ".github/workflows/android-ci.yml",
-      "source_sha256": "be1771b61b806e2c4b192f2f145d1a6e23f075e80720e053ecc14bf3d9619e8b",
+      "source_sha256": "e8a68d1249f2d21f6c20b2768a1e7d7c4fa5ec6a9cd62302f152b6ac55ccf308",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -7986,11 +8768,11 @@
         "workflow_dispatch"
       ],
       "uses": [
-        "actions/checkout@v4",
-        "actions/github-script@v7",
-        "actions/setup-java@v4",
-        "actions/upload-artifact@v4",
-        "gradle/actions/setup-gradle@v4"
+        "actions/checkout@v7",
+        "actions/github-script@v9",
+        "actions/setup-java@v6",
+        "actions/upload-artifact@v7",
+        "gradle/actions/setup-gradle@v6"
       ]
     },
     {
@@ -8023,7 +8805,7 @@
       "registry_source": "registry/988574413/android_debug_apk_release-be731378.source.yml",
       "repository": "HereLiesAz/CueDetat",
       "source_path": ".github/workflows/android_debug_apk_release.yml",
-      "source_sha256": "7d1e2b63a3e0781774453a7d5a0ecc7e732e091168dc73efa6494d8d303b87d7",
+      "source_sha256": "bfea55006bcfd18de154355d87dfc52c1f35ed549696d07f2bebb76658d4d9bf",
       "status": "local",
       "step_names": [
         "Checkout",
@@ -8046,10 +8828,10 @@
         "workflow_dispatch"
       ],
       "uses": [
-        "actions/checkout@v4",
-        "actions/github-script@v7",
-        "actions/setup-java@v4",
-        "gradle/actions/setup-gradle@v4"
+        "actions/checkout@v7",
+        "actions/github-script@v9",
+        "actions/setup-java@v6",
+        "gradle/actions/setup-gradle@v6"
       ]
     },
     {
@@ -8145,50 +8927,6 @@
         "actions/deploy-pages@v5",
         "actions/jekyll-build-pages@v1",
         "actions/upload-pages-artifact@v5"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [],
-      "name": "Jules Issue Handler",
-      "purpose": "jules-issue-automation",
-      "registry_source": "registry/988574413/jules-issue-handler-f9e1d4df.source.yml",
-      "repository": "HereLiesAz/CueDetat",
-      "source_path": ".github/workflows/jules-issue-handler.yml",
-      "source_sha256": "2c5fd563a4abdd324eb79afa3b3a757a56d9e3cb98d8d369a68e41f229ace586",
-      "status": "local",
-      "step_names": [
-        "Invoke Jules"
-      ],
-      "triggers": [
-        "issues",
-        "workflow_dispatch"
-      ],
-      "uses": [
-        "google-labs-code/jules-invoke@main"
-      ]
-    },
-    {
-      "binding": "",
-      "central_workflow": "",
-      "effects": [],
-      "name": "Jules Security Fixer",
-      "purpose": "jules-security-remediation",
-      "registry_source": "registry/988574413/jules-security-fixer-b6efeb4d.source.yml",
-      "repository": "HereLiesAz/CueDetat",
-      "source_path": ".github/workflows/jules-security-fixer.yml",
-      "source_sha256": "d17776d3d42b4d336079518dc9d2b0cddb0ee796bfc74f214acd987b4ec100c8",
-      "status": "local",
-      "step_names": [
-        "Invoke Jules for Security Issue"
-      ],
-      "triggers": [
-        "issues",
-        "workflow_dispatch"
-      ],
-      "uses": [
-        "google-labs-code/jules-action@main"
       ]
     },
     {

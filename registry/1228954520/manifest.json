@@ -10,16 +10,6 @@
   "schema": 2,
   "worker_url_configured": true,
   "workflows": {
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1228954520/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:53+00:00"
-    },
     ".github/workflows/merged-build.yml": {
       "blockers": [
         "job 'build-and-release' step 9 uses actions/github-script with runner-repository context"
@@ -29,17 +19,6 @@
       "source_sha256": "97c2590aab69123294ee2fc8f3ca1111e416300670d8edc6f85f814b93f76390",
       "status": "local",
       "updated_at": "2026-12-14T08:06:30+00:00"
-    },
-    ".github/workflows/update_database.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/redblightdistrict-update-database.yml",
-      "implementation_sha256": "75a514cbfa593ca6fc34b021355cb472b3ecc6bed5c2411c255ad35230b54d20",
-      "name": "Update Database",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1228954520/update_database-4aeb95df.source.yml",
-      "source_sha256": "432a15600d3db633816bb54edd84ff730b6ff88adb03c823ee336b108c727efe",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:53+00:00"
     }
   }
 }

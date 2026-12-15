@@ -20,27 +20,6 @@
       "source_sha256": "98ea47d03d492ae5d6f9408f386f8517a29dc5d5737e292f8ae547935d2025d6",
       "status": "local",
       "updated_at": "2026-12-14T07:59:04+00:00"
-    },
-    ".github/workflows/dub-job.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/dubious-dub-job.yml",
-      "implementation_sha256": "607cc5a69a81eee774856f39070dafb7cc816ce7f514b5e524001e2493ecfd50",
-      "name": "Dubious Processing Unit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1128933564/dub-job-15082294.source.yml",
-      "source_sha256": "458e92ebf95bf008014f056913ae47262177bb82c7e103ced19bcc36fec291e0",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:22+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1128933564/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:22+00:00"
     }
   }
 }

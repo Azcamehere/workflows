@@ -20,36 +20,6 @@
       "status": "local",
       "updated_at": "2026-12-15T05:11:08+00:00"
     },
-    ".github/workflows/clear-cache.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/clear-cache.yml",
-      "name": "Clear Cache",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1131545750/clear-cache-b9a264e3.source.yml",
-      "source_sha256": "511f95a3edaf45d4d2f50b83a2e345eda49ef43d4ad4e9194f60af7cf7591d9a",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:04:42+00:00"
-    },
-    ".github/workflows/cmp-build.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/ci-validation.yml",
-      "name": "CMP Client Build",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1131545750/cmp-build-9df9ad2c.source.yml",
-      "source_sha256": "ecd3d0b9d749eee197622cfcd6eec22c54bf46270553ec35253297ed9d4d8674",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:04:42+00:00"
-    },
-    ".github/workflows/codeql.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/codeql-scan.yml",
-      "name": "CodeQL Advanced",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1131545750/codeql-37c182e8.source.yml",
-      "source_sha256": "e16a42da22d3d1d1fcc2027f8904587003b09a058f1ace5135d131a4eac2b288",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:04:42+00:00"
-    },
     ".github/workflows/deduplicate.yml": {
       "blockers": [
         "job 'deduplicate' step 5 uses actions/github-script with runner-repository context"
@@ -59,17 +29,6 @@
       "source_sha256": "e2be72b367d464a1857ac8455698e6335f0e53cdaa931e3611d1d9ce3d669072",
       "status": "local",
       "updated_at": "2026-12-15T05:11:08+00:00"
-    },
-    ".github/workflows/deploy.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/barbacker-deploy.yml",
-      "implementation_sha256": "66c539530f04807db719968dfa091fe7d58391c869470c6558a25fc34e250a06",
-      "name": "Deploy PWA",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1131545750/deploy-f130ad0d.source.yml",
-      "source_sha256": "5bc8594bd7e77834c32a64efbf4cf8b6a1059df74654fe4a7809267d3fd4678f",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:04:42+00:00"
     },
     ".github/workflows/enrich-bars.yml": {
       "blockers": [
@@ -81,34 +40,6 @@
       "status": "local",
       "updated_at": "2026-12-15T05:11:09+00:00"
     },
-    ".github/workflows/jules-branch-handler.yml": {
-      "binding": "repository",
-      "name": "Jules Branch Handler",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1131545750/jules-branch-handler-00af785c.source.yml",
-      "source_sha256": "4308e844362c941be366bd600b242f0321e5d8acd4f456d67469e2259aae2132",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1131545750/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:04:42+00:00"
-    },
-    ".github/workflows/jules-issue-handler.yml": {
-      "binding": "repository",
-      "name": "Jules Issue Handler",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1131545750/jules-issue-handler-f9e1d4df.source.yml",
-      "source_sha256": "1e31e1b503805c4a24cf2942a4d7c157a0e272ebca4153699560bcb72c811162",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    },
     ".github/workflows/nag.yml": {
       "blockers": [
         "job 'harass_users' step 5 uses actions/github-script with runner-repository context"
@@ -118,16 +49,6 @@
       "source_sha256": "5dbba5948ff9250dfa3a0668ab5aef07035fb858a9b94eef92aadc1cad535bf7",
       "status": "local",
       "updated_at": "2026-12-15T05:11:09+00:00"
-    },
-    ".github/workflows/rules-tests.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/ci-validation.yml",
-      "name": "Rules and Functions Tests",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1131545750/rules-tests-eecdd6c1.source.yml",
-      "source_sha256": "0b7b065e8862e6c031ece662ec8e4a6b3f38ce4e1eb665d2abb38dc0bd3453ff",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:04:42+00:00"
     }
   }
 }

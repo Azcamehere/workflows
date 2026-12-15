@@ -40,72 +40,6 @@
       "status": "active",
       "updated_at": "2026-12-15T05:16:02+00:00"
     },
-    ".github/workflows/android-release-aab.yml": {
-      "name": "Build & Publish AAB (Play)",
-      "reason": "superseded by the richer converged Android Play Release action",
-      "registry_source": "registry/1135328959/android-release-aab-c7afaeed.source.yml",
-      "source_sha256": "c7e435bc33db1508560b4f5e700570d3f9544ce3d2efa16b4b7df2a60ee3c1f4",
-      "status": "obsolete",
-      "updated_at": "2026-09-14T16:03:50+00:00"
-    },
-    ".github/workflows/android-release-apk.yml": {
-      "binding": "repository",
-      "name": "Compile and Release APK",
-      "reason": "Retired: duplicate of android-github-release.yml (same central workflow, same manual dispatch).",
-      "registry_source": "registry/1135328959/android-release-apk-f927747f.source.yml",
-      "source_sha256": "41ccb8c30d393fdc42a44d3b208b179f948ebc44e1c316c4e78b76f627f3bb3c",
-      "status": "retired",
-      "updated_at": "2026-12-14T09:44:31+00:00"
-    },
-    ".github/workflows/android-update-libs.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/android-dependency-update.yml",
-      "name": "Update Dependencies",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1135328959/android-update-libs-46df0ebe.source.yml",
-      "source_sha256": "05e2b3435ae6c44dfac330372257beb8ccd0b4046cd7fb66bff57fabefb799e3",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:10:28+00:00"
-    },
-    ".github/workflows/backup.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/context-backup.yml",
-      "name": "Context Backup (Universal Surgical)",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1135328959/backup-d598524a.source.yml",
-      "source_sha256": "3a4f16e99f43e7ff92c92791ff368bc12e612766d692ac424a0c843deea01c71",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:10:28+00:00"
-    },
-    ".github/workflows/build-and-release.yml": {
-      "binding": "repository",
-      "name": "Merged Build & Release",
-      "reason": "Retired: duplicate; tests are in android-ci.yml and releases in android-github-release / android-play-release.",
-      "registry_source": "registry/1135328959/build-and-release-45f9c346.source.yml",
-      "source_sha256": "6d5895fdc82ecc277a0c727284cd813f7a4a7c2399dfb0300b0231ce38203f0e",
-      "status": "retired",
-      "updated_at": "2026-12-14T09:44:31+00:00"
-    },
-    ".github/workflows/clear_cache.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/clear-cache.yml",
-      "name": "Clear Gradle Cache",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1135328959/clear_cache-7bd18479.source.yml",
-      "source_sha256": "5d40dac9f75a6e3e651ff6a4b1c8e7bf52b09178d0aa30c586d3fbef46694fca",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:10:28+00:00"
-    },
-    ".github/workflows/codeql.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/codeql-scan.yml",
-      "name": "CodeQL",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1135328959/codeql-37c182e8.source.yml",
-      "source_sha256": "a524ceeb0890b7c6ec820412ee6568fde448310a8fdea8cf80179553e7d281f9",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:10:28+00:00"
-    },
     ".github/workflows/dependency-graph.yml": {
       "blockers": [
         "job 'dependency-submission' step 3 uses repository-bound action 'gradle/actions/dependency-submission@v4'"
@@ -115,52 +49,6 @@
       "source_sha256": "a5d4767e6cdff06948b842c559cea131bbe0f5c9aadfe180f4e5ab92472c38b7",
       "status": "local",
       "updated_at": "2026-10-05T11:36:51+00:00"
-    },
-    ".github/workflows/deploy-sftp.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/website-sftp-deploy.yml",
-      "name": "Deploy over FTP",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1135328959/deploy-sftp-1401405c.source.yml",
-      "source_sha256": "b0ef23a564e122b032f710d57a50a0d08fa49b142386df869c99f960f4e5be8b",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:10:28+00:00"
-    },
-    ".github/workflows/gemini-dispatch.yml": {
-      "binding": "repository",
-      "name": "🔀 Gemini Dispatch",
-      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1135328959/gemini-dispatch-b7ca9237.source.yml",
-      "source_sha256": "cc6422e7a0d545dd8e23089e878e93d5c6780dc9a82c376d8fc3b1493493e8e3",
-      "status": "retired",
-      "updated_at": "2026-12-14T09:18:44+00:00"
-    },
-    ".github/workflows/gemini-invoke.yml": {
-      "binding": "repository",
-      "name": "▶️ Gemini Invoke",
-      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1135328959/gemini-invoke-12affba2.source.yml",
-      "source_sha256": "49dcbe52f717eb898675f52bea8785a6530a84be831e80a29f27632b2e6eb065",
-      "status": "retired",
-      "updated_at": "2026-12-14T09:18:44+00:00"
-    },
-    ".github/workflows/gemini-scheduled-triage.yml": {
-      "binding": "repository",
-      "name": "📋 Gemini Scheduled Issue Triage",
-      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1135328959/gemini-scheduled-triage-cdff38b9.source.yml",
-      "source_sha256": "e6e3081487323a13ea0cf1e6bbacfbdd94f1b6f3538a8ca2e6b436f8f6f64d14",
-      "status": "retired",
-      "updated_at": "2026-12-14T09:18:44+00:00"
-    },
-    ".github/workflows/gemini-triage.yml": {
-      "binding": "repository",
-      "name": "🔀 Gemini Triage",
-      "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1135328959/gemini-triage-734cf9ba.source.yml",
-      "source_sha256": "4c4bbc1e03a290aee471b5350bbf8d579406c265433021b7c309f3deed3a365a",
-      "status": "retired",
-      "updated_at": "2026-12-14T09:18:44+00:00"
     },
     ".github/workflows/jekyll-gh-pages.yml": {
       "blockers": [
@@ -173,73 +61,6 @@
       "status": "local",
       "updated_at": "2026-12-15T05:16:03+00:00"
     },
-    ".github/workflows/jules-dispatch.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "🔀 Jules Dispatch",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1135328959/jules-dispatch-800d0b01.source.yml",
-      "source_sha256": "17c13d04cfa6d1e55af692790eaab5608a1b4b511a1f66e56ec133a8803eb5da",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:10:28+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1135328959/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:10:28+00:00"
-    },
-    ".github/workflows/jules-invoke.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "▶️ Jules Invoke",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1135328959/jules-invoke-b23fc002.source.yml",
-      "source_sha256": "cb2a978450da9b6dc82f8527a4ff2dbcde9af37e4e88d99e4409f217826572f0",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:10:28+00:00"
-    },
-    ".github/workflows/jules-issue-handler.yml": {
-      "binding": "repository",
-      "name": "Jules Issue Handler",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1135328959/jules-issue-handler-f9e1d4df.source.yml",
-      "source_sha256": "8d504258fe040887be20c9132c1bb7d110e28314f9957b94de37c462e4764330",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    },
-    ".github/workflows/jules-review.yml": {
-      "binding": "repository",
-      "name": "🔎 Jules Review",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1135328959/jules-review-9f7b6ce5.source.yml",
-      "source_sha256": "b170093ab22ff75431fb6ea62d3e4ff1a254c5ba7352ee150e59e8dfa4b6f416",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    },
-    ".github/workflows/jules-scheduled-triage.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-scheduled-triage.yml",
-      "name": "📋 Jules Scheduled Issue Triage",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1135328959/jules-scheduled-triage-7b36475f.source.yml",
-      "source_sha256": "c5795302751261681062afb2384c0a30807517ee87a9246fcc46f874d0b0f7f1",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:10:28+00:00"
-    },
-    ".github/workflows/jules-triage.yml": {
-      "binding": "repository",
-      "name": "🔀 Jules Triage",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1135328959/jules-triage-5c552504.source.yml",
-      "source_sha256": "bb9bbb7f43322a405c7b6b9e69af715543747de6c6584641fb977f42f139611c",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    },
     ".github/workflows/label.yml": {
       "blockers": [
         "job 'label__label' step 1 uses repository-bound action 'actions/labeler@v7'"
@@ -250,41 +71,15 @@
       "status": "local",
       "updated_at": "2026-10-03T07:45:21+00:00"
     },
-    ".github/workflows/play-publish.yml": {
-      "name": "Publish to Google Play",
-      "reason": "android-release retired; Android apps use android-play-release and android-github-release",
-      "registry_source": "registry/1135328959/play-publish-9d7474e6.source.yml",
-      "source_sha256": "ce9522313a7992b2df23cc8d60707b5c19054f5d66f602b275937279b0acd2bb",
-      "status": "obsolete",
-      "updated_at": "2026-10-09T00:00:00+00:00"
-    },
     ".github/workflows/pr-contribution-guidelines-review.yml": {
       "blockers": [
         "job 'validate-pr' step 6 uses actions/github-script with runner-repository context"
       ],
-      "name": "📐 Enforce Contribution Guidelines",
+      "name": "\ud83d\udcd0 Enforce Contribution Guidelines",
       "registry_source": "registry/1135328959/pr-contribution-guidelines-review-fc3ba3ac.source.yml",
       "source_sha256": "35c04de348fcf3a034c9827f7cf90930e8fb8f27468ccc22389e37b5521cd195",
       "status": "local",
       "updated_at": "2026-12-15T05:16:03+00:00"
-    },
-    ".github/workflows/static.yml": {
-      "name": "Deploy static content to Pages",
-      "reason": "duplicate GitHub Pages deployment; .github/workflows/jekyll-gh-pages.yml is the canonical deployment workflow",
-      "registry_source": "registry/1135328959/static-876bb641.source.yml",
-      "source_sha256": "8d2cf0a167b2b2b5c1ac7ed44dcf5aafb16c96bfbcddcb93b0e295ae359ee8ea",
-      "status": "obsolete",
-      "updated_at": "2026-09-14T01:09:41+00:00"
-    },
-    ".github/workflows/summary.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/issue-summary.yml",
-      "name": "Summarize new issues",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1135328959/summary-bc1f0d2a.source.yml",
-      "source_sha256": "9158d4587eeca12602514ad7da12f02c600029539ba1567bf63b405d972b65ff",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T17:10:28+00:00"
     }
   }
 }

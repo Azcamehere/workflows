@@ -10,15 +10,6 @@
   "schema": 2,
   "worker_url_configured": true,
   "workflows": {
-    ".github/workflows/aive-opencode-agent.yml": {
-      "binding": "repository",
-      "name": "Aive OpenCode Agent",
-      "reason": "Retired: the Aive OpenCode agent workflow is removed. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1031039591/aive-opencode-agent-e9106c40.source.yml",
-      "source_sha256": "e2e825358c67a8518d0f20c1d3f8afafa478185868a089d6d5b896348bcf0368",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    },
     ".github/workflows/android-ci.yml": {
       "ci": true,
       "name": "Android CI",
@@ -39,26 +30,6 @@
       "status": "active",
       "updated_at": "2026-12-15T08:06:20+00:00"
     },
-    ".github/workflows/azp-package-release.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/azp-package-release.yml",
-      "name": "azp-package-release",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/azp-package-release-d2a735ad.source.yml",
-      "source_sha256": "daa7c2c9b42632686d27a6ac2571e5ca36223fceb5a2a8e23d58f3fc2cb76a57",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:57:43+00:00"
-    },
-    ".github/workflows/backup.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/context-backup.yml",
-      "name": "Context Backup (Universal Surgical)",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/backup-d598524a.source.yml",
-      "source_sha256": "3a4f16e99f43e7ff92c92791ff368bc12e612766d692ac424a0c843deea01c71",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
-    },
     ".github/workflows/bitcos-engine.yml": {
       "ci": true,
       "name": "BITCOS Engine",
@@ -68,27 +39,6 @@
       "source_sha256": "1c6c66c8f113281eefd1bb3ad08572b3009e671d7464949f853c1c4d9002f1f8",
       "status": "local",
       "updated_at": "2026-12-15T08:06:20+00:00"
-    },
-    ".github/workflows/bitnet-benchmark.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/aive-bitnet-benchmark.yml",
-      "implementation_sha256": "f03dd19b87665b97eb7d19a204181a67c9982c1a424726026ace8aab0f889954",
-      "name": "BitNet Pre-Adoption Benchmark",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/bitnet-benchmark-4bc1f484.source.yml",
-      "source_sha256": "86eff3fc32dbfc8a663e469719866037510ec8aa3596fb38294a4d430ee36d0f",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
-    },
-    ".github/workflows/clear_cache.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/clear-cache.yml",
-      "name": "Clear Gradle Cache",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/clear_cache-7bd18479.source.yml",
-      "source_sha256": "5d40dac9f75a6e3e651ff6a4b1c8e7bf52b09178d0aa30c586d3fbef46694fca",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
     },
     ".github/workflows/connector-deploy.yml": {
       "binding": "curated",
@@ -111,86 +61,6 @@
       "source_sha256": "09972507e9abf0f69371f6f6828b5c6e5a1e2088082ecf1e065dea277090393c",
       "status": "local",
       "updated_at": "2026-12-15T08:06:21+00:00"
-    },
-    ".github/workflows/distributed-compute.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/aive-distributed-compute.yml",
-      "implementation_sha256": "1c9ca6d315656b05e6f7f8a3b5fe1419d9bf36dc845d3a29a5a08b920ac83932",
-      "name": "Distributed Compute",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/distributed-compute-f6bfa7e1.source.yml",
-      "source_sha256": "5e96ab5df46eb0a4ef6ce0ca770cf3b5f7cdfd76b8c5966297136690bd86eb26",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
-    },
-    ".github/workflows/inspect-epoch8-layout.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/aive-inspect-epoch8-layout.yml",
-      "implementation_sha256": "2418f19fc5ee071234fb95299deff9ae3fc217d3c2eb56b99d0bc403a0b52ee1",
-      "name": "Inspect epoch-8 memory artifacts",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/inspect-epoch8-layout-6d5e7c17.source.yml",
-      "source_sha256": "f5ff5ba18fa3bfaadb07dcf5fadc5e3adf80be3924db30df558293aa17471d5e",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
-    },
-    ".github/workflows/jules-dispatch.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "🔀 Jules Dispatch",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/jules-dispatch-800d0b01.source.yml",
-      "source_sha256": "17c13d04cfa6d1e55af692790eaab5608a1b4b511a1f66e56ec133a8803eb5da",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
-    },
-    ".github/workflows/jules-invoke.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-dispatch.yml",
-      "name": "▶️ Jules Invoke",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/jules-invoke-b23fc002.source.yml",
-      "source_sha256": "cb2a978450da9b6dc82f8527a4ff2dbcde9af37e4e88d99e4409f217826572f0",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
-    },
-    ".github/workflows/jules-review.yml": {
-      "binding": "repository",
-      "name": "🔎 Jules Review",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1031039591/jules-review-9f7b6ce5.source.yml",
-      "source_sha256": "d4d14f85bd0f2522a7c40463f782a80876395683824bb1e15fac087592ef3bb7",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    },
-    ".github/workflows/jules-scheduled-triage.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-scheduled-triage.yml",
-      "name": "📋 Jules Scheduled Issue Triage",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/jules-scheduled-triage-7b36475f.source.yml",
-      "source_sha256": "417422c330b5c2c0b37ef35eb18ec3c5424671bffa96288d868e69202fef8327",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
-    },
-    ".github/workflows/jules-triage.yml": {
-      "binding": "repository",
-      "name": "🔀 Jules Triage",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1031039591/jules-triage-5c552504.source.yml",
-      "source_sha256": "916ba7427d971e0e61e67b091819d76d5022482f8756f8c1a690d238f73f9c85",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
     },
     ".github/workflows/live-runtime-verification.yml": {
       "binding": "repository",
@@ -225,17 +95,6 @@
       "status": "local",
       "updated_at": "2026-12-15T08:06:23+00:00"
     },
-    ".github/workflows/node-creature-engine.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/aive-node-creature-engine.yml",
-      "implementation_sha256": "6e0de504091477654b18b722bb7c25a54e6a02eb6ed676774b36bd344f4d5eb6",
-      "name": "Node Creature Engine",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/node-creature-engine-f0f67fec.source.yml",
-      "source_sha256": "d89c771be65d5bdaa7888a2c540e192674a86f1e52050e1a72f3b73092c4b10a",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
-    },
     ".github/workflows/orchestration-specialist-training.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/ci-validation.yml",
@@ -245,17 +104,6 @@
       "source_sha256": "8d6665414985e370ab0f1227d15102696a92757585ddbb4266b5a4fe1f5c105b",
       "status": "active",
       "updated_at": "2026-12-15T08:06:24+00:00"
-    },
-    ".github/workflows/play-store-assets.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/aive-play-store-assets.yml",
-      "implementation_sha256": "aeba63858bda1fa9ee3b78597b6358509e3b5cf955f0096f992108a15ffa1157",
-      "name": "Play Store Assets",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/play-store-assets-dc8399ef.source.yml",
-      "source_sha256": "e5bd3db4adb5187c7ceb3486a6e51a68f9c15b9fd0025ce3c9ae8306ee9b3ed6",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
     },
     ".github/workflows/relay-deploy.yml": {
       "binding": "curated",
@@ -267,36 +115,6 @@
       "status": "active",
       "updated_at": "2026-12-15T08:06:25+00:00"
     },
-    ".github/workflows/security-review.yml": {
-      "binding": "curated",
-      "name": "Security Review",
-      "reason": "Retired: OpenCode security review workflows are permanently removed. Never re-registered; remove restored target files.",
-      "registry_source": "registry/1031039591/security-review-b21b9f89.source.yml",
-      "source_sha256": "55f030125ce375812f93a4a36b512a7be7d7ddab055ee120c7f1148f9ad8273d",
-      "status": "retired",
-      "updated_at": "2026-12-15T00:59:20+00:00"
-    },
-    ".github/workflows/sign-azp.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/azp-sign-release.yml",
-      "name": "sign-azp",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/sign-azp-fcd21605.source.yml",
-      "source_sha256": "47f02bed52d4d800359bf6b462c8d0fa7706a786a11265e55d67407b54063496",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:57:43+00:00"
-    },
-    ".github/workflows/specialist-optimization.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/aive-specialist-optimization.yml",
-      "implementation_sha256": "a035a83b37e38128f49449bfdc9cdf8ed972e3b78ad917cf49dc87d3254236a9",
-      "name": "Specialist Optimization",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/specialist-optimization-2b83415f.source.yml",
-      "source_sha256": "ca15ad153e6f8649455aaaaf2c6edd6d4a2f616d48302171b2c287e67b8323d9",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
-    },
     ".github/workflows/termux-proot-watch.yml": {
       "ci": true,
       "name": "Termux proot watch",
@@ -306,17 +124,6 @@
       "source_sha256": "3d533b61d54f7e4787df1c209dfc11eb0b05ec206b681b511d5a8f3074a95a97",
       "status": "local",
       "updated_at": "2026-12-15T08:06:25+00:00"
-    },
-    ".github/workflows/terrarium-visual-proof.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/aive-terrarium-visual-proof.yml",
-      "implementation_sha256": "3ac8faddce786a6acd758c518440063f4a93abdc2ca51b9416b9912917546413",
-      "name": "Terrarium Visual Proof",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1031039591/terrarium-visual-proof-2b9a31a9.source.yml",
-      "source_sha256": "c22b3cf5990dc65072edaa770e536030df703758aecfcaedf3446594de276c69",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T16:53:11+00:00"
     }
   }
 }

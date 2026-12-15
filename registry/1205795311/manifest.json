@@ -20,27 +20,6 @@
       "source_sha256": "3ca214ddd473c445faff57649f3cd47981adcf7442ddd5711527f16f45bd16cb",
       "status": "local",
       "updated_at": "2026-12-14T08:04:58+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1205795311/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:09+00:00"
-    },
-    ".github/workflows/pipeline.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/paperplanes-pipeline.yml",
-      "implementation_sha256": "fc7b61a4b596857b2837ced28b2354decee4d1617bfe14af1f6c1c8b98179ccb",
-      "name": "PaperPlanes Wizard Pipeline",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1205795311/pipeline-b97ca11e.source.yml",
-      "source_sha256": "05df48b5df6333410eb58cf9e7f7d5cc0dd11ee2908435664ec7fb3037a61cfb",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:09+00:00"
     }
   }
 }

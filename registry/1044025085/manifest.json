@@ -9,15 +9,5 @@
   },
   "schema": 2,
   "worker_url_configured": false,
-  "workflows": {
-    ".github/workflows/jules.yml": {
-      "binding": "repository",
-      "name": "Jules Agent",
-      "reason": "Retired: Jules workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
-      "registry_source": "registry/1044025085/jules-f6e68594.source.yml",
-      "source_sha256": "75d7cb943dd6427157dcf9dffaabb48368f1f28b0fd66b4b877694078da4a812",
-      "status": "retired",
-      "updated_at": "2026-12-14T08:57:48+00:00"
-    }
-  }
+  "workflows": {}
 }

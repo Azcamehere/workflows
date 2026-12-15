@@ -10,17 +10,6 @@
   "schema": 2,
   "worker_url_configured": true,
   "workflows": {
-    ".github/workflows/azure-staticwebapp.yml": {
-      "binding": "repository",
-      "central_workflow": ".github/workflows/lefauxpass-azure-staticwebapp.yml",
-      "implementation_sha256": "d695038f760d035dfa3151919e6efaad11bd62a778d80e7d976eceb1015f6554",
-      "name": "Deploy web app to Azure Static Web Apps",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1036746177/azure-staticwebapp-245c8f98.source.yml",
-      "source_sha256": "f9b6bc7ca2bc7e0b78e334897b345607c0d94867164ee02a40179a1e9c278af9",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:31+00:00"
-    },
     ".github/workflows/build-apk.yml": {
       "blockers": [
         "job 'build-and-release' step 8 uses actions/github-script with runner-repository context"
@@ -41,16 +30,6 @@
       "source_sha256": "357f7fc02204dc6d7bc329f977cc4f82a737c28181d24a0045f0e98b8eaef197",
       "status": "local",
       "updated_at": "2026-12-14T08:02:35+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1036746177/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:20:31+00:00"
     }
   }
 }

@@ -19,36 +19,6 @@
       "source_sha256": "1c295bc9cd5ab5f71fd79b632bf8120a9f596d0caf4480b786831f3359e69139",
       "status": "local",
       "updated_at": "2026-12-14T08:01:46+00:00"
-    },
-    ".github/workflows/codeql.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/codeql-scan.yml",
-      "name": "CodeQL",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1250914459/codeql-37c182e8.source.yml",
-      "source_sha256": "7e105503a4469dc6efca0ac829f5bb9a6ab2ea6a9e18d674b842fc83340510b6",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:02+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1250914459/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:02+00:00"
-    },
-    ".github/workflows/jules.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-auto-assign.yml",
-      "name": "Auto-assign Jules",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1250914459/jules-f6e68594.source.yml",
-      "source_sha256": "fda0a6aea5ac252f58143d670f738385e7a3579048921db468cca6b4c673ea2f",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:24:02+00:00"
     }
   }
 }

@@ -9,36 +9,5 @@
   },
   "schema": 2,
   "worker_url_configured": false,
-  "workflows": {
-    ".github/workflows/deploy-maven-central.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/maven-package-publish.yml",
-      "name": "Publish package to the Maven Central Repository",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1035440042/deploy-maven-central-5eca88cd.source.yml",
-      "source_sha256": "968458e29535134b77927dbc8ec6c653ad070e0b6e9cd30f7ac9063544eb14e9",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:22:50+00:00"
-    },
-    ".github/workflows/gh-release.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/artifact-github-release.yml",
-      "name": "Create a Github release",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1035440042/gh-release-723327ad.source.yml",
-      "source_sha256": "57c23f2489e4e00b40c10a98d12610d6f95b36b66ee7a242236be21f3058a114",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:22:50+00:00"
-    },
-    ".github/workflows/jules-glee.yml": {
-      "binding": "curated",
-      "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "\ud83d\ude08 Glee Audit",
-      "reason": "workflow file no longer exists in the target repository",
-      "registry_source": "registry/1035440042/jules-glee-0de23ac9.source.yml",
-      "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
-      "status": "obsolete",
-      "updated_at": "2026-09-22T12:22:50+00:00"
-    }
-  }
+  "workflows": {}
 }
