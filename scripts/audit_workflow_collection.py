@@ -216,7 +216,11 @@ def audit() -> tuple[list[str], dict[str, int]]:
             target_secrets = secret_names(job) - GLOBAL_SECRETS
             if target_secrets and str(job_id) not in {"central_check_start", "central_check_finish"}:
                 environment = job.get("environment")
-                if "inputs.target_repository_name" not in str(environment or ""):
+                # The store signs every AZP with its single publisher identity, scoped to azphalt.
+                shared_azp_signer = (central == ".github/workflows/azp-sign-release.yml"
+                                     and job_id == "sign" and environment == "azphalt"
+                                     and target_secrets == {"AZPHALT_PACKAGE_SIGNING_KEY"})
+                if not shared_azp_signer and "inputs.target_repository_name" not in str(environment or ""):
                     errors.append(f"{central}:{job_id}: target secrets do not use the target repository environment")
         for owner, group in concurrency_groups(doc):
             if "inputs.target_repository_name" not in group and "inputs.target_repository" not in group:

@@ -199,6 +199,14 @@ jobs:
           registry-url: ${{ fromJSON(inputs.purpose_profile_json).registry_url }}
           scope: ${{ fromJSON(inputs.purpose_profile_json).scope || '' }}
 
+      # Some npm packages build a JVM-backed engine before publishing.
+      - name: Set up Java for package preparation
+        if: ${{ fromJSON(inputs.purpose_profile_json).java_version != '' && fromJSON(inputs.purpose_profile_json).java_version != null }}
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
+        with:
+          distribution: temurin
+          java-version: ${{ fromJSON(inputs.purpose_profile_json).java_version }}
+
       - name: Prepare package workspace
         shell: bash
         run: |
