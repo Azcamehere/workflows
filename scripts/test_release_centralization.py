@@ -339,6 +339,15 @@ assert _retired_staged['.github/workflows/release-aab.yml'][0] is None
 # Hosted ARCore API authorization is passed only to opted-in release builds.
 from semantic_catalog import PURPOSE_PROFILES as _PURPOSE_PROFILES
 
+# The contact-review app has no Firebase or ARCore build inputs. Do not require
+# credentials from a different application's profile.
+_cleanunderwear_profile = _PURPOSE_PROFILES["8480e31ce0d826d69298f8fe2d1ba17d4c5860bd8384a80c1bd0ec625ba61e7c"]
+assert _cleanunderwear_profile["google_services"] == "none"
+assert not _cleanunderwear_profile.get("arcore_local_properties")
+assert not _cleanunderwear_profile.get("arcore_manifest_api_key")
+assert _cleanunderwear_profile["signing"] == "raw-jks"
+assert _cleanunderwear_profile["inject_signing_args"] is True
+
 _CUEDETAT_RELEASE_PROFILES = (
     "c99c3eed02d6deb557eaba891c904d3fcdabde1c27a518dee8c7e8e422b92b98",
     "cfe3be78c9ec54d03bd41fc0798ba444749746cb398380dd4e160d40e7c3d88b",
