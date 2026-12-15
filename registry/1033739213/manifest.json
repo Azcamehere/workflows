@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T08:09:09+00:00",
+  "last_sync_at": "2026-12-15T17:47:46+00:00",
   "repository": {
     "default_branch": "master",
     "full_name": "HereLiesAz/WifiHaqueur",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/gradle.yml": {
       "blockers": [
@@ -18,12 +18,12 @@
       "registry_source": "registry/1033739213/gradle-c36c878e.source.yml",
       "source_sha256": "1b2afec813b2bd2b96f8ca606fae5f0b042cc269c2f9201ae6ab16dc49f4ad19",
       "status": "local",
-      "updated_at": "2026-12-14T08:09:09+00:00"
+      "updated_at": "2026-12-15T17:47:45+00:00"
     },
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "😈 Glee Audit",
+      "name": "\ud83d\ude08 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1033739213/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
@@ -32,13 +32,13 @@
     },
     ".github/workflows/release.yml": {
       "blockers": [
-        "job 'build-and-release' step 8 uses actions/github-script with runner-repository context"
+        "job 'build-and-release' step 11 uses actions/github-script with runner-repository context"
       ],
       "name": "Merged Build & Release",
       "registry_source": "registry/1033739213/release-16911b98.source.yml",
-      "source_sha256": "da7efc3a5101927e3a74dde2348f15621c6b2e42b69a8e6a883a6a1f587bd95e",
+      "source_sha256": "a06400bc160299603f61e3c1b58b73ba3977c18b76dc698f208d2a5f3fe2ea40",
       "status": "local",
-      "updated_at": "2026-12-14T08:09:09+00:00"
+      "updated_at": "2026-12-15T17:47:45+00:00"
     }
   }
 }
