@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T10:22:12+00:00",
+  "last_sync_at": "2026-12-15T05:16:29+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/MCPserved",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1305527054/desktop-6b2aeac3.source.yml",
       "source_sha256": "f085283d13372c3d20dfeb8e47b3fe2541f7c912f15c30547257aa22c11be7c2",
       "status": "active",
-      "updated_at": "2026-12-14T10:22:09+00:00"
+      "updated_at": "2026-12-15T05:16:27+00:00"
     },
     ".github/workflows/gemini-dispatch.yml": {
       "binding": "repository",
@@ -94,7 +94,7 @@
       "registry_source": "registry/1305527054/merged-build-7328551a.source.yml",
       "source_sha256": "9be0cc4439f80e548b13d25c8a862b50755354bd87819a0f1df9e35d0c4fa4ec",
       "status": "active",
-      "updated_at": "2026-12-14T10:22:10+00:00"
+      "updated_at": "2026-12-15T05:16:28+00:00"
     },
     ".github/workflows/release-aab.yml": {
       "binding": "curated",
@@ -115,7 +115,7 @@
       "registry_source": "registry/1305527054/static-876bb641.source.yml",
       "source_sha256": "2e9c595b26ab09aa98dd75dd794da1a0ed86d139d71a68f4662fddbecc2f5c7c",
       "status": "local",
-      "updated_at": "2026-12-14T10:22:12+00:00"
+      "updated_at": "2026-12-15T05:16:29+00:00"
     }
   }
 }
