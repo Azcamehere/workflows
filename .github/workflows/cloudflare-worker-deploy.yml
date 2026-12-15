@@ -249,7 +249,7 @@ jobs:
       TARGET_WORKFLOW_NAME: ${{ inputs.target_workflow_name }}
 
   # The target's own code (install scripts, tests) runs in this job, which holds no Cloudflare
-  # credential and no forwarded secret: only the central GH_TOKEN, used once to check out.
+  # credential and no forwarded secret: only a target-scoped read token, used once to check out.
   test:
     needs: central_check_start
     # Deploy only from the default branch (push or manual run); never from pull requests.
@@ -259,12 +259,21 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Mint repository-scoped checkout token
+        id: target-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_PRIVATE_KEY }}
+          owner: ${{ inputs.target_repository_owner }}
+          repositories: ${{ inputs.target_repository_name }}
+          permission-contents: read
       - name: Check out target
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ inputs.target_repository }}
           ref: ${{ inputs.target_sha }}
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ steps.target-token.outputs.token }}
           persist-credentials: false
 
       - name: Resolve profile
@@ -338,12 +347,21 @@ jobs:
     outputs:
       deployment_url: ${{ steps.deploy.outputs.deployment_url }}
     steps:
+      - name: Mint repository-scoped checkout token
+        id: target-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_PRIVATE_KEY }}
+          owner: ${{ inputs.target_repository_owner }}
+          repositories: ${{ inputs.target_repository_name }}
+          permission-contents: read
       - name: Check out target
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ inputs.target_repository }}
           ref: ${{ inputs.target_sha }}
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ steps.target-token.outputs.token }}
           persist-credentials: false
 
       - name: Resolve profile
