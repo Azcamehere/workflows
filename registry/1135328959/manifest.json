@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T10:21:30+00:00",
+  "last_sync_at": "2026-12-15T05:16:04+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/LogKitty",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1135328959/android-ci-3798bddf.source.yml",
       "source_sha256": "c177f688780d0e74fc77583c798efac5c9db371ce3bde9e3863d9acf6498a5b1",
       "status": "local",
-      "updated_at": "2026-12-14T10:21:28+00:00"
+      "updated_at": "2026-12-15T05:16:00+00:00"
     },
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1135328959/android-github-release-57374b22.source.yml",
       "source_sha256": "ff26ec1fb2f58be57c00f7a9fe121d49ae2d572148764f71055dec1b239e39d9",
       "status": "active",
-      "updated_at": "2026-12-14T10:21:29+00:00"
+      "updated_at": "2026-12-15T05:16:01+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -38,7 +38,7 @@
       "registry_source": "registry/1135328959/android-play-release-900abeb1.source.yml",
       "source_sha256": "f5d79117171d76ee365f4ac21a2b78228b239139d8d9cf59ec0a9bd9ee0db37d",
       "status": "active",
-      "updated_at": "2026-12-14T10:21:29+00:00"
+      "updated_at": "2026-12-15T05:16:02+00:00"
     },
     ".github/workflows/android-release-aab.yml": {
       "name": "Build & Publish AAB (Play)",
@@ -171,7 +171,7 @@
       "registry_source": "registry/1135328959/jekyll-gh-pages-5de61e74.source.yml",
       "source_sha256": "cda6e5177c7ff60129ff6ffd7eb5f923602d36ea12cbdecf4a84b588db64e949",
       "status": "local",
-      "updated_at": "2026-12-14T10:21:30+00:00"
+      "updated_at": "2026-12-15T05:16:03+00:00"
     },
     ".github/workflows/jules-dispatch.yml": {
       "binding": "curated",
@@ -266,7 +266,7 @@
       "registry_source": "registry/1135328959/pr-contribution-guidelines-review-fc3ba3ac.source.yml",
       "source_sha256": "35c04de348fcf3a034c9827f7cf90930e8fb8f27468ccc22389e37b5521cd195",
       "status": "local",
-      "updated_at": "2026-12-14T10:21:30+00:00"
+      "updated_at": "2026-12-15T05:16:03+00:00"
     },
     ".github/workflows/static.yml": {
       "name": "Deploy static content to Pages",
