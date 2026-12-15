@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T10:25:33+00:00",
+  "last_sync_at": "2026-12-15T05:17:57+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/azphalt",
@@ -57,7 +57,7 @@
       "registry_source": "registry/1296954472/app-release-53dd7dea.source.yml",
       "source_sha256": "2150463fc5eba564d0d1a6069b40aef1f36333d8a30d0f2cd0ec8938000a802b",
       "status": "active",
-      "updated_at": "2026-12-14T10:25:25+00:00"
+      "updated_at": "2026-12-15T05:17:48+00:00"
     },
     ".github/workflows/backup.yml": {
       "binding": "curated",
@@ -78,7 +78,7 @@
       "registry_source": "registry/1296954472/ci-899ce9c2.source.yml",
       "source_sha256": "38e5d7c44c90f84a2063bbb847769c5c260cee9f190c51b94c6047845f347854",
       "status": "active",
-      "updated_at": "2026-12-14T10:25:26+00:00"
+      "updated_at": "2026-12-15T05:17:49+00:00"
     },
     ".github/workflows/clear_cache.yml": {
       "binding": "curated",
@@ -98,7 +98,7 @@
       "registry_source": "registry/1296954472/codeql-37c182e8.source.yml",
       "source_sha256": "6649c58e422ab9b7f0b9ffcd8063f5af06360d14d60d48a054e8668342379c1d",
       "status": "active",
-      "updated_at": "2026-12-14T10:25:28+00:00"
+      "updated_at": "2026-12-15T05:17:50+00:00"
     },
     ".github/workflows/deploy-docs.yml": {
       "blockers": [
@@ -109,7 +109,7 @@
       "registry_source": "registry/1296954472/deploy-docs-4325b45b.source.yml",
       "source_sha256": "a32ce0ef31a4aca606ef111f448d0985d88fa317471c257e9f84d54ab60332a4",
       "status": "local",
-      "updated_at": "2026-12-14T10:25:28+00:00"
+      "updated_at": "2026-12-15T05:17:51+00:00"
     },
     ".github/workflows/deploy-sftp.yml": {
       "binding": "curated",
@@ -129,7 +129,7 @@
       "registry_source": "registry/1296954472/deploy-storefront-27c92570.source.yml",
       "source_sha256": "270461827e058812404e79e1f6741b59888a5add8c36388e1e61f645a65eaf7d",
       "status": "active",
-      "updated_at": "2026-12-14T10:25:29+00:00"
+      "updated_at": "2026-12-15T05:17:52+00:00"
     },
     ".github/workflows/jekyll-gh-pages.yml": {
       "name": "Deploy Jekyll with GitHub Pages dependencies preinstalled",
@@ -213,7 +213,7 @@
       "registry_source": "registry/1296954472/promote-searcha2a-69473779.source.yml",
       "source_sha256": "ca4010a07b5d7174fde62c877348cb59078b105cf81964a57c1463983eed68c4",
       "status": "active",
-      "updated_at": "2026-12-14T10:25:30+00:00"
+      "updated_at": "2026-12-15T05:17:53+00:00"
     },
     ".github/workflows/publish-package.yml": {
       "name": "Publish single package (retry)",
@@ -240,7 +240,7 @@
       "registry_source": "registry/1296954472/registry-sync-9340fed1.source.yml",
       "source_sha256": "83d22958273b14621647b426ff3e0f35527aa76b061a0e10f45778b9516fdf70",
       "status": "active",
-      "updated_at": "2026-12-14T10:25:31+00:00"
+      "updated_at": "2026-12-15T05:17:54+00:00"
     },
     ".github/workflows/release.yml": {
       "binding": "curated",
@@ -250,7 +250,7 @@
       "registry_source": "registry/1296954472/release-16911b98.source.yml",
       "source_sha256": "202a3be9eb627b6679ca3723e6f47d154b9c5b0703c517cf79ec7f6f5ff6c89a",
       "status": "active",
-      "updated_at": "2026-12-14T10:25:32+00:00"
+      "updated_at": "2026-12-15T05:17:55+00:00"
     },
     ".github/workflows/security-review.yml": {
       "binding": "curated",
@@ -260,7 +260,7 @@
       "registry_source": "registry/1296954472/security-review-b21b9f89.source.yml",
       "source_sha256": "f92c8098bd65c2f6c0b73de4010998467baf20ddbb76202d2dddf4db75b28399",
       "status": "active",
-      "updated_at": "2026-12-14T10:25:33+00:00"
+      "updated_at": "2026-12-15T05:17:56+00:00"
     },
     ".github/workflows/static.yml": {
       "name": "Deploy static content to Pages",
