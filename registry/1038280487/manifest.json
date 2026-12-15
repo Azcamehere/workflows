@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T10:39:16+00:00",
+  "last_sync_at": "2026-12-15T05:10:52+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/AzNavRail",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1038280487/android-ci-3798bddf.source.yml",
       "source_sha256": "9b3d060f562a768f93796fd8052d3eeab475a8ba6d1c87bca5ef38664bc9df3c",
       "status": "local",
-      "updated_at": "2026-12-14T10:39:15+00:00"
+      "updated_at": "2026-12-15T05:10:51+00:00"
     },
     ".github/workflows/android-release-aab.yml": {
       "binding": "curated",
@@ -153,7 +153,7 @@
       "registry_source": "registry/1038280487/jekyll-gh-pages-5de61e74.source.yml",
       "source_sha256": "bc38315952dc5a20fa874a45475051dd81a7cdde23084779920690407903ba63",
       "status": "local",
-      "updated_at": "2026-12-14T10:39:15+00:00"
+      "updated_at": "2026-12-15T05:10:51+00:00"
     },
     ".github/workflows/jules-dispatch.yml": {
       "binding": "curated",
@@ -221,7 +221,7 @@
       "registry_source": "registry/1038280487/label-04cea97c.source.yml",
       "source_sha256": "9e4ca08e0ce167c9f1ee6c3add108323047fe6af5cecbde30037314360a8c7da",
       "status": "local",
-      "updated_at": "2026-12-14T10:39:15+00:00"
+      "updated_at": "2026-12-15T05:10:52+00:00"
     },
     ".github/workflows/publish-android-update-compat.yml": {
       "binding": "repository",
