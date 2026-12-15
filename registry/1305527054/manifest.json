@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": false,
+  "worker_url_configured": true,
   "workflows": {
     ".github/workflows/codeql.yml": {
       "binding": "curated",
@@ -32,7 +32,7 @@
     },
     ".github/workflows/gemini-dispatch.yml": {
       "binding": "repository",
-      "name": "\ud83d\udd00 Gemini Dispatch",
+      "name": "🔀 Gemini Dispatch",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1305527054/gemini-dispatch-b7ca9237.source.yml",
       "source_sha256": "4c38ed6b02e5f5bc72753cb18d920011e2e9e8438493ea097ee0ba2fac2b2849",
@@ -41,7 +41,7 @@
     },
     ".github/workflows/gemini-invoke.yml": {
       "binding": "repository",
-      "name": "\u25b6\ufe0f Gemini Invoke",
+      "name": "▶️ Gemini Invoke",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1305527054/gemini-invoke-12affba2.source.yml",
       "source_sha256": "c21e588226cec70d980add0e63e1bc007df8f791577d69644cea2769a0d27fa9",
@@ -50,7 +50,7 @@
     },
     ".github/workflows/gemini-review.yml": {
       "binding": "repository",
-      "name": "\ud83d\udd0e Gemini Review",
+      "name": "🔎 Gemini Review",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1305527054/gemini-review-a68afd01.source.yml",
       "source_sha256": "3482c0c4d0e17b83448f21d257ce29abbff303ea5e857f4c10ee86b41cd43f16",
@@ -59,7 +59,7 @@
     },
     ".github/workflows/gemini-scheduled-triage.yml": {
       "binding": "repository",
-      "name": "\ud83d\udccb Gemini Scheduled Issue Triage",
+      "name": "📋 Gemini Scheduled Issue Triage",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1305527054/gemini-scheduled-triage-cdff38b9.source.yml",
       "source_sha256": "fac76700bc6cb65a2d40b6ea1e15e8144333d45f7c397da249450d14923e35fc",
@@ -68,7 +68,7 @@
     },
     ".github/workflows/gemini-triage.yml": {
       "binding": "repository",
-      "name": "\ud83d\udd00 Gemini Triage",
+      "name": "🔀 Gemini Triage",
       "reason": "Retired: Gemini and Antigravity workflows are removed from every repository. Never re-registered; the file is removed from the target whenever it appears.",
       "registry_source": "registry/1305527054/gemini-triage-734cf9ba.source.yml",
       "source_sha256": "b73f1e140292f5c3f281db83ee6e68d8d139908851ef18c02edcb3c7b498dfba",
@@ -78,7 +78,7 @@
     ".github/workflows/jules-glee.yml": {
       "binding": "curated",
       "central_workflow": ".github/workflows/jules-glee.yml",
-      "name": "\ud83d\ude08 Glee Audit",
+      "name": "😈 Glee Audit",
       "reason": "workflow file no longer exists in the target repository",
       "registry_source": "registry/1305527054/jules-glee-0de23ac9.source.yml",
       "source_sha256": "7fba88519a2aa427c16d361391729e2f7b9bb2efecdb4c1b853731fe9a6e1781",
