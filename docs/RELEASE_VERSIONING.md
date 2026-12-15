@@ -204,3 +204,19 @@ successful package build and live tunnel test. The overall build remains failed
 if any platform fails. Retrying a failed platform can add its verified files to
 the same immutable-version history without replacing existing assets. Legacy
 rolling and other desktop release modes still require the complete matrix.
+
+## Post-release APK smoke test
+
+`.github/workflows/android-apk-smoke-test.yml` checks an APK after it is published: it finds the
+release that holds the asset, compares the download with the expected SHA-256, runs `apksigner verify`,
+then installs and launches the app on an emulator and fails if the process is not running afterwards
+or left a crash. It takes no credentials because releases served from this repository are public.
+
+Any release workflow can call it with `uses:` and pass `target_repository`, `release_asset` and
+`expected_sha256`; `api_level`, `arch`, `target`, `release_tag` and `settle_seconds` are optional. It
+can also be run by hand. A failure cannot unpublish the release; it fails the calling run.
+
+`android-github-release.yml` calls it when the purpose profile sets `smoke_test: true`
+(`smoke_test_api_level`, `smoke_test_arch` and `smoke_test_target` override the defaults). Only
+one repository opts in today. ubuntu runners emulate x86_64: an APK with only arm64 native libraries
+cannot install there.

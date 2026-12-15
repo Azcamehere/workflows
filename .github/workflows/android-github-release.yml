@@ -195,6 +195,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    outputs:
+      asset: ${{ steps.staged.outputs.asset_name }}
+      version: ${{ steps.release.outputs.version }}
+      sha256: ${{ steps.staged.outputs.sha256 }}
     environment: ${{ inputs.target_repository_name }}
     env:
       TARGET_REPOSITORY: ${{ inputs.target_repository }}
@@ -706,6 +710,16 @@ jobs:
           mkdir -p release-files
           cp "$ASSET" "release-files/$(basename "$ASSET")"
 
+      - name: Hash staged release asset
+        id: staged
+        env:
+          ASSET: ${{ steps.release.outputs.asset }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "sha256=$(sha256sum "release-files/$(basename "$ASSET")" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "asset_name=$(basename "$ASSET")" >> "$GITHUB_OUTPUT"
+
       - name: Prepare release notes
         shell: bash
         run: |
@@ -759,12 +773,33 @@ jobs:
       - name: Cleanup signing material
         if: ${{ always() }}
         run: rm -f "$KEYSTORE_OUTPUT" private-key.pem certificate-chain.crt keystore.p12
+  release_smoke_test:
+    # Opt in with the purpose profile key `smoke_test: true`. Runs the reusable
+    # android-apk-smoke-test.yml on the APK that was just published. The release is already
+    # public by now, so a failure marks the run (and the target status) failed but cannot
+    # unpublish anything. Optional profile keys: smoke_test_api_level (default 34),
+    # smoke_test_arch (default x86_64), smoke_test_target (default google_apis).
+    name: Release smoke test
+    needs: build_and_release
+    if: ${{ needs.build_and_release.result == 'success' && fromJSON(inputs.purpose_profile_json).smoke_test == true }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/android-apk-smoke-test.yml
+    with:
+      target_repository: ${{ inputs.target_repository }}
+      release_asset: ${{ needs.build_and_release.outputs.asset }}
+      expected_sha256: ${{ needs.build_and_release.outputs.sha256 }}
+      api_level: ${{ fromJSON(inputs.purpose_profile_json).smoke_test_api_level || '34' }}
+      arch: ${{ fromJSON(inputs.purpose_profile_json).smoke_test_arch || 'x86_64' }}
+      target: ${{ fromJSON(inputs.purpose_profile_json).smoke_test_target || 'google_apis' }}
+
   central_check_finish:
     if: ${{ always() && github.event_name == 'workflow_dispatch' }}
     needs:
       - central_check_start
       - version_contract
       - build_and_release
+      - release_smoke_test
     runs-on: ubuntu-latest
     steps:
       - name: Complete target status

@@ -1,0 +1,236 @@
+# workflow-policy: generalized-v1
+# workflow-purpose: Download a published release APK, check it matches the build, verify its signature, then install and launch it on an emulator.
+#
+# Reusable (workflow_call) and also runnable by hand. Any release workflow, central or in a target
+# repository, can call it after it publishes an APK:
+#
+#   uses: ./.github/workflows/android-apk-smoke-test.yml            (central workflows)
+#   uses: <owner>/workflows/.github/workflows/android-apk-smoke-test.yml@<commit SHA>   (elsewhere)
+#   with:
+#     target_repository: owner/name        repository whose release holds the APK
+#     release_asset: App-1.2.3.4-release.apk
+#     expected_sha256: <hash of the APK that was built>   (recommended)
+#
+# What it proves, in order: the published asset exists (found in the repository's releases, or in
+# `release_tag` when given); it is byte-identical to `expected_sha256`; `apksigner verify` accepts it;
+# it installs on an emulator and the launcher activity starts; the process is still alive after
+# `settle_seconds` and left no crash in the crash log.
+# It reads a public release and needs no secret: the target must be public, as everything served
+# from this repository is. A failure cannot unpublish anything; it fails the calling run.
+# Emulator limits: ubuntu runners emulate x86_64 with KVM. An APK with only arm64 native libraries
+# will not install there (INSTALL_FAILED_NO_MATCHING_ABIS); pick `arch` accordingly.
+name: Android APK smoke test
+on:
+  workflow_call:
+    inputs:
+      target_repository:
+        description: owner/repository whose release holds the APK.
+        required: true
+        type: string
+      release_asset:
+        description: File name of the release asset to test.
+        required: true
+        type: string
+      release_tag:
+        description: Release tag that holds the asset; '' finds the release by asset name.
+        required: false
+        type: string
+        default: ''
+      expected_sha256:
+        description: SHA-256 the downloaded APK must have; '' skips the comparison.
+        required: false
+        type: string
+        default: ''
+      api_level:
+        description: Emulator API level.
+        required: false
+        type: string
+        default: '34'
+      arch:
+        description: Emulator ABI (x86_64 or x86).
+        required: false
+        type: string
+        default: x86_64
+      target:
+        description: Emulator system image target (default, google_apis, google_apis_playstore).
+        required: false
+        type: string
+        default: google_apis
+      settle_seconds:
+        description: Seconds to wait after launch before checking the app is still running.
+        required: false
+        type: number
+        default: 15
+    outputs:
+      package:
+        description: Application id read from the APK.
+        value: ${{ jobs.smoke.outputs.package }}
+      release_tag:
+        description: Release tag the APK was downloaded from.
+        value: ${{ jobs.smoke.outputs.release_tag }}
+  workflow_dispatch:
+    inputs:
+      target_repository:
+        description: owner/repository whose release holds the APK.
+        required: true
+        type: string
+      release_asset:
+        description: File name of the release asset to test.
+        required: true
+        type: string
+      release_tag:
+        description: Release tag that holds the asset; blank finds the release by asset name.
+        required: false
+        type: string
+        default: ''
+      expected_sha256:
+        description: SHA-256 the downloaded APK must have; blank skips the comparison.
+        required: false
+        type: string
+        default: ''
+      api_level:
+        required: false
+        type: string
+        default: '34'
+      arch:
+        required: false
+        type: string
+        default: x86_64
+      target:
+        required: false
+        type: string
+        default: google_apis
+      settle_seconds:
+        required: false
+        type: number
+        default: 15
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke test ${{ inputs.release_asset }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      package: ${{ steps.package.outputs.package }}
+      release_tag: ${{ steps.download.outputs.tag }}
+    env:
+      TARGET_REPOSITORY: ${{ inputs.target_repository }}
+      RELEASE_ASSET: ${{ inputs.release_asset }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+      SETTLE_SECONDS: ${{ inputs.settle_seconds }}
+    steps:
+      - name: Validate inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TARGET_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] \
+            || { echo "::error::target_repository must be owner/name" >&2; exit 1; }
+          [[ "$RELEASE_ASSET" =~ ^[A-Za-z0-9_.+-]+\.apk$ ]] \
+            || { echo "::error::release_asset must be a plain .apk file name" >&2; exit 1; }
+          [[ -z "$EXPECTED_SHA256" || "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]] \
+            || { echo "::error::expected_sha256 must be 64 lowercase hex digits" >&2; exit 1; }
+          [[ "$SETTLE_SECONDS" =~ ^[0-9]+$ ]] && (( SETTLE_SECONDS >= 1 && SETTLE_SECONDS <= 300 )) \
+            || { echo "::error::settle_seconds must be between 1 and 300" >&2; exit 1; }
+
+      - name: Download the published release APK
+        id: download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$RELEASE_TAG"
+          for attempt in 1 2 3 4 5 6; do
+            if [ -z "$RELEASE_TAG" ]; then
+              tag="$(gh api "repos/${TARGET_REPOSITORY}/releases?per_page=50" \
+                | jq -r --arg asset "$RELEASE_ASSET" '[.[] | select(any(.assets[]?; .name == $asset))][0].tag_name // empty')"
+            fi
+            [ -n "$tag" ] && break
+            echo "Release asset $RELEASE_ASSET is not listed yet (attempt $attempt)."
+            sleep 10
+          done
+          [ -n "$tag" ] || { echo "::error::No release of ${TARGET_REPOSITORY} lists asset $RELEASE_ASSET" >&2; exit 1; }
+          mkdir -p smoke
+          gh release download "$tag" --repo "$TARGET_REPOSITORY" --pattern "$RELEASE_ASSET" --dir smoke --clobber
+          apk="smoke/$RELEASE_ASSET"
+          test -s "$apk" || { echo "::error::Downloaded $RELEASE_ASSET is empty" >&2; exit 1; }
+          downloaded="$(sha256sum "$apk" | cut -d' ' -f1)"
+          if [ -n "$EXPECTED_SHA256" ] && [ "$downloaded" != "$EXPECTED_SHA256" ]; then
+            echo "::error::Published $RELEASE_ASSET ($downloaded) differs from the expected APK ($EXPECTED_SHA256)" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "SMOKE_APK=$PWD/$apk" >> "$GITHUB_ENV"
+          echo "Release $tag serves $RELEASE_ASSET (sha256 $downloaded)."
+
+      - name: Verify the published APK signature
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          build_tools="$(ls -d "$sdk"/build-tools/*/ | sort -V | tail -1)"
+          test -x "${build_tools}apksigner" || { echo "::error::apksigner not found under $sdk/build-tools" >&2; exit 1; }
+          "${build_tools}apksigner" verify --verbose --print-certs "$SMOKE_APK"
+          package="$("${build_tools}aapt2" dump packagename "$SMOKE_APK")"
+          test -n "$package" || { echo "::error::Could not read the package name from the APK" >&2; exit 1; }
+          echo "package=$package" >> "$GITHUB_OUTPUT"
+          echo "SMOKE_PACKAGE=$package" >> "$GITHUB_ENV"
+
+      - name: Enable KVM for the emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Write the launch script
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > smoke/launch.sh <<'SMOKE'
+          set -euo pipefail
+          adb install -r "$SMOKE_APK"
+          adb logcat -c
+          monkey_out="$(adb shell monkey -p "$SMOKE_PACKAGE" -c android.intent.category.LAUNCHER 1)"
+          echo "$monkey_out"
+          if grep -q "monkey aborted" <<<"$monkey_out"; then
+            echo "::error::$SMOKE_PACKAGE has no launchable activity" >&2
+            exit 1
+          fi
+          sleep "$SETTLE_SECONDS"
+          adb logcat -d > "$(dirname "$SMOKE_APK")/logcat.txt"
+          pid="$(adb shell pidof "$SMOKE_PACKAGE" | tr -d '\r' || true)"
+          if [ -z "$pid" ]; then
+            echo "::error::$SMOKE_PACKAGE is not running $SETTLE_SECONDS seconds after launch" >&2
+            tail -n 200 "$(dirname "$SMOKE_APK")/logcat.txt"
+            exit 1
+          fi
+          if adb logcat -d -b crash | grep -q "$SMOKE_PACKAGE"; then
+            echo "::error::$SMOKE_PACKAGE crashed after launch" >&2
+            adb logcat -d -b crash | tail -n 100
+            exit 1
+          fi
+          echo "$SMOKE_PACKAGE installed, launched and is still running (pid $pid)."
+          SMOKE
+
+      - name: Install and launch on an emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ inputs.api_level }}
+          arch: ${{ inputs.arch }}
+          target: ${{ inputs.target }}
+          disable-animations: true
+          script: bash smoke/launch.sh
+
+      - name: Upload emulator log
+        if: ${{ always() && hashFiles('smoke/logcat.txt') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-logcat-${{ github.run_id }}-${{ github.run_attempt }}
+          path: smoke/logcat.txt

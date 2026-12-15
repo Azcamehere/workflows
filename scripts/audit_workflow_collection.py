@@ -46,6 +46,8 @@ CONTROLLER = {
     # context (its token, its github-pages environment), reached from a caller admitted by exact
     # blob in sync_repository.REPOSITORY_REVIEWED_WORKFLOW_BLOBS (docs/PINNED_ASSETS_PAGES.md).
     ".github/workflows/pinned-asset-vendor.yml",
+    # Reusable APK smoke test called by release workflows (workflow_call), also runnable by hand.
+    ".github/workflows/android-apk-smoke-test.yml",
     ".github/workflows/pages-actions-deploy.yml",
 }
 OBSOLETE_RUNTIME = {

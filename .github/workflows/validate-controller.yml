@@ -262,6 +262,9 @@ jobs:
       - name: Regression-test scheduled routing isolation and write retries
         run: python scripts/test_schedule_isolation.py
 
+      - name: Regression-test the Android release smoke test
+        run: python scripts/test_android_release_smoke.py
+
       - name: Regression-test the Android mapping resolver
         run: python scripts/test_resolve_android_mapping.py
 
