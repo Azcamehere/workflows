@@ -76,6 +76,8 @@ SEMANTIC_WORKFLOWS: Final[dict[str, dict[str, object]]] = {
             "2d029665f7809ab5218d583d5ad5b98ce5d85b9cc064831ed07a58bd3894af49",
             # HereLiesAz/CleanUnderwear:.github/workflows/android-play-release.yml
             "e02a72a6cc15e9eee828c04ba812cca236b4326e471c55c67816e18d0940ecba",
+            # HereLiesAz/SmartFolders:.github/workflows/android-play-release.yml (manual dispatch only)
+            "1d1e6671ad020a4d4c0b7ef2c73d161414f626fa17539177d4c02e18baf51c30",
             # HereLiesAz/Graffux:.github/workflows/android-play-release.yml
             "fd7179563bcfcc2c558c9985f18bd15e15d1952fa910b846fe7713eae782408f",
             # HereLiesAz/LogKitty:.github/workflows/android-play-release.yml (R8 bundle incl. dynamic :feature:stats)
@@ -153,6 +155,8 @@ SEMANTIC_WORKFLOWS: Final[dict[str, dict[str, object]]] = {
             "4104c9193e797a14d126b161d4bca1da9e373c8033eb7293f5a5d0583744374f",
             # HereLiesAz/CleanUnderwear:.github/workflows/android-github-release.yml
             "8480e31ce0d826d69298f8fe2d1ba17d4c5860bd8384a80c1bd0ec625ba61e7c",
+            # HereLiesAz/SmartFolders:.github/workflows/android-github-release.yml
+            "e31ad06861f0a692bad1aaf298e903a49b296bdce51b64a1274e545304edaffd",
             # HereLiesAz/camera-unroll:.github/workflows/android-github-release.yml
             "b34709045b554c7da6641350bf3161e94e4a0aa66f1bedb27ee084c24947a104",
             # HereLiesAz/stencil-artist:.github/workflows/android-github-release.yml
@@ -939,8 +943,12 @@ PURPOSE_PROFILES: Final[dict[str, dict[str, object]]] = {
     "2d029665f7809ab5218d583d5ad5b98ce5d85b9cc064831ed07a58bd3894af49": {**ILLUMERA_STREMIO_AARS, "signing": "raw-jks", "java_version": "21", "google_services": "none", "package_name": "com.hereliesaz.illumera", "version_arg": "versionCode", "build_command": "./gradlew :app:testDebugUnitTest :app:lintRelease :app:bundlePlay --no-daemon --stacktrace", "aab_glob": "app/build/outputs/bundle/play/*.aab", "mapping_file": "app/build/outputs/mapping/play/mapping.txt", "publish_on_push": True, "publish_default": True, "persist_version": False, "tracks": PLAY_TRACKS, "release_app_name": "illumera"},
     "4104c9193e797a14d126b161d4bca1da9e373c8033eb7293f5a5d0583744374f": {**ILLUMERA_STREMIO_AARS, "signing": "raw-jks", "java_version": "21", "google_services": "none", "build_command": "./gradlew :app:assembleRelease --no-daemon --stacktrace -PversionCode=\"$ANDROID_VERSION_CODE\" -PversionName=\"$VERSION\"", "artifact_glob": "app/build/outputs/apk/release/*.apk", "mapping_file": "app/build/outputs/mapping/release/mapping.txt", "persist_version": False, "app_name": "illumera"},
     "e02a72a6cc15e9eee828c04ba812cca236b4326e471c55c67816e18d0940ecba": {"signing": "raw-jks", "java_version": "21", "google_services": "none", "inject_signing_args": True, "package_name": "com.hereliesaz.cleanunderwear", "build_command": "./gradlew :app:bundleRelease --no-daemon --stacktrace", "aab_glob": "app/build/outputs/bundle/release/*.aab", "mapping_file": "app/build/outputs/mapping/release/mapping.txt", "publish_on_push": True, "publish_default": True, "tracks": PLAY_TRACKS, "release_app_name": "CleanUnderwear"},
+    # SmartFolders: R8 mapping is produced by :app:bundleRelease; Play publishes only on manual dispatch.
+    "1d1e6671ad020a4d4c0b7ef2c73d161414f626fa17539177d4c02e18baf51c30": {"signing": "raw-jks", "java_version": "21", "google_services": "none", "inject_signing_args": True, "package_name": "com.hereliesaz.smartfolders", "build_command": "./gradlew :app:bundleRelease --no-daemon --stacktrace", "aab_glob": "app/build/outputs/bundle/release/*.aab", "mapping_file": "app/build/outputs/mapping/release/mapping.txt", "publish_on_push": False, "publish_default": True, "tracks": PLAY_TRACKS, "release_app_name": "Smart Folders"},
     # CleanUnderwear has no Firebase or ARCore consumers; only the signing key is needed.
     "8480e31ce0d826d69298f8fe2d1ba17d4c5860bd8384a80c1bd0ec625ba61e7c": {"signing": "raw-jks", "java_version": "21", "google_services": "none", "inject_signing_args": True, "build_command": "./gradlew :app:assembleRelease --no-daemon --stacktrace", "artifact_glob": "app/build/outputs/apk/release/*.apk", "mapping_file": "app/build/outputs/mapping/release/mapping.txt", "persist_version": False, "app_name": "CleanUnderwear"},
+    # SmartFolders: single :app module, no flavors; version.properties is the version source.
+    "e31ad06861f0a692bad1aaf298e903a49b296bdce51b64a1274e545304edaffd": {"signing": "raw-jks", "java_version": "21", "google_services": "none", "inject_signing_args": True, "build_command": "./gradlew :app:assembleRelease --no-daemon --stacktrace", "artifact_glob": "app/build/outputs/apk/release/*.apk", "mapping_file": "app/build/outputs/mapping/release/mapping.txt", "persist_version": False, "app_name": "Smart Folders"},
     # camera-unroll (Compose Multiplatform; :composeApp reads -PversionCode / -PversionCodeOverride / -PversionName).
     "b34709045b554c7da6641350bf3161e94e4a0aa66f1bedb27ee084c24947a104": {"signing": "raw-jks", "java_version": "17", "google_services": "none", "inject_signing_args": True, "build_command": "./gradlew :composeApp:assembleRelease --no-daemon --stacktrace -PversionName=\"$VERSION\"", "artifact_glob": "composeApp/build/outputs/apk/release/*.apk", "mapping_file": "composeApp/build/outputs/mapping/release/mapping.txt", "persist_version": False, "app_name": "Camera Unroll"},
     # stencil-artist (Compose Multiplatform; the application is :androidApp, which reads
