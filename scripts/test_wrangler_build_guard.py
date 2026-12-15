@@ -68,3 +68,23 @@ for name, contents in accepted.items():
         assert result.returncode == 0, (name, content, result.stdout, result.stderr)
 
 print("wrangler build guard ok")
+
+# Both target checkouts must use a repository-scoped read token. The app's key
+# must not be exposed to target code, nor the checkout token persisted on disk.
+from ruamel.yaml import YAML
+
+workflow = YAML(typ="safe").load(text)
+for job in ("test", "deploy"):
+    steps = workflow["jobs"][job]["steps"]
+    mint = next(step for step in steps if step.get("id") == "target-token")
+    checkout = next(step for step in steps if step.get("name") == "Check out target")
+    assert steps.index(mint) < steps.index(checkout)
+    assert mint["with"]["owner"] == "${{ inputs.target_repository_owner }}"
+    assert mint["with"]["repositories"] == "${{ inputs.target_repository_name }}"
+    assert mint["with"]["permission-contents"] == "read"
+    assert checkout["with"]["token"] == "${{ steps.target-token.outputs.token }}"
+    assert checkout["with"]["ref"] == "${{ inputs.target_sha }}"
+    assert checkout["with"]["persist-credentials"] is False
+    for step in steps[steps.index(checkout) + 1:]:
+        assert "steps.target-token.outputs.token" not in str(step)
+print("worker checkout token isolation ok")
