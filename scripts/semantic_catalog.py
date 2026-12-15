@@ -288,6 +288,8 @@ SEMANTIC_WORKFLOWS: Final[dict[str, dict[str, object]]] = {
         "canonical_hash": "2150463fc5eba564d0d1a6069b40aef1f36333d8a30d0f2cd0ec8938000a802b",
         "generalized": True,
         "source_hashes": {
+            # Infinite Prompts: exact reviewed desktop-release trigger; the central executor builds all four architectures.
+            "68f16ede7baf6728a658467baaf49a6b21c696ed26c6e5b17eacd377252b7f2e",
             # HereLiesAz/Burning-iBridge:.github/workflows/desktop-release.yml — Kotlin/Compose Linux + macOS.
             "fd6bc817807cbaf9fab75f5967941c6e54b27d6418cd6743c456b1a1074e6953",
             # HereLiesAz/sir-match-a-lot:.github/workflows/desktop-release.yml — Compose Desktop installers.
@@ -961,6 +963,60 @@ PURPOSE_PROFILES: Final[dict[str, dict[str, object]]] = {
     "e8662ef790000809bc906ffab8f356009ea661d8cc6db99a64b94d7f0af2a533": {"signing": "pem-chain", "chain_secret": "KEYSTORE_CHAIN", "java_version": "21", "google_services": "none", "inject_signing_args": True, "build_command": "./gradlew :androidApp:assembleRelease --no-daemon --stacktrace", "artifact_glob": "androidApp/build/outputs/apk/release/*.apk", "mapping_file": "androidApp/build/outputs/mapping/release/mapping.txt", "persist_version": False, "app_name": "Lamplight"},
     "56aed18f0f8622ba8e2a36d4c9dfb07fb172e5eb87771aa2210cfc38f1ebe18a": {"signing": "pem-chain", "java_version": "21", "google_services": "none", "inject_signing_args": True, "package_name": "com.hereliesaz.reup", "build_command": "./gradlew :app:bundleRelease --no-daemon --stacktrace", "aab_glob": "app/build/outputs/bundle/release/*.aab", "mapping_file": "app/build/outputs/mapping/release/mapping.txt", "publish_on_push": True, "publish_default": True, "tracks": PLAY_TRACKS, "release_app_name": "ReUp"},
     "57b8630e4ef406195f2679abd1ce8165213ddddb1f068ccd47692c090b20d6d6": {"signing": "pem-chain", "chain_secret": "KEYSTORE_CHAIN", "java_version": "21", "google_services": "none", "inject_signing_args": True, "build_command": "./gradlew :app:assembleRelease --no-daemon --stacktrace", "artifact_glob": "app/build/outputs/apk/release/*.apk", "mapping_file": "app/build/outputs/mapping/release/mapping.txt", "persist_version": False, "app_name": "ReUp"},
+    # Reviewed Infinite Prompts desktop trigger: standalone desktop project shares the Android Gradle wrapper.
+    "68f16ede7baf6728a658467baaf49a6b21c696ed26c6e5b17eacd377252b7f2e": {
+      "serialize": True,
+      "version_contract": True,
+      "prepare_command": "test -n \"${VERSION:-}\" || { echo \"::error::canonical version missing\" >&2; exit 1; }\nbase=\"$VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH\"\necho \"version=$VERSION\" >> \"$GITHUB_OUTPUT\"\necho \"tag=v$base\" >> \"$GITHUB_OUTPUT\"",
+      "matrix": {
+        "include": [
+          {
+            "os": "ubuntu-latest",
+            "java_version": "21",
+            "gradle": True,
+            "artifact_name": "infinite-prompts-desktop-linux-amd64",
+            "prepare": "sudo apt-get update && sudo apt-get install -y fakeroot",
+            "build": "chmod +x android/gradlew && ./android/gradlew -p desktop test packageDeb -PversionNameOverride=\"$RELEASE_VERSION\" --no-daemon --stacktrace && mkdir -p dist && for f in desktop/build/compose/binaries/main/deb/*.deb; do test -f \"$f\" && cp \"$f\" \"dist/InfinitePrompts-$RELEASE_VERSION-linux-amd64.deb\" || exit 1; done",
+            "artifact_path": "dist/*"
+          },
+          {
+            "os": "macos-latest",
+            "java_version": "21",
+            "gradle": True,
+            "artifact_name": "infinite-prompts-desktop-macos-arm64",
+            "prepare": "",
+            "build": "chmod +x android/gradlew && ./android/gradlew -p desktop test packageDmg -PversionNameOverride=\"$RELEASE_VERSION\" --no-daemon --stacktrace && mkdir -p dist && for f in desktop/build/compose/binaries/main/dmg/*.dmg; do test -f \"$f\" && cp \"$f\" \"dist/InfinitePrompts-$RELEASE_VERSION-macos-arm64.dmg\" || exit 1; done",
+            "artifact_path": "dist/*"
+          },
+          {
+            "os": "macos-15-intel",
+            "java_version": "21",
+            "gradle": True,
+            "artifact_name": "infinite-prompts-desktop-macos-x86_64",
+            "prepare": "",
+            "build": "chmod +x android/gradlew && ./android/gradlew -p desktop test packageDmg -PversionNameOverride=\"$RELEASE_VERSION\" --no-daemon --stacktrace && mkdir -p dist && for f in desktop/build/compose/binaries/main/dmg/*.dmg; do test -f \"$f\" && cp \"$f\" \"dist/InfinitePrompts-$RELEASE_VERSION-macos-x86_64.dmg\" || exit 1; done",
+            "artifact_path": "dist/*"
+          },
+          {
+            "os": "windows-latest",
+            "java_version": "21",
+            "gradle": True,
+            "shell": "pwsh",
+            "artifact_name": "infinite-prompts-desktop-windows-x64",
+            "build": "./android/gradlew.bat -p desktop test packageMsi \"-PversionNameOverride=$env:RELEASE_VERSION\" --no-daemon --stacktrace; if ($LASTEXITCODE) { exit $LASTEXITCODE }; New-Item -ItemType Directory -Force dist | Out-Null; $files = @(Get-ChildItem desktop/build/compose/binaries/main/msi/*.msi); if ($files.Count -ne 1) { throw \"Expected one MSI\" }; Copy-Item $files[0].FullName \"dist/InfinitePrompts-$env:RELEASE_VERSION-windows-x64.msi\"",
+            "artifact_path": "dist/*"
+          }
+        ]
+      },
+      "allow_partial": False,
+      "release_when": "always",
+      "tag_mode": "prepare-output",
+      "force_tag": False,
+      "prerelease": True,
+      "release_name_prefix": "Infinite Prompts",
+      "title_template": "Infinite Prompts $VERSION",
+      "body_template": "Infinite Prompts desktop installers from commit $BUILD_SHA. Unsigned Windows, Linux and Intel/Apple Silicon macOS packages."
+    },
     # HereLiesAz/Burning-iBridge Compose Desktop: native Linux + macOS releases on main merges.
     "fd6bc817807cbaf9fab75f5967941c6e54b27d6418cd6743c456b1a1074e6953": {
       "serialize": True,

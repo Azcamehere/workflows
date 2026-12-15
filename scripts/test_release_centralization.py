@@ -980,3 +980,22 @@ with _stmp.TemporaryDirectory() as _sdir:
     assert _status_run(2) == (0, 3, ['5', '10']), _status_run(2)
     assert _status_run(3) == (1, 3, ['5', '10']), _status_run(3)
 print("Conveyance central release profile and resolve step ok")
+
+# An exact reviewed desktop trigger uses the existing multi-platform release executor;
+# no new workflow or extra version allocator is necessary.
+import hashlib as _iphash
+from semantic_catalog import reviewed_override_for_source as _ipoverride, purpose_profile_for_source as _ipprofile
+_ip_source = Path("docs/reviewed-sources/infinite-prompts-desktop-release.yml").read_bytes()
+_ip_digest = _iphash.sha256(_ip_source).hexdigest()
+assert _ip_digest == "68f16ede7baf6728a658467baaf49a6b21c696ed26c6e5b17eacd377252b7f2e"
+assert _ipoverride(_ip_digest) == ".github/workflows/multi-platform-app-release.yml"
+_ip_profile = _ipprofile(_ip_digest)
+assert _ip_profile["version_contract"] is True
+assert _ip_profile["allow_partial"] is False
+assert _ip_profile["release_name_prefix"] == "Infinite Prompts"
+assert set(row["os"] for row in _ip_profile["matrix"]["include"]) == {"ubuntu-latest", "macos-latest", "macos-15-intel", "windows-latest"}
+for _ip_row in _ip_profile["matrix"]["include"]:
+    assert "-p desktop test package" in _ip_row["build"]
+    assert "-PversionNameOverride=" in _ip_row["build"]
+    assert _ip_row["artifact_path"] == "dist/*"
+print("Infinite Prompts reviewed desktop release contract ok")
