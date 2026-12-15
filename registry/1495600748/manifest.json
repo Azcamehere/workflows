@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-15T03:39:34+00:00",
+  "last_sync_at": "2026-12-15T09:58:49+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/rifling",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-ci.yml": {
       "ci": true,
@@ -16,9 +16,9 @@
       "reason": "declares CI with the ci-report action; CI runs in the target repository",
       "registry_source": "registry/1495600748/android-ci-3798bddf.source.yml",
       "required_secrets": [],
-      "source_sha256": "2befd5174385bdbf29ad1fe4af614febb71e2a81eff7f55f0343e81624a11968",
+      "source_sha256": "56477cd916c8dbbc547034de2fc8aab3ac1c6ca1d87346e2e17dac212071ec40",
       "status": "local",
-      "updated_at": "2026-12-15T03:39:32+00:00"
+      "updated_at": "2026-12-15T09:58:47+00:00"
     },
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1495600748/android-github-release-57374b22.source.yml",
       "source_sha256": "28da03bee80979b975e8dd8f5d9d278de59957a9b31e665638038b1bd48f426d",
       "status": "active",
-      "updated_at": "2026-12-15T03:39:33+00:00"
+      "updated_at": "2026-12-15T09:58:49+00:00"
     }
   }
 }
