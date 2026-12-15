@@ -1,0 +1,23 @@
+# Built and published by HereLiesAz/workflows (.github/workflows/multi-platform-app-release.yml):
+# Windows (.msi), macOS (.dmg arm64 and x86_64), and Linux (.deb) installers attached to the
+# same patch GitHub Release as Android GitHub Release.
+# This file is the trigger contract; the central sync replaces it with a tracker.
+name: Desktop Release
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "desktop/**"
+      - "shared/**"
+      - "extension/**"
+      - "app/**"
+      - "creativity/**"
+      - "vendor/**"
+      - "version.properties"
+  workflow_dispatch:
+jobs:
+  hand-off:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Desktop Release runs centrally in HereLiesAz/workflows."
