@@ -787,15 +787,24 @@ def main() -> int:
     else:
         changed_files = _changed_files(gh, repository, event_name, event)
         if event_name == "push":
-            sync_request = _request_sync_if_setup_changed(
-                central_gh,
-                repository,
-                str(manifest_repo.get("default_branch") or "main"),
-                event,
-                changed_files,
-            )
-            if sync_request:
-                dispatches.append(sync_request)
+            try:
+                sync_request = _request_sync_if_setup_changed(
+                    central_gh,
+                    repository,
+                    str(manifest_repo.get("default_branch") or "main"),
+                    event,
+                    changed_files,
+                )
+                if sync_request:
+                    dispatches.append(sync_request)
+            except ApiError as exc:
+                # An ambiguous write must not be retried, nor block independent
+                # workflows in this delivery. Keep the aggregate result failed.
+                dispatches.append({
+                    "status": "failed",
+                    "source_workflow": ".github/workflows/sync-repository.yml",
+                    "error": str(exc),
+                })
         for source_path, entry in sorted(workflows.items()):
             if not isinstance(entry, dict) or entry.get("status") != "active":
                 continue
@@ -803,25 +812,34 @@ def main() -> int:
             effective_event = _event_trigger(source_doc, event_name, event, changed_files)
             if not effective_event:
                 continue
-            if not request.get("vars") and _source_uses_repository_vars(source_text):
-                request["vars"] = _repository_vars(gh, repository)
-            dispatches.append(
-                _dispatch_entry(
-                    central_gh,
-                    request,
-                    repository,
-                    repository_id,
-                    source_path,
-                    entry,
-                    effective_event,
-                    binding_gh=gh,
+            try:
+                if not request.get("vars") and _source_uses_repository_vars(source_text):
+                    request["vars"] = _repository_vars(gh, repository)
+                dispatches.append(
+                    _dispatch_entry(
+                        central_gh,
+                        request,
+                        repository,
+                        repository_id,
+                        source_path,
+                        entry,
+                        effective_event,
+                        binding_gh=gh,
+                    )
                 )
-            )
+            except ApiError as exc:
+                dispatches.append({
+                    "status": "failed",
+                    "source_workflow": source_path,
+                    "error": str(exc),
+                })
+
+    failed = any(item.get("status") == "failed" for item in dispatches)
 
     print(
         json.dumps(
             {
-                "status": "routed",
+                "status": "failed" if failed else "routed",
                 "repository": repository,
                 "event_name": event_name,
                 "dispatch_count": sum(1 for item in dispatches if item.get("status") == "dispatched"),
@@ -831,7 +849,7 @@ def main() -> int:
             sort_keys=True,
         )
     )
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

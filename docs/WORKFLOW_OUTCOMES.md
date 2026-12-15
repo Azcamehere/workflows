@@ -23,3 +23,5 @@ GitHub may have no logs for an attempt, or the archive may exceed the Worker imp
 Rollout requires Worker deployment, webhook subscriptions, original-repository App contents/write and checks/write permissions, and repository synchronization. Verify local success/failure, central success/failure/cancellation, repeated delivery, exact attempt archives, original-repository-only access and absence of additional reporting Actions runs.
 
 Repository registration isolates per-target lookup, OIDC, webhook and manifest-stamp failures. Each failed target remains a failed aggregate result; independent later targets still run. Dry-run does not acquire a registration OIDC token or call the registration endpoint.
+
+An API failure during multi-workflow event routing is recorded against the affected dispatch. Independent eligible workflows still dispatch, and the aggregate gateway result fails. Ambiguous POST failures are not automatically replayed; inspect the original run before any manual retry. Registry and workflow-binding validation remain mandatory.
