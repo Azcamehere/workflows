@@ -30,6 +30,8 @@ CONTROLLER = {
     ".github/workflows/kaggle-session-diagnostics.yml",
     # Manually dispatched with an explicit target_repository; not bound to a manifest entry.
     ".github/workflows/research-corpus-acquisition.yml",
+    # Manually dispatched with an explicit target_repository; audits and reports, never binds.
+    ".github/workflows/workflow-hygiene-audit.yml",
     ".github/workflows/remote-run-result.yml",
     # Dispatched by the Worker's /web-deploy route, not bound to a manifest entry.
     ".github/workflows/web-deploy.yml",

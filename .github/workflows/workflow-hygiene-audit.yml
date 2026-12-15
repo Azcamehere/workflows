@@ -1,0 +1,129 @@
+# workflow-policy: generalized-v1
+# workflow-purpose: Audit a repository's workflows for legacy, disabled, deleted and functionally duplicate workflows, and report the findings.
+# required-secret: GH_TOKEN | Central GitHub token used to read the target repository's workflow list and files.
+
+name: Workflow Hygiene Audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_repository:
+        description: owner/repository to audit
+        required: true
+        type: string
+      target_repository_id:
+        description: immutable numeric id of target_repository, checked before any checkout
+        required: true
+        type: string
+      target_sha:
+        description: immutable source revision to audit
+        required: true
+        type: string
+      fail_on:
+        description: "none = report only; integrity = fail on dangling references and orphaned snapshots; any = fail on every finding"
+        required: false
+        type: choice
+        options: [none, integrity, any]
+        default: none
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workflow-hygiene-audit-${{ inputs.target_repository_id }}
+  cancel-in-progress: true
+
+env:
+  TARGET_REPOSITORY: ${{ inputs.target_repository }}
+  TARGET_REPOSITORY_ID: ${{ inputs.target_repository_id }}
+
+jobs:
+  policy_secret_preflight:
+    runs-on: ubuntu-latest
+    env:
+      REQUIRED_GH_TOKEN: ${{ secrets.GH_TOKEN }}
+    steps:
+      - name: Validate required secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${REQUIRED_GH_TOKEN:-}" || {
+            echo "::error::Missing required secret GH_TOKEN — Central GitHub token used to read the target repository's workflow list and files."
+            exit 1
+          }
+
+  validate_target:
+    needs: policy_secret_preflight
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate immutable target identity
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo_json="$(gh api "repos/${TARGET_REPOSITORY}")"
+          [[ "$(jq -r '.id' <<<"$repo_json")" == "$TARGET_REPOSITORY_ID" ]] || { echo "::error::Repository ID mismatch" >&2; exit 1; }
+          [[ "$(jq -r '.owner.id' <<<"$repo_json")" == "103241502" ]] || { echo "::error::Repository is not owned by HereLiesAz" >&2; exit 1; }
+
+  audit:
+    needs: validate_target
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the controller
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out the target repository (read only; its files are parsed, never run)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ inputs.target_repository }}
+          ref: ${{ inputs.target_sha }}
+          token: ${{ secrets.GH_TOKEN }}
+          path: target
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install YAML parser
+        run: python -m pip install --disable-pip-version-check 'ruamel.yaml==0.18.15'
+
+      - name: Read the target's live workflow states
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/${TARGET_REPOSITORY}/actions/workflows?per_page=100" --paginate --jq '.workflows[]' | jq -s '{workflows: .}' > workflows.json
+
+      - name: Audit
+        id: audit
+        env:
+          FAIL_ON: ${{ inputs.fail_on }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          python scripts/audit_workflow_hygiene.py \
+            --repository "$TARGET_REPOSITORY" \
+            --repository-id "$TARGET_REPOSITORY_ID" \
+            --target-dir target \
+            --workflows-json workflows.json \
+            --json-out workflow-hygiene.json \
+            --md-out workflow-hygiene.md \
+            --fail-on "${FAIL_ON:-none}"
+          rc=$?
+          cat workflow-hygiene.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+      - name: Upload report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: workflow-hygiene-${{ inputs.target_repository_id }}
+          path: |
+            workflow-hygiene.json
+            workflow-hygiene.md
+          retention-days: 14

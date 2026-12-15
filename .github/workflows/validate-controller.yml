@@ -71,6 +71,14 @@ jobs:
       - name: Audit the complete workflow collection
         run: python scripts/audit_workflow_collection.py
 
+      - name: Audit workflow hygiene (fail on dangling references and orphaned snapshots)
+        run: |
+          python scripts/audit_workflow_hygiene.py --central --fail-on integrity --md-out workflow-hygiene.md
+          cat workflow-hygiene.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Test workflow hygiene audit
+        run: python scripts/test_audit_workflow_hygiene.py
+
       - name: Enforce generalized workflow policy
         run: python scripts/test_workflow_policy.py
 

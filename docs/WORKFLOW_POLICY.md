@@ -97,3 +97,27 @@ resolved version is four-part. Non-four-part profiles retain their existing rele
 A target workflow may contain artifact-building logic that is genuinely target-specific, but it must
 not duplicate central tag/grouping/version policy merely for convenience. See
 [`RELEASE_VERSIONING.md`](RELEASE_VERSIONING.md).
+
+
+## Workflow hygiene audit
+
+`workflow-hygiene-audit.yml` (manual, read-only) takes a target repository and reports four kinds of finding.
+`scripts/audit_workflow_hygiene.py` does the work and also runs in `validate-controller.yml`.
+
+~~~
+Category   Examples
+---------  ----------------------------------------------------------------------------------------
+legacy     retired entries; stale `local` entries; dispatching central proxies; legacy file names
+disabled   `blocked`/`disabled` entries; GitHub `disabled_*` states; stale `disabled_workflows` lines
+deleted    `obsolete` entries; GitHub `deleted` state; snapshots nothing references; dangling sources
+duplicate  one central workflow bound twice; identical sources; same trigger and same steps; same purpose
+~~~
+
+Run it by hand with the target's immutable id and sha. `fail_on` is `none` (report), `integrity`
+(fail only on dangling `active` sources and unreferenced snapshots) or `any`.
+
+CI gates on **integrity** findings in the central registry only, so a deleted workflow can never leave
+a dangling reference or an orphaned snapshot behind. The other categories are advisory by design:
+retired entries are deliberate markers, and a `local` entry may be waiting on a real blocker.
+
+A snapshot counts as referenced when any manifest entry, in any repository, names it.
