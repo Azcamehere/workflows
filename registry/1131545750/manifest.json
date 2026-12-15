@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T10:12:35+00:00",
+  "last_sync_at": "2026-12-15T05:11:10+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/BarBacker",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1131545750/build-mobile-7d48179b.source.yml",
       "source_sha256": "93169a501af2de968db99226a3d444a79427f8c6f3b23de9fa2dc298cbe680c3",
       "status": "local",
-      "updated_at": "2026-12-14T10:12:33+00:00"
+      "updated_at": "2026-12-15T05:11:08+00:00"
     },
     ".github/workflows/clear-cache.yml": {
       "binding": "curated",
@@ -58,7 +58,7 @@
       "registry_source": "registry/1131545750/deduplicate-52695fe8.source.yml",
       "source_sha256": "e2be72b367d464a1857ac8455698e6335f0e53cdaa931e3611d1d9ce3d669072",
       "status": "local",
-      "updated_at": "2026-12-14T10:12:34+00:00"
+      "updated_at": "2026-12-15T05:11:08+00:00"
     },
     ".github/workflows/deploy.yml": {
       "binding": "repository",
@@ -79,7 +79,7 @@
       "registry_source": "registry/1131545750/enrich-bars-c24c8dd7.source.yml",
       "source_sha256": "5a02ca221b5039fad74f2c0e9fe7b4394b149af0e6c23608f5cc3c9a70bcd0e1",
       "status": "local",
-      "updated_at": "2026-12-14T10:12:34+00:00"
+      "updated_at": "2026-12-15T05:11:09+00:00"
     },
     ".github/workflows/jules-branch-handler.yml": {
       "binding": "repository",
@@ -117,7 +117,7 @@
       "registry_source": "registry/1131545750/nag-094d3713.source.yml",
       "source_sha256": "5dbba5948ff9250dfa3a0668ab5aef07035fb858a9b94eef92aadc1cad535bf7",
       "status": "local",
-      "updated_at": "2026-12-14T10:12:35+00:00"
+      "updated_at": "2026-12-15T05:11:09+00:00"
     },
     ".github/workflows/rules-tests.yml": {
       "binding": "curated",
