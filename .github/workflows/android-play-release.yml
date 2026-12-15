@@ -606,9 +606,9 @@ jobs:
                 }
                 expected_package="$(jq -r '.package_name // empty' <<<"$PROFILE_JSON")"
                 test -n "$expected_package" || { echo "::error::require_google_services needs package_name in its release profile" >&2; exit 1; }
-                jq -e --arg package "$expected_package" '.client | any(.[]; .client_info.android_client_info.package_name == $package)' \
+                jq -e --arg package "$expected_package" '.client | any(.[]; .client_info.android_client_info.package_name == $package and (.client_info.mobilesdk_app_id | type == "string" and length > 0))' \
                   <<<"$GOOGLE_SERVICES" >/dev/null || {
-                  echo "::error::GOOGLE_SERVICES is not valid Firebase JSON for $expected_package" >&2
+                  echo "::error::GOOGLE_SERVICES must contain a Firebase client with a nonempty Google App ID for $expected_package" >&2
                   exit 1
                 }
               fi
