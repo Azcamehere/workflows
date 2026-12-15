@@ -269,12 +269,11 @@
     },
     ".github/workflows/security-review.yml": {
       "binding": "curated",
-      "central_workflow": ".github/workflows/opencode-security-review.yml",
-      "centralized": true,
       "name": "Security Review",
+      "reason": "Retired: OpenCode security review workflows are permanently removed. Never re-registered; remove restored target files.",
       "registry_source": "registry/1031039591/security-review-b21b9f89.source.yml",
       "source_sha256": "55f030125ce375812f93a4a36b512a7be7d7ddab055ee120c7f1148f9ad8273d",
-      "status": "active",
+      "status": "retired",
       "updated_at": "2026-12-15T00:59:20+00:00"
     },
     ".github/workflows/sign-azp.yml": {
