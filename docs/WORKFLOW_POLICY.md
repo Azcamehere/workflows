@@ -97,3 +97,79 @@ resolved version is four-part. Non-four-part profiles retain their existing rele
 A target workflow may contain artifact-building logic that is genuinely target-specific, but it must
 not duplicate central tag/grouping/version policy merely for convenience. See
 [`RELEASE_VERSIONING.md`](RELEASE_VERSIONING.md).
+
+
+## Workflow hygiene audit
+
+`workflow-hygiene-audit.yml` (manual, read-only) takes a target repository and reports four kinds of finding.
+`scripts/audit_workflow_hygiene.py` does the work and also runs in `validate-controller.yml`.
+
+~~~
+Category   Examples
+---------  ----------------------------------------------------------------------------------------
+legacy     retired entries; stale `local` entries; dispatching central proxies; legacy file names
+disabled   `blocked`/`disabled` entries; GitHub `disabled_*` states; stale `disabled_workflows` lines
+deleted    `obsolete` entries; GitHub `deleted` state; snapshots nothing references; dangling sources
+duplicate  one central workflow bound twice; identical sources; same trigger and same steps; same purpose
+~~~
+
+Run it by hand with the target's immutable id and sha. `fail_on` is `none` (report), `integrity`
+(fail only on dangling `active` sources and unreferenced snapshots) or `any`.
+
+CI gates on **integrity** findings in the central registry only, so a deleted workflow can never leave
+a dangling reference or an orphaned snapshot behind. The other categories are advisory by design:
+retired entries are deliberate markers, and a `local` entry may be waiting on a real blocker.
+
+A snapshot counts as referenced when any manifest entry, in any repository, names it.
+
+### What "functionally duplicate" means
+
+A workflow's **functions** are what it does, not when it runs or how it is set up: the actions it
+calls and the substantive commands its scripts run (`gh release`, `gradle:bundleRelease`, `npm publish`,
+`keytool`, …). Setup plumbing (checkout, toolchains, caches, artifact hand-off), shell builtins and text
+munging are ignored, as are heredoc bodies and multi-line strings. Each local workflow's function set is
+compared with every centralised workflow's:
+
+~~~
+Local vs central                         Finding                                   What to do
+---------------------------------------  ----------------------------------------  -----------------------------------------------
+local ⊆ central (uses all or only part)  functionally duplicates <central>         delete the local one; request the central one
+local ⊋ central (central ≥ 3 functions)  does everything <central> does, plus      add the extras to <central> (generalised,
+                                         N extras                                  behind a profile), then delete the local one
+~~~
+
+Covered beats extends: if a central workflow already performs everything the local one does, the local
+one is a duplicate even if it uses only a fraction of it. Ties go to the tightest central fit; for
+extends, to the central workflow with the most functions. A central workflow under three functions is never
+an extends target, because it would match almost anything. Target CI (`ci: true`) and trackers are never
+compared. Local entries in the registry are compared through their stored snapshots.
+
+A third kind covers **partial** duplication: some functions match but neither workflow contains the
+other. It needs at least `min_shared` shared functions making up `min_ratio` of the smaller workflow, and
+it is also checked between two local workflows of one repository and between two central workflows
+(`--central`). Partial findings are `info`: they ask for a decision, not an automatic merge.
+
+### Filtering
+
+Overlap analysis is noisy by nature, so it is filtered in layers. `policy/workflow-hygiene.json` holds
+the defaults, and CLI flags override them.
+
+~~~
+Layer                  Mechanism
+---------------------  --------------------------------------------------------------------------------
+what counts            only known tools and local scripts are functions (`extra_tools` adds more);
+                       `ignored_functions` (globs, e.g. "curl", "gh api") never count
+automatic              a function present in more than `max_prevalence` (25%) of the workflows is
+                       infrastructure and is ignored for partial overlap
+thresholds             `min_shared` (3), `min_ratio` (0.5), `min_central_size` (3, extends only)
+reviewed decisions     `accepted`: {workflow, central?, reason}; the reason is mandatory. Suppressed
+                       findings are counted in the report, never silently lost
+ignored                `ignored_workflows`: globs against `path` or `owner/repo:path`
+output                 --category, --kind, --min-severity, --only-repository, --only-path, --limit;
+                       results are ranked by severity, then score
+~~~
+
+Integrity findings (dangling `active` sources, unreferenced snapshots) bypass every filter, and a
+malformed policy file is an error rather than a silent fallback to defaults.
+
+This is a structural heuristic, so these findings are advisory: read the extras before merging them.

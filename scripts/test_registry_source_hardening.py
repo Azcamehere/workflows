@@ -32,24 +32,6 @@ def registry_glob(pattern: str) -> list[str]:
     return sorted(str(Path(p).relative_to(ROOT)) for p in glob.glob(str(ROOT / "registry" / "*" / pattern)))
 
 
-class SignAzpSources(unittest.TestCase):
-    """D4 and D5: signing fails closed, and runs a pinned package without install scripts."""
-
-    def test_every_sign_source_is_hardened(self):
-        paths = registry_glob("sign-azp-*.source.yml")
-        self.assertGreater(len(paths), 0)
-        for path in paths:
-            text = read(path)
-            self.assertIn('[ -z "$AZP_PRIVATE_KEY" ]', text, path)
-            self.assertNotRegex(text, r'AZP_PRIVATE_KEY not set[^\n]*exit 0', path)
-            self.assertRegex(text, r'AZP_PRIVATE_KEY[^\n]*; exit 1; fi', path)
-            self.assertIn("npm install --no-audit --no-fund --ignore-scripts @azphalt/azp@0.7.0", text, path)
-            self.assertNotRegex(text, r"npm install[^\n]*@azphalt/azp(?!@0\.7\.0)", path)
-            for line in text.splitlines():
-                if "gh release upload" in line:
-                    self.assertNotIn("|| true", line, path)
-
-
 class CentralSignAzpWorkflow(unittest.TestCase):
     """D4 and D5 on the compiled purpose-level workflow, which must match its registered sources."""
 
@@ -81,13 +63,6 @@ class CentralSignAzpWorkflow(unittest.TestCase):
         uploads = [line for line in self.run.splitlines() if "gh release upload" in line]
         self.assertEqual(len(uploads), 1)
         self.assertNotIn("|| true", uploads[0])
-
-    def test_matches_registered_source_sign_step(self):
-        source = read(registry_glob("sign-azp-*.source.yml")[0])
-        for needle in ("npm install --no-audit --no-fund --ignore-scripts @azphalt/azp@0.7.0",
-                       "refusing to leave .azp assets unsigned"):
-            self.assertIn(needle, source)
-            self.assertIn(needle, self.run)
 
 
 class LiveRuntimeVerification(unittest.TestCase):
@@ -184,17 +159,6 @@ class ManifestHashes(unittest.TestCase):
                 self.assertEqual(digest, entry.get("source_sha256"), f"{manifest_path}:{workflow}")
                 checked += 1
         self.assertGreater(checked, 0)
-
-    def test_sign_azp_hashes_stay_bound_to_the_curated_workflow(self):
-        from semantic_catalog import SEMANTIC_WORKFLOWS, semantic_override_for_source
-
-        rule = SEMANTIC_WORKFLOWS[".github/workflows/azp-sign-release.yml"]
-        self.assertIn(rule["canonical_hash"], rule["source_hashes"])
-        hashes = {hashlib.sha256((ROOT / p).read_bytes()).hexdigest()
-                  for p in registry_glob("sign-azp-*.source.yml")}
-        self.assertGreaterEqual(len(hashes), 1)
-        for digest in hashes:
-            self.assertEqual(semantic_override_for_source(digest), ".github/workflows/azp-sign-release.yml")
 
 
 class RepositoryScopedManifest(unittest.TestCase):

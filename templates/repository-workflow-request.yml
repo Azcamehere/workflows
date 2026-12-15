@@ -17,6 +17,7 @@
 #   jules-glee                Keyless PR Glee audit
 #   context-backup            repository context backup
 #   clear-cache               cache cleanup
+#   workflow-hygiene-audit    report legacy, disabled, deleted and duplicate workflows (read-only)
 #   research-corpus-acquisition manually run a bounded, repository-provided data-acquisition script; uploads derived data only
 #
 # ANDROID
