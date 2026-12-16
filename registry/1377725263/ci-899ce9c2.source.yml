@@ -1,0 +1,43 @@
+name: Android and shared CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK
+        uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3 # v4.0.3 (v4.0.4 unresolved in Actions)
+        with:
+          packages: 'platform-tools platforms;android-37'
+      - name: Verify PWA packaging logic (no web compilation)
+        run: python3 scripts/test_prepare_pwa.py
+      - name: Verify Android and shared desktop development target
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease :shared:desktopTest
+      - name: Verify optional Play adapter
+        if: vars.ENABLE_PLAY_UPDATES == 'true'
+        run: ./gradlew --no-daemon :app:assembleRelease -PenablePlayUpdates=true
+      - name: Verify optional PWA
+        if: vars.ENABLE_PWA == 'true'
+        run: |
+          ./gradlew --no-daemon :shared:wasmJsBrowserDistribution -PenablePwa=true
+          python3 scripts/prepare-pwa.py
+      - if: always()
+        uses: HereLiesAz/workflows/.github/actions/ci-report@main
+        with:
+          summary: ${{ job.status }}
