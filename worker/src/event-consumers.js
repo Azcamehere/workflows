@@ -1616,6 +1616,12 @@ export const EVENT_CONSUMERS = {
     "repository": "HereLiesAz/android-app-template",
     "events": [
       "push"
+    ],
+    "ci": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "name": "Android and shared CI"
+      }
     ]
   },
   "1377725589": {
