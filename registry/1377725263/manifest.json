@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T08:09:49+00:00",
+  "last_sync_at": "2026-12-16T09:36:56+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/android-app-template",
@@ -8,6 +8,17 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
-  "workflows": {}
+  "worker_url_configured": false,
+  "workflows": {
+    ".github/workflows/ci.yml": {
+      "ci": true,
+      "name": "Android and shared CI",
+      "reason": "declares CI with the ci-report action; CI runs in the target repository",
+      "registry_source": "registry/1377725263/ci-899ce9c2.source.yml",
+      "required_secrets": [],
+      "source_sha256": "2d4b400e89b39ccfa7f39df0d8d12c4a35987e41ba73243dc87fedbf82099ad8",
+      "status": "local",
+      "updated_at": "2026-12-16T09:36:55+00:00"
+    }
+  }
 }
