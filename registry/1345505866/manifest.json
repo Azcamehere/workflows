@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-14T06:47:59+00:00",
+  "last_sync_at": "2026-12-16T01:15:11+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/illumera",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1345505866/android-github-release-57374b22.source.yml",
       "source_sha256": "4104c9193e797a14d126b161d4bca1da9e373c8033eb7293f5a5d0583744374f",
       "status": "active",
-      "updated_at": "2026-12-14T06:47:55+00:00"
+      "updated_at": "2026-12-16T01:15:07+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1345505866/android-play-release-900abeb1.source.yml",
       "source_sha256": "2d029665f7809ab5218d583d5ad5b98ce5d85b9cc064831ed07a58bd3894af49",
       "status": "active",
-      "updated_at": "2026-12-14T06:47:56+00:00"
+      "updated_at": "2026-12-16T01:15:08+00:00"
     },
     ".github/workflows/desktop-release.yml": {
       "binding": "curated",
@@ -38,7 +38,7 @@
       "registry_source": "registry/1345505866/desktop-release-1e558e6c.source.yml",
       "source_sha256": "7d870343f471c1c3f1a3d2e0a6712af45c74b500a3b0b32f6069ac3493eb09c0",
       "status": "active",
-      "updated_at": "2026-12-14T06:47:57+00:00"
+      "updated_at": "2026-12-16T01:15:09+00:00"
     },
     ".github/workflows/originals-deploy.yml": {
       "binding": "curated",
@@ -48,7 +48,7 @@
       "registry_source": "registry/1345505866/originals-deploy-1fd29c49.source.yml",
       "source_sha256": "e4fc4ab5c4a78c41bcf9b2fc94e1d7692fc8c475a08d935d608d7c30443d23f6",
       "status": "active",
-      "updated_at": "2026-12-14T06:47:58+00:00"
+      "updated_at": "2026-12-16T01:15:10+00:00"
     },
     ".github/workflows/web-deploy.yml": {
       "binding": "curated",
@@ -58,7 +58,7 @@
       "registry_source": "registry/1345505866/web-deploy-0208aaef.source.yml",
       "source_sha256": "a90a3f56cdc247d4df2f4a53a7f68a18123e71759f2b88d0e5fa0bb97df18034",
       "status": "active",
-      "updated_at": "2026-12-14T06:47:59+00:00"
+      "updated_at": "2026-12-16T01:15:10+00:00"
     }
   }
 }
