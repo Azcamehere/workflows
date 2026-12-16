@@ -1811,5 +1811,12 @@ export const EVENT_CONSUMERS = {
         "name": "Android CI"
       }
     ]
+  },
+  "1498167110": {
+    "repository": "HereLiesAz/SmartFolders",
+    "events": [
+      "push",
+      "workflow_dispatch"
+    ]
   }
 };
