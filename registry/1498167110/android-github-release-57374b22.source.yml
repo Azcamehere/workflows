@@ -1,0 +1,19 @@
+# Smart Folders: built, signed and published by HereLiesAz/workflows
+# (.github/workflows/android-github-release.yml): a GitHub Release with the signed APK.
+# This file is the trigger contract; the central sync replaces it with a tracker.
+name: Android GitHub Release
+permissions: {}
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+  workflow_dispatch:
+jobs:
+  hand-off:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Smart Folders Android GitHub Release runs centrally in HereLiesAz/workflows."
