@@ -1,0 +1,34 @@
+{
+  "last_sync_at": "2026-12-16T01:13:46+00:00",
+  "repository": {
+    "default_branch": "main",
+    "full_name": "HereLiesAz/SmartFolders",
+    "id": 1498167110,
+    "owner_id": 103241502,
+    "owner_login": "HereLiesAz"
+  },
+  "schema": 2,
+  "worker_url_configured": false,
+  "workflows": {
+    ".github/workflows/android-github-release.yml": {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-github-release.yml",
+      "centralized": true,
+      "name": "Android GitHub Release",
+      "registry_source": "registry/1498167110/android-github-release-57374b22.source.yml",
+      "source_sha256": "e31ad06861f0a692bad1aaf298e903a49b296bdce51b64a1274e545304edaffd",
+      "status": "active",
+      "updated_at": "2026-12-16T01:13:43+00:00"
+    },
+    ".github/workflows/android-play-release.yml": {
+      "binding": "curated",
+      "central_workflow": ".github/workflows/android-play-release.yml",
+      "centralized": true,
+      "name": "Android Play Release",
+      "registry_source": "registry/1498167110/android-play-release-900abeb1.source.yml",
+      "source_sha256": "1d1e6671ad020a4d4c0b7ef2c73d161414f626fa17539177d4c02e18baf51c30",
+      "status": "active",
+      "updated_at": "2026-12-16T01:13:45+00:00"
+    }
+  }
+}
