@@ -1,0 +1,13 @@
+# Smart Folders: built, signed and published by HereLiesAz/workflows
+# (.github/workflows/android-play-release.yml): Google Play on the shared tracks.
+# Manual only: Play needs the app created and its first bundle uploaded by hand.
+# This file is the trigger contract; the central sync replaces it with a tracker.
+name: Android Play Release
+permissions: {}
+on:
+  workflow_dispatch:
+jobs:
+  hand-off:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Smart Folders Android Play Release runs centrally in HereLiesAz/workflows."
