@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": false,
+  "worker_url_configured": true,
   "workflows": {
     ".github/workflows/android-ci.yml": {
       "blockers": [
@@ -95,7 +95,7 @@
       "blockers": [
         "job 'validate-pr' step 6 uses actions/github-script with runner-repository context"
       ],
-      "name": "\ud83d\udcd0 Enforce Contribution Guidelines",
+      "name": "📐 Enforce Contribution Guidelines",
       "registry_source": "registry/1308046744/pr-contribution-guidelines-review-fc3ba3ac.source.yml",
       "source_sha256": "099c06ba8a518f5a2603d56df44fb52e5652743a1318bb636df5abec8fab1761",
       "status": "local",
