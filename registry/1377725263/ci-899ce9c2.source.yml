@@ -9,7 +9,7 @@ permissions:
   id-token: write
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -27,6 +27,8 @@ jobs:
           packages: 'platform-tools platforms;android-37'
       - name: Verify PWA packaging logic (no web compilation)
         run: python3 scripts/test_prepare_pwa.py
+      - name: Verify template rename script
+        run: python3 scripts/test_rename.py
       - name: Verify Android and shared desktop development target
         run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease :shared:desktopTest
       - name: Verify optional Play adapter
