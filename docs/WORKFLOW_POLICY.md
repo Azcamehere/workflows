@@ -149,6 +149,35 @@ other. It needs at least `min_shared` shared functions making up `min_ratio` of 
 it is also checked between two local workflows of one repository and between two central workflows
 (`--central`). Partial findings are `info`: they ask for a decision, not an automatic merge.
 
+### The same sort of output
+
+Commands compare *how* workflows are written. A second comparison looks at *what they produce*, so a
+release action, `gh release create` and a raw `curl` to the Releases API all count as the same sort of
+output. `scripts/workflow_effects.py` maps every spelling to one canonical, hierarchical **effect**
+(`release.publish`, `build.apk.release`, `deploy.pages`, `publish.npm`, …) and coarsens effects to
+**output kinds** (`build.apk`, `release.publish`, `deploy.pages`). It is a similarity, not an equality:
+two workflows need not do exactly the same thing.
+
+~~~
+Setting (policy thresholds)  Default  Meaning
+---------------------------  -------  ----------------------------------------------------------------
+output_depth                 2        how coarse a "sort of output" is: 2 = build.apk, 1 = build
+min_output_kinds             2        output kinds two workflows must share
+min_output_similarity        0.6      shared kinds / all kinds across both (Jaccard); >= 0.8 is a warning
+~~~
+
+Findings have kind `similar-output` and name what both produce, what only each side produces, and what
+to do. Exact command coverage (`covered`, `extends`) outranks it, and it subsumes a `partial` finding
+against the same central workflow. Output kinds present in many workflows are ignored by the same
+prevalence cut-off as functions.
+
+**Trace mode** (`--trace`, or `trace` in a policy) also *runs* each `run:` script against recording shims
+and compares what it actually invoked. That sees through loops, variables and wrapper functions the static
+parser cannot read. Scripts are only run inside a throwaway directory whose PATH holds shims for every
+network and deploy tool; a script is refused, and never run, if it names any absolute path other than
+`/dev/null`, nests a shell, uses `eval`/`exec`/`sudo`, re-points `PATH`, or fails `bash -n`. Refused
+scripts fall back to the static comparison.
+
 ### Filtering
 
 Overlap analysis is noisy by nature, so it is filtered in layers. `policy/workflow-hygiene.json` holds

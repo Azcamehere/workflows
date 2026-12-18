@@ -79,6 +79,9 @@ jobs:
       - name: Test workflow hygiene audit
         run: python scripts/test_audit_workflow_hygiene.py
 
+      - name: Test workflow effects and output similarity
+        run: python scripts/test_workflow_effects.py
+
       - name: Enforce generalized workflow policy
         run: python scripts/test_workflow_policy.py
 
