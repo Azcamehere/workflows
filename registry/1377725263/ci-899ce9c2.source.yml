@@ -24,7 +24,7 @@ jobs:
       - name: Install Android SDK
         uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3 # v4.0.3 (v4.0.4 unresolved in Actions)
         with:
-          packages: 'platform-tools platforms;android-37'
+          packages: 'platform-tools platforms;android-37.2'
       - name: Verify PWA packaging logic (no web compilation)
         run: python3 scripts/test_prepare_pwa.py
       - name: Verify template rename script
