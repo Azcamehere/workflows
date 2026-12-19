@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-15T05:16:29+00:00",
+  "last_sync_at": "2026-12-19T02:18:17+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/MCPserved",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/desktop.yml": {
       "binding": "curated",
@@ -18,7 +18,17 @@
       "registry_source": "registry/1305527054/desktop-6b2aeac3.source.yml",
       "source_sha256": "f085283d13372c3d20dfeb8e47b3fe2541f7c912f15c30547257aa22c11be7c2",
       "status": "active",
-      "updated_at": "2026-12-15T05:16:27+00:00"
+      "updated_at": "2026-12-19T02:18:13+00:00"
+    },
+    ".github/workflows/mcp-bundle-release.yml": {
+      "ci": true,
+      "name": "Release MCP bundle",
+      "reason": "declares CI with the ci-report action; CI runs in the target repository",
+      "registry_source": "registry/1305527054/mcp-bundle-release-0e8a8925.source.yml",
+      "required_secrets": [],
+      "source_sha256": "5dbe239724f97da05e9881b707eaa5a348d500d03a0ffda20ded3fd111d199b1",
+      "status": "local",
+      "updated_at": "2026-12-19T02:18:14+00:00"
     },
     ".github/workflows/merged-build.yml": {
       "binding": "repository",
@@ -29,7 +39,17 @@
       "registry_source": "registry/1305527054/merged-build-7328551a.source.yml",
       "source_sha256": "9be0cc4439f80e548b13d25c8a862b50755354bd87819a0f1df9e35d0c4fa4ec",
       "status": "active",
-      "updated_at": "2026-12-15T05:16:28+00:00"
+      "updated_at": "2026-12-19T02:18:15+00:00"
+    },
+    ".github/workflows/skill-bundle-release.yml": {
+      "ci": true,
+      "name": "Release skill bundle",
+      "reason": "declares CI with the ci-report action; CI runs in the target repository",
+      "registry_source": "registry/1305527054/skill-bundle-release-319d7534.source.yml",
+      "required_secrets": [],
+      "source_sha256": "5e0b4c32506835335acc365a2fcec1dfbcdbfd4361b148bd41366a47c549e3e9",
+      "status": "local",
+      "updated_at": "2026-12-19T02:18:16+00:00"
     },
     ".github/workflows/static.yml": {
       "blockers": [
@@ -40,7 +60,7 @@
       "registry_source": "registry/1305527054/static-876bb641.source.yml",
       "source_sha256": "2e9c595b26ab09aa98dd75dd794da1a0ed86d139d71a68f4662fddbecc2f5c7c",
       "status": "local",
-      "updated_at": "2026-12-15T05:16:29+00:00"
+      "updated_at": "2026-12-19T02:18:17+00:00"
     }
   }
 }
