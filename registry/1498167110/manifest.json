@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-16T01:13:46+00:00",
+  "last_sync_at": "2026-12-19T01:24:25+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/SmartFolders",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-github-release.yml": {
       "binding": "curated",
@@ -18,7 +18,7 @@
       "registry_source": "registry/1498167110/android-github-release-57374b22.source.yml",
       "source_sha256": "e31ad06861f0a692bad1aaf298e903a49b296bdce51b64a1274e545304edaffd",
       "status": "active",
-      "updated_at": "2026-12-16T01:13:43+00:00"
+      "updated_at": "2026-12-19T01:24:23+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -28,7 +28,17 @@
       "registry_source": "registry/1498167110/android-play-release-900abeb1.source.yml",
       "source_sha256": "1d1e6671ad020a4d4c0b7ef2c73d161414f626fa17539177d4c02e18baf51c30",
       "status": "active",
-      "updated_at": "2026-12-16T01:13:45+00:00"
+      "updated_at": "2026-12-19T01:24:24+00:00"
+    },
+    ".github/workflows/ci.yml": {
+      "ci": true,
+      "name": "CI",
+      "reason": "declares CI with the ci-report action; CI runs in the target repository",
+      "registry_source": "registry/1498167110/ci-899ce9c2.source.yml",
+      "required_secrets": [],
+      "source_sha256": "2d38761459158449f5bc9ce07e1598b8f26252218d84f19f5ee83072331c2887",
+      "status": "local",
+      "updated_at": "2026-12-19T01:24:24+00:00"
     }
   }
 }
