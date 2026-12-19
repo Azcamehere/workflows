@@ -1357,6 +1357,16 @@ export const EVENT_CONSUMERS = {
       "pull_request",
       "push",
       "workflow_dispatch"
+    ],
+    "ci": [
+      {
+        "path": ".github/workflows/mcp-bundle-release.yml",
+        "name": "Release MCP bundle"
+      },
+      {
+        "path": ".github/workflows/skill-bundle-release.yml",
+        "name": "Release skill bundle"
+      }
     ]
   },
   "1308046744": {
