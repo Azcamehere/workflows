@@ -27,8 +27,8 @@ permissions:
   id-token: write
 concurrency:
   group: android-ci-${{ github.event_name }}-${{ github.ref }}
-  # Superseded runs on a branch are cancelled; a run on main always completes.
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  # Nothing is cancelled: runs for the same event and ref queue and each completes.
+  cancel-in-progress: false
 jobs:
   build-test:
     runs-on: ubuntu-latest
@@ -98,8 +98,8 @@ jobs:
 
   emulator-test:
     # Instrumented tests on an x86_64 emulator (ubuntu runners have KVM; arm64 images are not available there).
-    # Pushes and pull requests use API 34; a manual run can ask for every supported API level.
     # Manual runs only (workflow_dispatch): the owner tests on a real phone, and this job added about 10 minutes to every push.
+    # A manual run uses API 34, or every supported API level when asked. The instrumented tests therefore do NOT run on pushes or pull requests.
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
