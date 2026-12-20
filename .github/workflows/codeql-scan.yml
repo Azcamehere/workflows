@@ -92,7 +92,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Obtain scoped secondary status token
-        if: ${{ github.repository == 'Azcamehere/workflows' }}
+        if: ${{ github.repository == 'Azcamehere/workflows-overflow' }}
         id: executor-token
         shell: bash
         run: |
@@ -179,7 +179,7 @@ jobs:
         with:
           repository: ${{ inputs.target_repository }}
           ref: ${{ inputs.target_sha }}
-          token: ${{ github.repository == 'Azcamehere/workflows' && github.token || secrets.GH_TOKEN }}
+          token: ${{ github.repository == 'Azcamehere/workflows-overflow' && github.token || secrets.GH_TOKEN }}
           persist-credentials: false
       - name: Detect CodeQL languages
         id: detect
@@ -235,7 +235,7 @@ jobs:
         with:
           repository: ${{ inputs.target_repository }}
           ref: ${{ inputs.target_sha }}
-          token: ${{ github.repository == 'Azcamehere/workflows' && github.token || secrets.GH_TOKEN }}
+          token: ${{ github.repository == 'Azcamehere/workflows-overflow' && github.token || secrets.GH_TOKEN }}
           persist-credentials: false
       - name: Set up Java
         if: ${{ matrix.language == 'java-kotlin' }}
@@ -301,7 +301,7 @@ jobs:
           upload: never
           output: ${{ runner.temp }}/codeql-sarif
       - name: Upload SARIF results to target repository
-        if: ${{ github.repository != 'Azcamehere/workflows' }}
+        if: ${{ github.repository != 'Azcamehere/workflows-overflow' }}
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           TARGET_REPOSITORY: ${{ inputs.target_repository }}
@@ -351,7 +351,7 @@ jobs:
             gh api --method POST "repos/${TARGET_REPOSITORY}/code-scanning/sarifs" --input - <<<"$payload"
           done
       - name: Archive secondary SARIF for isolated upload
-        if: ${{ github.repository == 'Azcamehere/workflows' }}
+        if: ${{ github.repository == 'Azcamehere/workflows-overflow' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: codeql-sarif-${{ matrix.language }}
@@ -359,7 +359,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
   secondary_sarif_upload:
-    if: ${{ github.repository == 'Azcamehere/workflows' }}
+    if: ${{ github.repository == 'Azcamehere/workflows-overflow' }}
     needs: analyze
     runs-on: ubuntu-latest
     permissions:
@@ -371,7 +371,7 @@ jobs:
           pattern: codeql-sarif-*
           path: ${{ runner.temp }}/codeql-sarif
       - name: Obtain scoped secondary sarif token
-        if: ${{ github.repository == 'Azcamehere/workflows' }}
+        if: ${{ github.repository == 'Azcamehere/workflows-overflow' }}
         id: executor-sarif
         shell: bash
         run: |
@@ -453,7 +453,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Obtain scoped secondary status token
-        if: ${{ github.repository == 'Azcamehere/workflows' }}
+        if: ${{ github.repository == 'Azcamehere/workflows-overflow' }}
         id: executor-token
         shell: bash
         run: |
