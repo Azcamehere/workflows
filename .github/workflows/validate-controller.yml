@@ -255,6 +255,9 @@ jobs:
       - name: Regression-test sync requests from workflow-setup pushes
         run: python scripts/test_sync_on_setup_change.py
 
+      - name: Regression-test refused blob writes name the missing token permission
+        run: python scripts/test_sync_blob_write_error.py
+
       - name: Regression-test manual dispatch matching
         run: python scripts/test_dispatch_manual.py
 

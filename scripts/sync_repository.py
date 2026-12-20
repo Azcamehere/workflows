@@ -969,11 +969,20 @@ def _commit_staged_target_files(
                 }
             )
             continue
-        blob = gh.json(
-            "POST",
-            f"/repos/{repository}/git/blobs",
-            {"content": content, "encoding": "utf-8"},
-        )
+        try:
+            blob = gh.json(
+                "POST",
+                f"/repos/{repository}/git/blobs",
+                {"content": content, "encoding": "utf-8"},
+            )
+        except core.ApiError as exc:
+            # GitHub answers 404 (not 403) to a write the token may not make on a repository
+            # it can still read, so say what to fix instead of surfacing a bare 404.
+            if " -> 404:" in str(exc) or " -> 403:" in str(exc):
+                raise RuntimeError(
+                    f"GH_TOKEN cannot write to {repository} (Contents: write is required on it): {exc}"
+                ) from exc
+            raise
         if not isinstance(blob, dict) or not blob.get("sha"):
             raise RuntimeError(f"Could not create blob for {repository}:{path}")
         tree_entries.append(
