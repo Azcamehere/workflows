@@ -9,7 +9,7 @@ import test, { beforeEach } from "node:test";
 register(
   "data:text/javascript," + encodeURIComponent(`
     export async function resolve(specifier, context, next) {
-      if (specifier === "cloudflare:workers") return { url: "data:text/javascript,export class WorkerEntrypoint {}", shortCircuit: true };
+      if (specifier === "cloudflare:workers") return { url: "data:text/javascript,export class WorkerEntrypoint {}; export class DurableObject {}", shortCircuit: true };
       return next(specifier, context);
     }`),
   import.meta.url,

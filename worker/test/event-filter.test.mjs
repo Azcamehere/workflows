@@ -119,3 +119,11 @@ test("a merge push resolved through compare is judged on its real paths", async 
   assert.equal(routingDropReason(1, "push", pushWithFiles(merge, ["README.md", ".github/workflows/x.yml"]), map), null);
   assert.equal(pushFilesKnown(pushWithFiles(merge, ["README.md"])), true);
 });
+
+test("prefilter does not drop nested paths on segment-local ignore or plus globs", () => {
+  const push = (ref, path) => ({ref,size:1,repository:{default_branch:"main"},
+    commits:[{added:[path],modified:[],removed:[]}],head_commit:{added:[path],modified:[],removed:[]}});
+  const map = {"1":{default_branch:"main",routing:{push:[{branches:["v1+"],"paths-ignore":["docs/*"]}]}}};
+  assert.equal(routingDropReason(1,"push",push("refs/heads/v11","docs/sub/file"),map),null);
+  assert.notEqual(routingDropReason(1,"push",push("refs/heads/v11","docs/file"),map),null);
+});

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generate the Worker's webhook event-consumer map from the central registry.
 
-The Cloudflare Worker forwards a repository webhook to gateway.yml only when some
-registered workflow could consume it. Every forwarded event costs one gateway run,
-and most webhook traffic (workflow_run, release, create, ...) has no consumer at all.
+The Worker accepts verified repository events only when some registered workflow
+could consume them, then routes current contracts directly to executors. Most
+webhook traffic (workflow_run, release, create, ...) has no consumer at all.
 
 The map is ``{repository_id: {"repository": full_name, "events": [webhook event names]}}``
 and mirrors how scripts/dispatch_request.py routes an event:
@@ -23,7 +23,8 @@ and mirrors how scripts/dispatch_request.py routes an event:
   (``_request_sync_if_setup_changed``), even when no active workflow uses push.
 
 The checked-in map remains the incremental sync index. --routing enriches the deployment copy
-from the exact registry checkout; the gateway remains authoritative for uncertain matches.
+with conservative filters; --direct adds validated authoritative dispatch contracts and immutable
+Git blob guards. The legacy gateway remains authoritative when a deployed contract is stale.
 
 Usage:
   python scripts/generate_event_consumers.py          # rewrite worker/src/event-consumers.js
@@ -33,6 +34,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -153,7 +155,62 @@ def repository_routing_rules(manifest: dict, read_source: Callable[[str], str]) 
     return rules
 
 
-def build_consumer_map(root: Path = ROOT, *, routing: bool = False) -> dict[str, dict]:
+def git_blob(path: Path) -> str:
+    """Git's immutable content identifier, used to detect deployment lag."""
+    data = path.read_bytes()
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+
+
+def repository_dispatch_contract(manifest: dict, read_source: Callable[[str], str], root: Path = ROOT) -> list[dict]:
+    """Compile the exact authoritative dispatch contracts from this validated checkout.
+
+    The deployed Worker never evaluates arbitrary YAML, accepts a destination from a
+    webhook, or reads credentials from source files. The existing Python dispatcher
+    supplies binding validation and the destination's declared input contract.
+    """
+    from dispatch_request import declared_dispatch_inputs, validate_central_workflow_binding
+    from semantic_catalog import purpose_profile_for_source, uses_purpose_profile, uses_target_repository_name
+
+    repository = str(manifest["repository"]["full_name"])
+    result = []
+    for path, entry in sorted((manifest.get("workflows") or {}).items()):
+        if not isinstance(entry, dict) or entry.get("status") != "active":
+            continue
+        central = entry["central_workflow"]
+        validate_central_workflow_binding(repository, entry["binding"], central)
+        source = read_source(entry["registry_source"])
+        doc = YAML(typ="safe").load(source) or {}
+        declared = declared_dispatch_inputs(central)
+        trigger = doc.get("on")
+        # Match dispatch_request._event_trigger exactly; omit unrelated input defaults
+        # and cron metadata from the deployment artifact.
+        if isinstance(trigger, dict):
+            trigger = {str(key): ({filter_key: spec[filter_key] for filter_key in
+                       ("types", "branches", "branches-ignore", "tags", "tags-ignore", "paths", "paths-ignore")
+                       if filter_key in spec} if isinstance(spec, dict) else (None if spec is None else False))
+                       for key, spec in trigger.items()}
+        result.append({
+            "path": path,
+            "name": str(entry.get("name") or path),
+            "source": entry["registry_source"],
+            "sha": entry["source_sha256"],
+            "binding": entry["binding"],
+            "central": central,
+            "on": trigger,
+            "source_blob": git_blob(root / entry["registry_source"]),
+            "central_blob": git_blob(root / central),
+            "vars": "vars." in source,
+            "inputs": sorted(declared),
+            "required": sorted(key for key, spec in declared.items()
+                               if isinstance(spec, dict) and spec.get("required") is True),
+            "repository_name": uses_target_repository_name(central),
+            "profile": (purpose_profile_for_source(entry["source_sha256"]) or {}
+                        if uses_purpose_profile(central) else None),
+        })
+    return result
+
+
+def build_consumer_map(root: Path = ROOT, *, routing: bool = False, direct: bool = False) -> dict[str, dict]:
     def read_local(registry_source: str) -> str:
         path = (root / registry_source).resolve()
         if root.resolve() not in path.parents or not path.is_file():
@@ -171,6 +228,15 @@ def build_consumer_map(root: Path = ROOT, *, routing: bool = False) -> dict[str,
         if routing:
             entry["routing"] = repository_routing_rules(manifest, read_local)
             entry["default_branch"] = (manifest.get("repository") or {}).get("default_branch") or "main"
+        if direct:
+            entry["dispatch"] = repository_dispatch_contract(manifest, read_local, root)
+            entry["contract_blobs"] = {path: git_blob(root / path) for path in (
+                "scripts/dispatch_request.py", "scripts/semantic_catalog.py",
+                "scripts/test_workflow_policy.py", "policy/workflow-policy.json",
+            )}
+            entry["owner_id"] = str(manifest["repository"].get("owner_id") or "")
+            entry["owner_login"] = str(manifest["repository"].get("owner_login") or "")
+            entry["default_branch"] = manifest["repository"].get("default_branch") or "main"
         consumers[repository_id] = entry
     return consumers
 
@@ -198,9 +264,10 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="fail when the committed module is stale")
     parser.add_argument("--list", action="store_true", help="print every forwarded (repository, event) pair")
     parser.add_argument("--routing", action="store_true", help="enrich the deployment copy with trigger filters")
+    parser.add_argument("--direct", action="store_true", help="compile validated destination dispatch contracts")
     args = parser.parse_args()
 
-    consumers = build_consumer_map(routing=args.routing)
+    consumers = build_consumer_map(routing=args.routing, direct=args.direct)
     rendered = render_module(consumers)
     module = ROOT / MODULE_PATH
 

@@ -1,4 +1,5 @@
 import { EVENT_CONSUMERS } from "./event-consumers.js";
+import { globMatch } from "./direct-dispatch.js";
 
 /**
  * Decide whether a verified repository webhook can start a gateway run.
@@ -55,7 +56,7 @@ export function pushDropReason(event) {
 // A conservative subset of Python fnmatch: only literals and '*' are evaluated here.
 // Anything more complex is unknown, and unknown never causes an event to be dropped.
 function matchPattern(value, pattern) {
-  if (typeof pattern !== "string" || /[?\[\]\\]/.test(pattern)) return null;
+  if (typeof pattern !== "string" || /[?+\[\]\\]/.test(pattern)) return null;
   const pieces = pattern.split("*");
   if (pieces.length === 1) return value === pattern;
   if (!value.startsWith(pieces[0]) || !value.endsWith(pieces.at(-1))) return false;
@@ -77,7 +78,11 @@ function orderedMayMatch(value, patterns = []) {
 }
 
 function definitelyIgnored(value, patterns = []) {
-  return patterns.some(pattern => pattern && matchPattern(value, pattern) === true);
+  // Ignore must be a definite match, not the conservative cross-segment star.
+  return patterns.some(pattern => {
+    try { return typeof pattern === "string" && !!pattern && globMatch(value, pattern); }
+    catch { return false; }
+  });
 }
 
 /**
@@ -172,7 +177,7 @@ export function routingDropReason(repositoryId, eventName, event, consumers = EV
   const entry = consumers[String(repositoryId)];
   if (!entry?.routing || !event || typeof event !== "object") return null;
   const rules = entry.routing[eventName] || [];
-  const files = eventName === "push" ? completePushFiles(event) : null;
+  const files = eventName === "push" && !String(event.ref || "").startsWith("refs/tags/") ? completePushFiles(event) : null;
   if (eventName === "push") {
     const defaultBranch = event.repository?.default_branch;
     if (!defaultBranch || typeof event.ref !== "string" ||

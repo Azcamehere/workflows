@@ -53,3 +53,21 @@ burn it.
 ## Error bodies
 
 GitHub API failures are written to the Worker log; callers see only `GitHub API failed (<status>)`.
+
+## Runnerless webhook routing
+
+The deployment generator validates each active binding using the same policy and declared-input
+contract as the Python dispatcher. A signed repository event is accepted only for its registered
+immutable owner and repository. The direct planner compares the live manifest and source, policy,
+and destination Git blob identities with the compiled catalog; a mismatch uses the existing
+authoritative gateway rather than stale permissions or input contracts. Fork PRs never enter
+central secret-bearing executors. The queue namespace is an internal Durable Object binding, not
+a public API. The signed-body digest and envelope are written together before acknowledging
+ingress. No webhook-supplied executor path is accepted.
+
+Dispatch intent is durable before any executor POST. Confirmed 404/429 refusals can be retried;
+an ambiguous response is quarantined instead of risking duplicate publication. Inspect Worker
+logs and the repository Durable Object's `failed:` keys (seven-day retention) before replaying
+an uncertain event. Failed outcome-binding writes retry independently. Normal direct routing never
+starts an Actions intermediary; manual, scheduled and stale-contract compatibility routes retain
+the legacy dispatcher.

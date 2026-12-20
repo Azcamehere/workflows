@@ -176,3 +176,29 @@ test("manual dispatches carry unseen inputs, so they are never duplicates of eac
   assert.deepEqual(result.cancelled, []);
   assert.ok(calls.every((c) => !c.startsWith("POST")), "nothing force-cancelled");
 });
+
+test("bound central identities distinguish two source workflows sharing a deployment executor and title", async () => {
+  const { boundCentralIdentity } = await import("../src/smart-cancel.js");
+  const workflow = { id: 100, workflow_id: 14, path: ".github/workflows/cloudflare-worker-deploy.yml",
+    display_title: "demo · Cloudflare Worker Deploy" };
+  const binding = { central_run_id: "100", repository_id: "42", repository: "HereLiesAz/demo",
+    central_workflow: workflow.path, workflow_path: ".github/workflows/connector.yml",
+    target_event_name: "push", target_ref: "main", cancellation_ref: "refs/heads/main", target_action: "", target_base_ref: "" };
+  const key = await boundCentralIdentity(central, workflow, registered, async () => binding);
+  assert.equal(key, '["42",14,".github/workflows/connector.yml","push","refs/heads/main","",""]');
+  assert.notEqual(key, await boundCentralIdentity(central, workflow, registered,
+    async () => ({...binding, workflow_path:".github/workflows/relay.yml"})));
+  assert.notEqual(key, await boundCentralIdentity(central, workflow, registered,
+    async () => ({...binding, cancellation_ref:"refs/heads/feature"})));
+  assert.equal(await boundCentralIdentity(central, workflow, registered, async () => null), null);
+});
+
+test("a full-ref binding prevents a same-named tag cancelling a branch", async () => {
+  const { boundCentralIdentity } = await import("../src/smart-cancel.js");
+  const workflow = { id: 100, workflow_id: 14, path: ".github/workflows/android-play-release.yml" };
+  const binding = { central_run_id: "100", repository_id: "42", repository: "HereLiesAz/demo",
+    central_workflow: workflow.path, workflow_path: workflow.path,
+    target_event_name: "push", target_ref: "release", cancellation_ref: "refs/heads/release" };
+  assert.notEqual(await boundCentralIdentity(central, workflow, registered, async()=>binding),
+    await boundCentralIdentity(central, workflow, registered, async()=>({...binding,cancellation_ref:"refs/tags/release"})));
+});

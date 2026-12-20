@@ -145,6 +145,10 @@ def record_central_binding(gh, response, repository, repository_id, source_path,
         "central_workflow": workflow_path(central_path),
         "target_sha": str(request.get("check_sha") or request.get("sha") or ""),
         "target_ref": str(request.get("ref_name") or request.get("ref") or ""),
+        "target_event_name": str(request.get("event_name") or ""),
+        "target_action": str((request.get("event") or {}).get("action") or ""),
+        "target_base_ref": str(request.get("base_ref") or ""),
+        "cancellation_ref": str(request.get("ref") or ""),
     }
     ledger_update(gh, binding_path(run_id), record)
     run = gh.json("GET", f"/repos/{CENTRAL_REPOSITORY}/actions/runs/{run_id}")

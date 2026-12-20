@@ -68,6 +68,30 @@ export function duplicateIdentity(repository, run, registered = []) {
   return action ? `${match.id}:${id}:${action}` : null;
 }
 
+/**
+ * For central executions, use the immutable origin binding, never a shared
+ * executor's decorative title. Multiple workflows of one repo can share the
+ * same executor and display name (e.g. connector/relay deployment).
+ */
+export async function boundCentralIdentity(repository, run, registered, readBinding) {
+  const path = String(run?.path || "").split("@", 1)[0];
+  if (INTERNAL.has(path) || path === ".github/workflows/web-deploy.yml") {
+    return duplicateIdentity(repository, { ...run, path }, registered);
+  }
+  if (path === ".github/workflows/gateway.yml" || path === ".github/workflows/remote-run-result.yml") return null;
+  if (!Number.isSafeInteger(Number(run?.id)) || Number(run.id) <= 0) return null;
+  const binding = await readBinding(String(run.id));
+  if (!binding || String(binding.central_run_id) !== String(run.id) || binding.central_workflow !== path ||
+      !registered.some(entry => String(entry.id) === String(binding.repository_id) &&
+        String(entry.repository).toLowerCase() === String(binding.repository).toLowerCase())) return null;
+  // A run's manual inputs, unique issue/release events, or unknown legacy event
+  // cannot be proven superseded by another run on the same ref.
+  if (!["push", "pull_request", "pull_request_target"].includes(binding.target_event_name) ||
+      !binding.cancellation_ref || !binding.workflow_path) return null;
+  return JSON.stringify([binding.repository_id, run.workflow_id, binding.workflow_path,
+    binding.target_event_name, binding.cancellation_ref, binding.target_action || "", binding.target_base_ref || ""]);
+}
+
 export function historicalAverageMs(runs) {
   const durations = [];
   for (const run of runs) {
@@ -84,9 +108,10 @@ export function historicalAverageMs(runs) {
 }
 
 /** api(path, method?, body?, allowEmpty?) is the verified GitHub App API. */
-export async function cancelOlderDuplicates(repository, current, api, registered, now = Date.now()) {
+export async function cancelOlderDuplicates(repository, current, api, registered, now = Date.now(),
+    identityFor = run => duplicateIdentity(repository, run, registered), refresh = false) {
   const currentId = Number(current?.id);
-  const identity = duplicateIdentity(repository, current, registered);
+  const identity = await identityFor(current);
   if (!identity || !Number.isSafeInteger(currentId) || currentId <= 0) {
     return { cancelled: [], skipped: "unidentified" };
   }
@@ -100,36 +125,67 @@ export async function cancelOlderDuplicates(repository, current, api, registered
   // 100 runs, so those two states are also asked for directly. Either lookup failing only
   // narrows what is seen.
   const seen = new Map(history.workflow_runs.map((run) => [Number(run.id), run]));
-  for (const status of ["queued", "in_progress"]) {
+  for (const status of ["queued", "in_progress", "pending", "waiting", "requested"]) {
     try {
-      const page = await api(`${runs}?status=${status}&per_page=100`);
-      for (const run of page?.workflow_runs || []) {
-        if (!seen.has(Number(run.id))) seen.set(Number(run.id), run);
+      for (let number = 1; number <= 10; number++) {
+        const page = await api(`${runs}?status=${status}&per_page=100${number === 1 ? "" : "&page=" + number}`);
+        for (const run of page?.workflow_runs || []) seen.set(Number(run.id), run);
+        if ((page?.workflow_runs || []).length < 100) break;
       }
     } catch {
       // The newest page alone still stands.
     }
   }
-  const older = [...seen.values()].filter((run) =>
-    Number.isSafeInteger(Number(run.id)) &&
-    Number(run.id) < currentId &&
-    duplicateIdentity(repository, run, registered) === identity
-  ).sort((a, b) => Number(b.id) - Number(a.id));
+  const older = [];
+  // Check all live candidates before reading successful history; once five valid
+  // samples are available, older successes cannot affect the mean.
+  const newest = [...seen.values()].sort((a, b) => Number(b.id) - Number(a.id));
+  const live = newest.filter(run => PENDING.has(run.status) || run.status === "in_progress");
+  const successful = newest.filter(run => run.status === "completed" && run.conclusion === "success");
+  let samples = 0;
+  for (const run of [...live, ...successful]) {
+    if (!Number.isSafeInteger(Number(run.id)) || Number(run.id) >= currentId ||
+        (!PENDING.has(run.status) && run.status !== "in_progress" &&
+         !(run.status === "completed" && run.conclusion === "success"))) continue;
+    try {
+      if (run.status === "completed" && samples >= 5) continue;
+      if (await identityFor(run) === identity) {
+        older.push(run);
+        if (run.status === "completed") {
+          const ms = Date.parse(run.updated_at || "") - Date.parse(run.run_started_at || "");
+          if (Number.isFinite(ms) && ms > 0 && ms <= 24 * 3600_000) samples++;
+        }
+      }
+    } catch {
+      // A missing or rate-limited individual binding cannot authorize cancellation,
+      // but should not prevent evaluating the other known candidates.
+    }
+  }
+  older.sort((a, b) => Number(b.id) - Number(a.id));
   const average = historicalAverageMs(older);
   const cancelled = [];
   const failures = [];
-  for (const run of older) {
-    let reason;
-    if (PENDING.has(run.status)) {
-      reason = "pending";
-    } else if (run.status === "in_progress" && average !== null && Number.isFinite(now)) {
+  const reasonFor = run => {
+    if (PENDING.has(run.status)) return "pending";
+    const instant = typeof now === "function" ? now() : now;
+    if (run.status === "in_progress" && average !== null && Number.isFinite(instant)) {
       const started = Date.parse(run.run_started_at || "");
-      const elapsed = now - started;
-      if (Number.isFinite(started) && elapsed >= 0 && elapsed * 2 < average) {
-        reason = "under-halfway";
-      }
+      const elapsed = instant - started;
+      if (Number.isFinite(started) && elapsed >= 0 && elapsed * 2 < average) return "under-halfway";
     }
+    return null;
+  };
+  for (const run of older) {
+    let reason = reasonFor(run);
     if (!reason) continue;
+    if (refresh) {
+      try {
+        const fresh = await api(`${base}/runs/${run.id}`);
+        if (Number(fresh?.id) !== Number(run.id)) continue;
+        reason = reasonFor(fresh);
+      } catch { continue; }
+      if (!reason) continue;
+    }
     try {
       // Do not try the slow /cancel path first, and never sleep before this call.
       await api(`${base}/runs/${run.id}/force-cancel`, "POST", undefined, true);

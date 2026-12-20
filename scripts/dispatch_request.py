@@ -673,7 +673,7 @@ def _dispatch_entry(
             try:
                 outcome_binding["central_run_id"] = record_central_binding(
                     binding_gh or central_gh, response, repository, repository_id,
-                    source_path, central_workflow, request,
+                    source_path, central_workflow, {**request, "event_name": effective_event_name},
                 )
             except Exception as exc:
                 print(f"::warning::Could not record workflow outcome binding: {type(exc).__name__}")

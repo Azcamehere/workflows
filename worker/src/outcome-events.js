@@ -420,6 +420,45 @@ async function readLedgerMain(api, id) {
   return record?.value;
 }
 
+/** Read an immutable central binding for the cancellation policy. */
+export async function readCentralBinding(runId, api) {
+  if (!positive(runId)) return null;
+  return readLedger(api, "outcomes/bindings/" + runId + ".json");
+}
+
+/** Record direct dispatch's API-returned run ID using the same immutable ledger as Python. */
+export async function recordDirectBinding(runId, binding, api, consumers, options) {
+  if (!positive(runId) || !positive(binding.repository_id) || !repoName(binding.repository) ||
+      !workflowPath(binding.workflow_path) || !workflowPath(binding.central_workflow)) {
+    throw Error("Invalid direct dispatch binding");
+  }
+  const record = { central_run_id: String(runId), ...binding };
+  const path = centralContent("outcomes/bindings/" + runId + ".json");
+  for (let retry = 0; retry < 6; retry++) {
+    const current = await readRecord(api, path, "ci-status");
+    if (current) {
+      if (Object.keys(current.value).length !== Object.keys(record).length ||
+          Object.entries(record).some(([key, value]) => current.value[key] !== value)) {
+        throw Error("Conflicting immutable workflow outcome binding");
+      }
+      break;
+    }
+    try {
+      await api(path, "PUT", { branch: "ci-status", message: "Record workflow outcome [skip ci]",
+        content: encodeBytes(new TextEncoder().encode(JSON.stringify(record) + "\n")) });
+      break;
+    } catch (error) {
+      if (!conflict(error) || retry === 5) throw error;
+    }
+  }
+  // Repair the completion race without starting an Actions runner.
+  const run = await api("/repos/" + CENTRAL + "/actions/runs/" + runId);
+  if (run?.status === "completed") {
+    await reportCentralAttempt(runId, String(run.run_attempt), api, consumers, options);
+  }
+  return run;
+}
+
 /** Recover a specific central attempt from GitHub, not a user-supplied target. */
 export async function reportCentralAttempt(runId, attempt, api, consumers, options) {
   if (!positive(runId) || !positive(attempt)) throw Error("Invalid workflow attempt identifiers");

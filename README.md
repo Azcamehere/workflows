@@ -14,10 +14,8 @@ GitHub repository webhook (HMAC signed)
         │
         ▼
 Cloudflare Worker · workflows.hereliesaz.workers.dev
-        │
-        ▼
-central gateway
-        │ matches the event against registered original on: rules
+        │ verified webhook → durable repository FIFO
+        │ exact original trigger matching and direct dispatch
         ▼
 shared/catalog workflow
         │
@@ -25,7 +23,9 @@ shared/catalog workflow
 target operation + commit status
 ```
 
-The central sync registers one repository webhook through the Worker. The Worker verifies GitHub's webhook signature and immutable repository ownership before dispatching the central gateway. It then forwards an event only when some **active** registered workflow of that repository is triggered by that event name and its deployed routing filters cannot rule out a match (default-branch pushes that may change workflow setup are retained for re-sync); every other event, e.g. `workflow_run`, `release`, `check_*`, or anything from an unregistered repository, is dropped with `202 {ok: true, ignored: true, reason}` and never costs a gateway run. That decision uses `worker/src/event-consumers.js`, generated from `registry/` by `scripts/generate_event_consumers.py` (see [Repository onboarding](docs/REPOSITORY_ONBOARDING.md#worker-event-filter)). The gateway validates registry bindings and routes only workflows whose original trigger, branch/action filters, and path filters match the delivered event. Shared workflows re-validate the target repository before privileged execution.
+The central sync registers one repository webhook through the Worker. The Worker verifies GitHub's webhook signature and immutable repository ownership before dispatching the central gateway. It then forwards an event only when some **active** registered workflow of that repository is triggered by that event name and its deployed routing filters cannot rule out a match (default-branch pushes that may change workflow setup are retained for re-sync); every other event, e.g. `workflow_run`, `release`, `check_*`, or anything from an unregistered repository, is dropped with `202 {ok: true, ignored: true, reason}` and never costs a gateway run. That decision uses `worker/src/event-consumers.js`, generated from `registry/` by `scripts/generate_event_consumers.py` (see [Repository onboarding](docs/REPOSITORY_ONBOARDING.md#worker-event-filter)). The Worker now compiles the authoritative registry bindings, original trigger filters, destination input schemas, and reviewed purpose profiles at deployment, then routes signed webhooks directly to the actual executor. It validates the live manifest and Git blob identities before using the compiled contract. Each accepted delivery is durably queued per repository (SQLite Durable Object); duplicate signed bodies are suppressed for 24 hours. A burst no longer creates an Actions gateway run per delivery, and no runner waits for the next runner. Different repositories route independently. If a deployment is behind the registry or executor contract, the existing authoritative gateway remains a compatibility path; later queued work waits outside Actions until that fallback run terminates. Human invocation and exact scheduled ticks retain their existing gateway entrypoints. Shared workflows re-validate the target repository before privileged execution.
+
+The queue persists dispatch intent before each non-idempotent GitHub POST and records the API-returned run ID in the existing outcome ledger. It retries confirmed throttling and missing-executor responses, and retries outcome bindings independently. A response lost after sending a POST cannot safely be replayed: failed or ambiguous intents are retained in the repository's Durable Object for seven days and identified in Worker logs, while later events continue. A persistently failing plan is likewise quarantined after five attempts. An existing run already queued under the previous gateway is not silently cancelled or replayed.
 
 The legacy OIDC `/dispatch` endpoint is retained only while old proxies are being removed; it is not the steady-state trigger transport.
 
@@ -53,13 +53,16 @@ The worker matches a registered repository's local runs by immutable workflow ID
 repository, event and head ref (head repository and branch): a run supersedes only an
 older run of the same workflow for the same event on the same branch, so concurrent pull
 requests and `main` never cancel each other. A run without a head branch or event is left
-alone. Centralized multi-tenant workflows instead require recognizable repository+action run
-names; a repository or registry sync is keyed by its run-name, which names its target, so syncs
+alone. Centralized multi-tenant workflows instead use their immutable outcome binding: target repository,
+original workflow path, event/action, full ref and base ref. Two source workflows sharing one
+executor and display title cannot cancel each other. A legacy binding lacking this evidence is
+left alone; running cancellation resumes after three valid successful durations for the identity.
+A repository or registry sync is keyed by its run-name, which names its target, so syncs
 of different repositories never cancel each other. This repository's own controller workflows
 collapse to their newest run, except a pull request's
 run, which supersedes only an older run for the same branch. Older duplicates are looked for in the newest
-100 runs and in every queued and in-progress run, so a busy workflow's older queued run is not
-missed. A title without a reliable origin is left alone. The central gateway
+100 runs and through paginated queued, pending, waiting, requested and in-progress listings.
+The Worker re-reads a candidate immediately before cancellation and reevaluates the halfway threshold. A title without a reliable origin is left alone. The central gateway
 envelopes carry distinct events and are excluded: cancelling one would silently
 drop its unmatched event. Self-managed and private repositories without a
 controller webhook remain outside this policy. On subsequent repository synchronization, the controller rewrites

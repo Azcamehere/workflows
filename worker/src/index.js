@@ -1,4 +1,4 @@
-import { WorkerEntrypoint } from "cloudflare:workers";
+import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
 import { applyReport, applyWebhookEvent, ciWorkflowForEvent, reportFromClaims, updateLedger } from "./ci-status.js";
 import { receiveCrashReport } from "./crash-report.js";
 import { claimOnce, releaseOnce } from "./once.js";
@@ -7,9 +7,11 @@ import { EVENT_CONSUMERS } from "./event-consumers.js";
 import { pushDropReason, pushFilesKnown, pushWithFiles, quietBranchDropReason, routingDropReason, webhookDropReason } from "./event-filter.js";
 import { createRemoteRunToken, markRemoteRunJtiUsed, markRemoteRunReported, recordRemoteRunStart, remoteRunJtiIsFresh, remoteRunSupersededBy, newRemoteRunJti, normalizeRemoteRunState, sanitizeStatusDescription, sweepExpiredRemoteRuns, verifyRemoteRunToken, REMOTE_RUN_EXPIRED_DESCRIPTION } from "./remote-run.js";
 import { receiveWebDeploy } from "./web-deploy.js";
-import { cancelOlderDuplicates } from "./smart-cancel.js";
+import { boundCentralIdentity, cancelOlderDuplicates, duplicateIdentity } from "./smart-cancel.js";
+import { GatewayQueue } from "./gateway-queue.js";
+import { planDirect, verifyDispatchGuard } from "./direct-dispatch.js";
 import { latestPublicRelease } from "./release-lookup.js";
-import { reportCompletedRun, reportCentralAttempt, retryPendingOutcomes, isOutcomeStorageEvent, outcomeBadge } from "./outcome-events.js";
+import { readCentralBinding, recordDirectBinding, reportCompletedRun, reportCentralAttempt, retryPendingOutcomes, isOutcomeStorageEvent, outcomeBadge } from "./outcome-events.js";
 
 const GITHUB_ISSUER = "https://token.actions.githubusercontent.com";
 const GITHUB_JWKS = "https://token.actions.githubusercontent.com/.well-known/jwks";
@@ -87,12 +89,51 @@ export class RepositoryTokens extends WorkerEntrypoint {
   }
 }
 
+/** Only the signed webhook handler holds this per-repository service binding. */
+export class RepositoryGatewayQueue extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    const api = (path, method, body) => githubApi(env, path, method, body);
+    this.queue = new GatewayQueue(ctx.storage, {
+      plan: async encoded => {
+        const compressed = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+        const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+        const request = JSON.parse(await new Response(stream).text());
+        const actions = await planDirect(request, api, EVENT_CONSUMERS);
+        if (actions !== null) return actions;
+        // During registry deployment lag, the old authoritative main dispatcher
+        // remains the compatibility path. Never use stale deployed bindings.
+        return [{ endpoint: `/repos/${CENTRAL_REPOSITORY}/actions/workflows/${GATEWAY_WORKFLOW}/dispatches`,
+          body: gatewayDispatchBody(request, encoded), binding: null, fallback: true }];
+      },
+      validate: action => verifyDispatchGuard(action, api),
+      dispatch: action => api(action.endpoint, "POST", action.body),
+      pollRun: runId => api(`/repos/${CENTRAL_REPOSITORY}/actions/runs/${runId}`),
+      bind: async (runId, binding) => {
+        const run = await recordDirectBinding(runId, binding, api, EVENT_CONSUMERS, outcomeOptions(env, ctx));
+        // The requested webhook can arrive before the binding. Evaluate again
+        // after recording it, without relying on another Actions lifecycle event.
+        if (run && run.status !== "completed") {
+          ctx.waitUntil((async () => {
+            try {
+              const central = await api(`/repos/${CENTRAL_REPOSITORY}`);
+              await applySmartCancellation(env, central, run);
+            } catch (error) { console.error("Direct run cancellation unavailable", error); }
+          })());
+        }
+      },
+    });
+  }
+  enqueue(encoded, digest) { return this.queue.enqueue(encoded, digest); }
+  alarm() { return this.queue.alarm(); }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (request.method === "GET" && url.pathname === "/health") {
-      return json({ ok: true, service: "HereLiesAz/workflows gateway", mode: "webhook-central" });
+      return json({ ok: true, service: "HereLiesAz/workflows gateway", mode: env.GATEWAY_QUEUE ? "runnerless-webhook-routing" : "webhook-central" });
     }
 
     try {
@@ -378,7 +419,7 @@ async function receiveRepositoryWebhook(request, env, ctx) {
   }
   // A claim for a delivery that then failed to dispatch is released, so a redelivery is not "duplicate".
   try {
-    return await routeWebhook(env, eventName, event, delivery, ctx);
+    return await routeWebhook(env, eventName, event, delivery, ctx, replayKey);
   } catch (error) {
     await releaseOnce(env.WEBHOOK_SEEN, claimKey);
     throw error;
@@ -406,7 +447,27 @@ async function mergePushDropReason(env, repository, event) {
   }
 }
 
-async function routeWebhook(env, eventName, event, delivery, ctx) {
+async function applySmartCancellation(env, repository, run) {
+  const registered = Object.entries(EVENT_CONSUMERS).map(([id, entry]) => ({ id, repository: entry.repository }));
+  const api = (path, method, body, allowEmpty) => githubApi(env, path, method, body, allowEmpty);
+  // Central shared executors must use their origin binding rather than a
+  // coincidentally identical title. For local work the existing ref key applies.
+  const resolver = String(repository.full_name).toLowerCase() === CENTRAL_REPOSITORY.toLowerCase()
+    ? candidate => {
+        // A recognized title may rule out a different repository, but it is
+        // never sufficient to authorize a shared-executor cancellation.
+        const left = duplicateIdentity(repository, run, registered)?.split(":")[0];
+        const right = duplicateIdentity(repository, candidate, registered)?.split(":")[0];
+        if (left && right && left !== right) return null;
+        return boundCentralIdentity(repository, candidate, registered, id => readCentralBinding(id, api));
+      }
+    : undefined;
+  const decision = await cancelOlderDuplicates(repository, run, api, registered, Date.now, resolver, true);
+  if (decision.cancelled?.length || decision.failures?.length) console.log("Workflow duplicate cancellation:", JSON.stringify(decision));
+  return decision;
+}
+
+async function routeWebhook(env, eventName, event, delivery, ctx, replayKey) {
 
   // Target-repository CI runs locally; its run/job lifecycle is recorded on the ci-status ledger.
   // Recording never decides routing: a workflow_run some central workflow consumes still flows on.
@@ -462,15 +523,7 @@ async function routeWebhook(env, eventName, event, delivery, ctx) {
       (Object.prototype.hasOwnProperty.call(EVENT_CONSUMERS, String(repository.id)) ||
        String(repository.full_name).toLowerCase() === CENTRAL_REPOSITORY.toLowerCase())) {
     try {
-      const registered = Object.entries(EVENT_CONSUMERS).map(([id, entry]) => ({ id, repository: entry.repository }));
-      const decision = await cancelOlderDuplicates(
-        repository, event.workflow_run,
-        (path, method, body, allowEmpty) => githubApi(env, path, method, body, allowEmpty),
-        registered,
-      );
-      if (decision.cancelled?.length || decision.failures?.length) {
-        console.log("Workflow duplicate cancellation:", JSON.stringify(decision));
-      }
+      await applySmartCancellation(env, repository, event.workflow_run);
     } catch (error) {
       console.error("Workflow duplicate cancellation unavailable; allowing existing runs to finish", error);
     }
@@ -529,7 +582,14 @@ async function routeWebhook(env, eventName, event, delivery, ctx) {
     webhook_delivery: delivery,
   };
 
-  await dispatchGateway(env, body);
+  if (env.GATEWAY_QUEUE) {
+    // Acknowledge only after the complete verified envelope is durably accepted.
+    const encoded = await gatewayEnvelope(body);
+    await env.GATEWAY_QUEUE.getByName(String(repository.id)).enqueue(encoded, replayKey);
+  } else {
+    // Backwards compatibility for environments not yet migrated to the binding.
+    await dispatchGateway(env, body);
+  }
   return json({
     ok: true,
     repository: body.repository,
@@ -891,25 +951,33 @@ async function receiveLegacyOidcDispatch(request, env) {
   }, 202);
 }
 
-async function dispatchGateway(env, body) {
-  const requestB64 = await gzipBase64Utf8(JSON.stringify(body));
-  if (requestB64.length > MAX_WORKFLOW_DISPATCH_INPUT_CHARS) {
+async function gatewayEnvelope(body) {
+  const encoded = await gzipBase64Utf8(JSON.stringify(body));
+  if (encoded.length > MAX_WORKFLOW_DISPATCH_INPUT_CHARS) {
     throw new HttpError(413, "Compressed dispatch payload is too large for workflow_dispatch");
   }
+  return encoded;
+}
 
+function gatewayDispatchBody(body, encoded) {
+  return {
+    ref: "main",
+    inputs: {
+      repository: body.repository,
+      repository_id: String(body.repository_id),
+      request_b64: encoded,
+      event_label: [body.event_name, body.event?.action].filter(Boolean).join("/").slice(0, 100),
+    },
+  };
+}
+
+async function dispatchGateway(env, body) {
+  const requestB64 = await gatewayEnvelope(body);
   const response = await githubApi(
     env,
     `/repos/${CENTRAL_REPOSITORY}/actions/workflows/${GATEWAY_WORKFLOW}/dispatches`,
     "POST",
-    {
-      ref: "main",
-      inputs: {
-        repository: body.repository,
-        repository_id: String(body.repository_id),
-        request_b64: requestB64,
-        event_label: [body.event_name, body.event?.action].filter(Boolean).join("/").slice(0, 100),
-      },
-    },
+    gatewayDispatchBody(body, requestB64),
     true,
   );
   return response;
@@ -1097,7 +1165,18 @@ async function githubApi(env, path, method = "GET", body = undefined, allowEmpty
     // GitHub's body can carry App-side detail; keep it in the Worker log, not in the response.
     // The status stays in the message: ci-status.js branches on "(404)", "(409)" and "(422)".
     console.error(`GitHub API ${method} ${path.split("?")[0]} failed (${response.status}): ${detail.slice(0, 2000)}`);
-    throw new HttpError(502, `GitHub API failed (${response.status})`);
+    const error = new HttpError(502, `GitHub API failed (${response.status})`);
+    // GitHub primary and secondary throttles can use either 403 or 429.
+    error.rateLimited = response.status === 429 || (response.status === 403 &&
+      (response.headers.get("retry-after") !== null || response.headers.get("x-ratelimit-remaining") === "0" ||
+       /rate limit|secondary rate/i.test(detail)));
+    if (error.rateLimited) {
+      const retry = Number(response.headers.get("retry-after") || 0) * 1000;
+      const reset = response.headers.get("x-ratelimit-remaining") === "0"
+        ? Number(response.headers.get("x-ratelimit-reset") || 0) * 1000 - Date.now() : 0;
+      error.retryAfterMs = Math.max(60000, Number.isFinite(retry) ? retry : 0, Number.isFinite(reset) ? reset : 0);
+    }
+    throw error;
   }
   if (response.status === 204 || allowEmpty) return null;
   return response.json();
