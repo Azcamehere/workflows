@@ -258,6 +258,10 @@ export const EVENT_CONSUMERS = {
         "name": "Build and Deploy"
       },
       {
+        "path": ".github/workflows/rust.yml",
+        "name": "Rust workspace"
+      },
+      {
         "path": ".github/workflows/termux-proot-watch.yml",
         "name": "Termux proot watch"
       }
