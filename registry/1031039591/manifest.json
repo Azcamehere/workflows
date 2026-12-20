@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-20T09:36:30+00:00",
+  "last_sync_at": "2026-12-20T11:30:48+00:00",
   "repository": {
     "default_branch": "main",
     "full_name": "HereLiesAz/aive",
@@ -8,7 +8,7 @@
     "owner_login": "HereLiesAz"
   },
   "schema": 2,
-  "worker_url_configured": true,
+  "worker_url_configured": false,
   "workflows": {
     ".github/workflows/android-ci.yml": {
       "ci": true,
@@ -16,9 +16,9 @@
       "reason": "declares CI with the ci-report action; CI runs in the target repository",
       "registry_source": "registry/1031039591/android-ci-3798bddf.source.yml",
       "required_secrets": [],
-      "source_sha256": "fc0f8f53d146cf8a5f6ab5a811d3862ddc61c01c92b8aabb37d8b0729194a656",
+      "source_sha256": "3349ee55e2645e92b191ba4ef0c42b5609f5773a7159358c30108b2e0644adf0",
       "status": "local",
-      "updated_at": "2026-12-20T09:36:21+00:00"
+      "updated_at": "2026-12-20T11:29:15+00:00"
     },
     ".github/workflows/android-play-release.yml": {
       "binding": "curated",
@@ -28,7 +28,7 @@
       "registry_source": "registry/1031039591/android-play-release-900abeb1.source.yml",
       "source_sha256": "241b4583d7885007973042f4012d5599162d3846fda0fe5daf018446ab496e76",
       "status": "active",
-      "updated_at": "2026-12-20T09:36:22+00:00"
+      "updated_at": "2026-12-20T11:29:16+00:00"
     },
     ".github/workflows/bitcos-engine.yml": {
       "ci": true,
@@ -38,7 +38,7 @@
       "required_secrets": [],
       "source_sha256": "c3597edade9b82d15bb2a5b93191bfb0d46b95dc4494cd3ffdb7f23f46e10d1b",
       "status": "local",
-      "updated_at": "2026-12-20T09:36:23+00:00"
+      "updated_at": "2026-12-20T11:29:16+00:00"
     },
     ".github/workflows/connector-deploy.yml": {
       "binding": "curated",
@@ -48,7 +48,7 @@
       "registry_source": "registry/1031039591/connector-deploy-753f2607.source.yml",
       "source_sha256": "461ba61a5837a98e8984f1c7850afb54c2fb7a9293956e982646ed815401a9ee",
       "status": "active",
-      "updated_at": "2026-12-20T09:36:24+00:00"
+      "updated_at": "2026-12-20T11:29:38+00:00"
     },
     ".github/workflows/dependency-submission.yml": {
       "ci": true,
@@ -60,7 +60,7 @@
       ],
       "source_sha256": "c852803302f7927e7ca415ee7e0566bf24cdfb78a27796dcc33e847093358b41",
       "status": "local",
-      "updated_at": "2026-12-20T09:36:24+00:00"
+      "updated_at": "2026-12-20T11:29:38+00:00"
     },
     ".github/workflows/live-runtime-verification.yml": {
       "binding": "repository",
@@ -71,7 +71,7 @@
       "registry_source": "registry/1031039591/live-runtime-verification-914e86e3.source.yml",
       "source_sha256": "6d56e1f0d040e3b6e35198399a19a784ba0957ccd118709b29126540cd690057",
       "status": "active",
-      "updated_at": "2026-12-20T09:36:26+00:00"
+      "updated_at": "2026-12-20T11:29:49+00:00"
     },
     ".github/workflows/multiplatform.yml": {
       "ci": true,
@@ -91,9 +91,9 @@
         "KEY_ALIAS",
         "KEY_PASSWORD"
       ],
-      "source_sha256": "69c70bacdf1d89f96a99f574bebcf265dead2ebdbcb1b23e1a8158710781d6a4",
+      "source_sha256": "ae695210675165f8f9ee28bee7b358391963acca6db3e6d58b916765ad922376",
       "status": "local",
-      "updated_at": "2026-12-20T09:36:26+00:00"
+      "updated_at": "2026-12-20T11:29:50+00:00"
     },
     ".github/workflows/orchestration-specialist-training.yml": {
       "binding": "curated",
@@ -103,7 +103,7 @@
       "registry_source": "registry/1031039591/orchestration-specialist-training-4ea3762d.source.yml",
       "source_sha256": "8d6665414985e370ab0f1227d15102696a92757585ddbb4266b5a4fe1f5c105b",
       "status": "active",
-      "updated_at": "2026-12-20T09:36:28+00:00"
+      "updated_at": "2026-12-20T11:30:01+00:00"
     },
     ".github/workflows/relay-deploy.yml": {
       "binding": "curated",
@@ -113,7 +113,7 @@
       "registry_source": "registry/1031039591/relay-deploy-880d418a.source.yml",
       "source_sha256": "ee3f8edad7ea0ac0b65b3c568c130a957692c7bbf94feb09c2439c50e99e67c8",
       "status": "active",
-      "updated_at": "2026-12-20T09:36:29+00:00"
+      "updated_at": "2026-12-20T11:30:46+00:00"
     },
     ".github/workflows/rust.yml": {
       "ci": true,
@@ -121,9 +121,9 @@
       "reason": "declares CI with the ci-report action; CI runs in the target repository",
       "registry_source": "registry/1031039591/rust-68bbba69.source.yml",
       "required_secrets": [],
-      "source_sha256": "20b194985b143884310870bf3d2778afd4944209a4564b9d5d05a92c5ce0bc7a",
+      "source_sha256": "74521fd7744fa0446d4788be79e33b7477569acbd4feb79787b59e4d35464ebd",
       "status": "local",
-      "updated_at": "2026-12-20T09:36:29+00:00"
+      "updated_at": "2026-12-20T11:30:46+00:00"
     },
     ".github/workflows/termux-proot-watch.yml": {
       "ci": true,
@@ -133,7 +133,7 @@
       "required_secrets": [],
       "source_sha256": "3d533b61d54f7e4787df1c209dfc11eb0b05ec206b681b511d5a8f3074a95a97",
       "status": "local",
-      "updated_at": "2026-12-20T09:36:30+00:00"
+      "updated_at": "2026-12-20T11:30:47+00:00"
     }
   }
 }
