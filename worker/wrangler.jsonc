@@ -5,9 +5,16 @@
   "compatibility_date": "2026-09-13",
   "workers_dev": true,
   "durable_objects": {
-    "bindings": [{ "name": "GATEWAY_QUEUE", "class_name": "RepositoryGatewayQueue" }]
+    "bindings": [
+      { "name": "GATEWAY_QUEUE", "class_name": "RepositoryGatewayQueue" },
+      { "name": "WORKFLOW_PROGRESS_INBOX", "class_name": "WorkflowProgressInbox" },
+      { "name": "WORKFLOW_PROGRESS", "class_name": "WorkflowProgressStream" }
+    ]
   },
-  "migrations": [{ "tag": "gateway-queue-v1", "new_sqlite_classes": ["RepositoryGatewayQueue"] }],
+  "migrations": [
+    { "tag": "gateway-queue-v1", "new_sqlite_classes": ["RepositoryGatewayQueue"] },
+    { "tag": "workflow-progress-v1", "new_sqlite_classes": ["WorkflowProgressInbox", "WorkflowProgressStream"] }
+  ],
   // Hourly remote-run expiry sweep; keep in step with the root wrangler.jsonc, which is what deploys.
   "triggers": { "crons": ["17 * * * *"] }
   // Optional replay protection: create a KV namespace and bind it as WEBHOOK_SEEN, e.g.

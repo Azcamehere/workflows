@@ -25,3 +25,43 @@ Rollout requires Worker deployment, webhook subscriptions, original-repository A
 Repository registration isolates per-target lookup, OIDC, webhook and manifest-stamp failures. Each failed target remains a failed aggregate result; independent later targets still run. Dry-run does not acquire a registration OIDC token or call the registration endpoint.
 
 An API failure during multi-workflow event routing is recorded against the affected dispatch. Independent eligible workflows still dispatch, and the aggregate gateway result fails. Ambiguous POST failures are not automatically replayed; inspect the original run before any manual retry. Registry and workflow-binding validation remain mandatory.
+
+## Live progress subscriptions
+
+The Worker also relays signed `workflow_run` and `workflow_job` lifecycle events independently of
+Actions capacity. Each registered public repository has its own durable replay stream. Central runs
+resolve through the immutable outcome binding to the original repository and source workflow;
+the per-run inbox retains early job events until that binding appears. Local hand-off trackers are
+excluded. Controller-only runs use the controller repository's own stream.
+
+Read recent events or open a WebSocket on the same URL:
+
+```text
+GET https://workflows.hereliesaz.workers.dev/workflow-events/<repository-id>?after=<last-sequence>
+wss://workflows.hereliesaz.workers.dev/workflow-events/<repository-id>?after=<last-sequence>
+Authorization: Bearer <GitHub token with repository and Actions read access>
+```
+
+A replay returns `earliest`, `latest`, `gap`, and ordered `events`. WebSocket clients receive a
+`hello` frame with cursor bounds and subscription expiry, then `event` frames containing a sequence
+and the event. Save the last processed sequence and reconnect with `after`; if `gap` is true, older
+frames have expired from the 256-event replay window (or the cursor is ahead of the stream).
+Consult the existing CI ledger and outcome records for history. GitHub may deliver lifecycle events
+out of order: use the run ID, attempt and job ID and prefer terminal states over late nonterminal
+updates. Connections expire after 15 minutes and must reauthenticate; at most 64 simultaneous
+connections are accepted per repository. GitHub tokens are checked with GitHub, never placed in
+URLs, replay records, or socket attachments.
+
+Lifecycle frames include run/attempt, source workflow, original SHA/ref, execution repository,
+status/conclusion and timestamps. Job frames also carry job ID, step names/status/conclusions,
+completed/total step counts and a link to the exact native Actions job logs. Central completion
+frames link to the original repository's archive and mark it pending unless its delivery is
+already known; a `logs` frame reports the mirror's complete/unavailable state. Failed relay
+deliveries share the existing durable archive retry record. GitHub only delivers job lifecycle
+updates, not a live raw log tail or each individual step transition. No raw logs or bearer tokens
+are broadcast. The existing native/archived logs are authoritative.
+
+The relay does not schedule Actions jobs or poll runners. Private, transferred and unregistered
+origins are refused. A central run without a binding is held for resolution, not guessed from its
+title. Unbound inboxes use bounded exponential backoff for up to 24 hours; new lifecycle events wake them sooner.
+Overflow is marked with `inbox_gap`. The central deploy job registers its signed webhook using its existing OIDC identity.

@@ -396,6 +396,8 @@ export async function reportCompletedRun(event, api, consumers, options) {
       await writeLatest(api, outcome, options.hash);
       stage = "publish_check";
       await publishCheck(targetApi, outcome, options.appId);
+      stage = "relay_progress";
+      if(options.reportProgress)await options.reportProgress(outcome);
       stage = "clear_pending";
       await clearPending(api, outcome);
     } catch (error) {

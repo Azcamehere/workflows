@@ -149,7 +149,9 @@ test("central event commits original-repository logs before notifying and clears
     }
     assert.fail(path);
   };
+  const relay = [];
   const result = await reportCompletedRun(centralEvent, api, consumers, {...options,
+    reportProgress: async outcome => { assert.ok(records.has(pending)); relay.push(outcome.logs_status); },
     targetApi: async (repo, id) => { assert.equal(repo, origin); assert.equal(id, "123"); return targetApi; },
     downloadArchive: async outcome => {
       assert.ok(records.has(pending));
@@ -159,6 +161,7 @@ test("central event commits original-repository logs before notifying and clears
     },
   });
   assert.equal(result, true);
+  assert.deepEqual(relay, ["complete"]);
   assert.equal(records.has(pending), false);
   assert.equal(JSON.parse(Buffer.from(records.get(latest).content, "base64").toString()).logs_status, "complete");
   assert.ok([...centralCalls, ...targetCalls].every(([path]) => !path.includes("/dispatches")));

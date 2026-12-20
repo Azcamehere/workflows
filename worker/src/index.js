@@ -10,6 +10,7 @@ import { receiveWebDeploy } from "./web-deploy.js";
 import { boundCentralIdentity, cancelOlderDuplicates, duplicateIdentity } from "./smart-cancel.js";
 import { GatewayQueue } from "./gateway-queue.js";
 import { planDirect, verifyDispatchGuard } from "./direct-dispatch.js";
+import { lifecycleRecord, validOrigin, ProgressInbox, ProgressStream } from "./workflow-progress.js";
 import { latestPublicRelease } from "./release-lookup.js";
 import { readCentralBinding, recordDirectBinding, reportCompletedRun, reportCentralAttempt, retryPendingOutcomes, isOutcomeStorageEvent, outcomeBadge } from "./outcome-events.js";
 
@@ -128,15 +129,93 @@ export class RepositoryGatewayQueue extends DurableObject {
   alarm() { return this.queue.alarm(); }
 }
 
+/** Public lifecycle events are partitioned by verified origin, never a run title. */
+export class WorkflowProgressInbox extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx,env);
+    const api=(path,method,body)=>githubApi(env,path,method,body);
+    const eligible=async origin=>{
+      try {
+        const repo=await api("/repos/"+origin.repository);
+        return String(repo.id)===origin.repository_id&&repo.private===false&&String(repo.owner?.id)===OWNER_ID&&
+          String(repo.full_name).toLowerCase()===origin.repository.toLowerCase();
+      }catch(error){if(/\(404\)/.test(error.message))return false;throw error;}
+    };
+    this.inbox=new ProgressInbox(ctx.storage,{
+      resolve:async record=>{
+        let run;
+        try{run=await api("/repos/"+record.execution_repository+"/actions/runs/"+record.run_id);}
+        catch(error){if(/\(404\)/.test(error.message))return null;throw error;}
+        const central=record.execution_repository.toLowerCase()===CENTRAL_REPOSITORY.toLowerCase();
+        const binding=central?await readCentralBinding(record.run_id,api):null;
+        const origin=validOrigin(record,run,binding,EVENT_CONSUMERS);
+        if(!origin)return null;
+        if(!central){
+          // An active tracker is not the actual executor. Read the exact source at
+          // the run's trusted commit before excluding it; never identify by title.
+          let source=null;
+          if(/^[0-9a-f]{40}$/.test(origin.sha)){
+            try{
+              const file=await api("/repos/"+origin.repository+"/contents/"+origin.workflow_path.split("/").map(encodeURIComponent).join("/")+"?ref="+origin.sha);
+              if(file.encoding==="base64")source=new TextDecoder().decode(Uint8Array.from(atob(file.content.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+            }catch(error){if(!/\(404\)/.test(error.message))throw error;}
+          }
+          if(source?.split("\n").slice(0,16).includes("# central-run-tracker: HereLiesAz/workflows"))return {ignore:true};
+          if(source===null){
+            const registered=EVENT_CONSUMERS[origin.repository_id];
+            if(registered?.dispatch?.some(item=>item.path===origin.workflow_path))return {ignore:true};
+          }
+        }
+        return origin;
+      },
+      verify:eligible,
+      publish:(repoId,event,digest)=>env.WORKFLOW_PROGRESS.getByName(repoId).publish(event,digest),
+    });
+  }
+  ingest(event,digest){return this.inbox.ingest(event,digest);}
+  alarm(){return this.inbox.alarm();}
+}
+
+/** Only the Worker handles subscriber authentication; the binding is private. */
+export class WorkflowProgressStream extends DurableObject {
+  constructor(ctx,env){
+    super(ctx,env);
+    this.stream=new ProgressStream(ctx.storage,()=>ctx.getWebSockets());
+  }
+  publish(event,digest){return this.stream.publish(event,digest);}
+  async fetch(request){
+    const url=new URL(request.url);
+    const after=Number(url.searchParams.get("after")||"0");
+    if(!Number.isSafeInteger(after)||after<0)return json({ok:false,error:"Invalid cursor"},400);
+    if(request.headers.get("Upgrade")?.toLowerCase()!=="websocket"){
+      return json({ok:true,...await this.stream.serial(()=>this.stream.replay(after))});
+    }
+    const {0:client,1:server}=new WebSocketPair();
+    if(!await this.stream.connect(server,after,()=>this.ctx.acceptWebSocket(server))){
+      return json({ok:false,error:"Too many subscriptions"},429);
+    }
+    return new Response(null,{status:101,webSocket:client});
+  }
+  webSocketMessage(socket,message){
+    if(message==="ping"){try{socket.send("pong");}catch{}}
+    else socket.close(1008,"Read-only reporting stream");
+  }
+  webSocketClose(){}
+  webSocketError(socket){try{socket.close(1011,"Reconnect with last cursor");}catch{}}
+  alarm(){return this.stream.expire();}
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (request.method === "GET" && url.pathname === "/health") {
-      return json({ ok: true, service: "HereLiesAz/workflows gateway", mode: env.GATEWAY_QUEUE ? "runnerless-webhook-routing" : "webhook-central" });
+      return json({ ok: true, service: "HereLiesAz/workflows gateway", mode: env.GATEWAY_QUEUE ? "runnerless-webhook-routing" : "webhook-central", progress_relay: !!(env.WORKFLOW_PROGRESS && env.WORKFLOW_PROGRESS_INBOX) });
     }
 
     try {
+      const progressRoute = url.pathname.match(/^\/workflow-events\/([1-9][0-9]{0,19})$/);
+      if(request.method==="GET"&&progressRoute)return await receiveProgressSubscription(request,env,progressRoute[1]);
       const outcomeRoute = url.pathname.match(/^\/outcome\/([1-9][0-9]{0,19})$/);
       if (request.method === "GET" && outcomeRoute) {
         return await outcomeBadge(url, outcomeRoute[1],
@@ -468,6 +547,16 @@ async function applySmartCancellation(env, repository, run) {
 }
 
 async function routeWebhook(env, eventName, event, delivery, ctx, replayKey) {
+  let progressError=null;
+  if(env.WORKFLOW_PROGRESS_INBOX){
+    const record=lifecycleRecord(eventName,event);
+    if(record&&(Object.hasOwn(EVENT_CONSUMERS,record.execution_repository_id)||
+        record.execution_repository.toLowerCase()===CENTRAL_REPOSITORY.toLowerCase())){
+      try{
+        await env.WORKFLOW_PROGRESS_INBOX.getByName(record.execution_repository_id+":"+record.run_id).ingest(record,replayKey);
+      }catch(error){progressError=error;console.error("Workflow progress inbox unavailable",record.run_id);}
+    }
+  }
 
   // Target-repository CI runs locally; its run/job lifecycle is recorded on the ci-status ledger.
   // Recording never decides routing: a workflow_run some central workflow consumes still flows on.
@@ -479,6 +568,7 @@ async function routeWebhook(env, eventName, event, delivery, ctx, replayKey) {
       console.error("ci-status record failed", error);
     }
     if (ciRecorded && eventName === "workflow_job") {
+      if(progressError)throw progressError;
       return json({ ok: true, recorded: "ci-status", repository: event.repository.full_name, event_name: eventName }, 202);
     }
   }
@@ -487,6 +577,7 @@ async function routeWebhook(env, eventName, event, delivery, ctx, replayKey) {
   // consumers. Dropping them here prevents check/job activity from recursively
   // creating gateway runs that can never dispatch anything.
   if (IGNORED_WEBHOOK_EVENTS.has(eventName)) {
+    if(progressError)throw progressError;
     return json({ ok: true, ignored: true, event_name: eventName, reason: "No registered workflow consumes this event" }, 202);
   }
 
@@ -541,6 +632,7 @@ async function routeWebhook(env, eventName, event, delivery, ctx, replayKey) {
     // No normal consumer will be lost by failing this delivery. Release the replay
     // claim so GitHub redelivery can retry the reporter without replaying a build.
     if (outcomeError) throw outcomeError;
+    if (progressError) throw progressError;
     return json({
       ok: true,
       ignored: true,
@@ -586,8 +678,10 @@ async function routeWebhook(env, eventName, event, delivery, ctx, replayKey) {
     // Acknowledge only after the complete verified envelope is durably accepted.
     const encoded = await gatewayEnvelope(body);
     await env.GATEWAY_QUEUE.getByName(String(repository.id)).enqueue(encoded, replayKey);
+    if(progressError)throw progressError;
   } else {
     // Backwards compatibility for environments not yet migrated to the binding.
+    if(progressError)throw progressError;
     await dispatchGateway(env, body);
   }
   return json({
@@ -1086,6 +1180,13 @@ function requireDispatchToken(env) {
 function outcomeOptions(env, ctx = null) {
   return {
     hash: sha256Hex, ownerId: OWNER_ID, appId: env.GH_APP_ID,
+    ...(env.WORKFLOW_PROGRESS ? {reportProgress: async outcome => {
+      const event={type:"logs",kind:"central",repository:outcome.repository,repository_id:outcome.repository_id,
+        workflow_path:outcome.workflow_path,execution_repository:CENTRAL_REPOSITORY,run_id:outcome.run_id,
+        attempt:outcome.attempt,sha:outcome.target_sha,ref:outcome.target_ref,conclusion:outcome.conclusion,
+        archive_status:outcome.logs_status,archive_url:"https://github.com/"+outcome.repository+"/tree/workflow-outcomes/runs/"+outcome.run_id+"/"+outcome.attempt};
+      await env.WORKFLOW_PROGRESS.getByName(outcome.repository_id).publish(event,await sha256Hex("logs:"+outcome.repository_id+":"+outcome.run_id+":"+outcome.attempt+":"+outcome.logs_status));
+    }} : {}),
     ...(ctx ? {defer: promise => ctx.waitUntil(promise)} : {}),
     async targetApi(repository, repositoryId) {
       const id = Number(repositoryId);
@@ -1180,6 +1281,36 @@ async function githubApi(env, path, method = "GET", body = undefined, allowEmpty
   }
   if (response.status === 204 || allowEmpty) return null;
   return response.json();
+}
+
+/** Authenticate a read-only stream against current GitHub repository and Actions access. */
+async function receiveProgressSubscription(request,env,repositoryId){
+  if(!env.WORKFLOW_PROGRESS)throw new HttpError(503,"Workflow progress relay unavailable");
+  const match=(request.headers.get("Authorization")||"").match(/^Bearer\s+([^\s]+)$/i);
+  if(!match)throw new HttpError(401,"GitHub bearer token required");
+  const token=match[1];
+  const result=await callerGitHubApi(token,"/repositories/"+repositoryId);
+  const repo=result.body;
+  if(result.status===401)throw new HttpError(401,"GitHub token rejected");
+  if(result.status!==200||!repo||String(repo.id)!==repositoryId||repo.private!==false||
+      String(repo.owner?.id)!==OWNER_ID||!/^HereLiesAz\/[A-Za-z0-9_.-]+$/i.test(repo.full_name))throw new HttpError(403,"Repository unavailable");
+  const registered=EVENT_CONSUMERS[repositoryId];
+  if(repo.full_name.toLowerCase()!==CENTRAL_REPOSITORY.toLowerCase()&&
+      (!registered||registered.repository.toLowerCase()!==repo.full_name.toLowerCase()))throw new HttpError(403,"Repository not registered");
+  const access=await callerGitHubApi(token,"/repos/"+repo.full_name+"/actions/runs?per_page=1");
+  if(access.status!==200)throw new HttpError(403,"GitHub Actions read access required");
+  const url=new URL(request.url);
+  const internal=new URL("https://progress.internal/replay");
+  if(url.searchParams.has("after"))internal.searchParams.set("after",url.searchParams.get("after"));
+  // Never send the caller's bearer token into durable storage or a WebSocket attachment.
+  const headers={};
+  if(request.headers.get("Upgrade")?.toLowerCase()==="websocket"){
+    headers.Upgrade="websocket";
+    for(const header of ["Sec-WebSocket-Key","Sec-WebSocket-Version","Connection"]){
+      const value=request.headers.get(header);if(value)headers[header]=value;
+    }
+  }
+  return env.WORKFLOW_PROGRESS.getByName(repositoryId).fetch(new Request(internal,{headers}));
 }
 
 // GitHub as the caller of /web-deploy sees it. Returns the status instead of throwing, so the

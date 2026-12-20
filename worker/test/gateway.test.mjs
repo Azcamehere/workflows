@@ -577,3 +577,48 @@ test("/test-report is rate limited per client like /crash-report", async () => {
   assert.notEqual((await send()).status, 429);
   assert.equal((await send()).status, 429);
 });
+
+test("progress subscription checks current public repository and Actions read access and strips bearer",async()=>{
+  const {EVENT_CONSUMERS}=await import("../src/event-consumers.js");
+  const [repoId,entry]=Object.entries(EVENT_CONSUMERS)[0];
+  const repo={id:Number(repoId),full_name:entry.repository,private:false,owner:{id:103241502}};
+  const originalFetch=globalThis.fetch;
+  const seen=[];let privateRepo=false,deny=false;
+  globalThis.fetch=async(url,options)=>{
+    assert.equal(options.headers.Authorization,"Bearer fixture-token");
+    if(String(url).endsWith("/repositories/"+repoId))return Response.json({...repo,private:privateRepo});
+    if(String(url).endsWith("/actions/runs?per_page=1"))return deny?new Response(null,{status:403}):Response.json({workflow_runs:[]});
+    throw Error("Unexpected fetch");
+  };
+  const env={...ENV,WORKFLOW_PROGRESS:{getByName:id=>{
+    assert.equal(id,repoId);return {fetch:async request=>{
+      seen.push(request);assert.equal(request.headers.get("Authorization"),null);
+      assert.equal(new URL(request.url).searchParams.get("after"),"7");
+      return Response.json({ok:true});
+    }};
+  }}};
+  const request=()=>new Request(ORIGIN+"/workflow-events/"+repoId+"?after=7",{headers:{Authorization:"Bearer fixture-token"}});
+  try{
+    assert.equal((await worker.fetch(new Request(ORIGIN+"/workflow-events/"+repoId),env)).status,401);
+    assert.equal((await worker.fetch(request(),env)).status,200);
+    privateRepo=true;assert.equal((await worker.fetch(request(),env)).status,403);
+    privateRepo=false;deny=true;assert.equal((await worker.fetch(request(),env)).status,403);
+    assert.equal(seen.length,1);
+  }finally{globalThis.fetch=originalFetch;}
+});
+
+test("valid signed workflow_job enters the durable progress inbox before the normal ignored-event return",async()=>{
+  const {EVENT_CONSUMERS}=await import("../src/event-consumers.js");
+  const [repoId,entry]=Object.entries(EVENT_CONSUMERS)[0];
+  const calls=[];
+  const env={...ENV,WORKFLOW_PROGRESS_INBOX:{getByName:name=>({ingest:async(record,digest)=>calls.push({name,record,digest})})}};
+  const event={action:"queued",repository:{id:Number(repoId),full_name:entry.repository,owner:{id:103241502,login:"HereLiesAz"},private:false},
+    workflow_job:{id:456,run_id:123,run_attempt:1,name:"Unregistered workflow name",status:"queued"}};
+  const body=JSON.stringify(event);
+  const response=await worker.fetch(webhook(body,{"X-GitHub-Event":"workflow_job","X-Hub-Signature-256":signBody(body)}),env);
+  assert.equal(response.status,202);assert.equal(calls.length,1);
+  assert.equal(calls[0].name,repoId+":123");assert.match(calls[0].digest,/^[a-f0-9]{64}$/);
+  assert.equal(calls[0].record.status,"queued");
+  const wrong=await worker.fetch(webhook(body,{"X-GitHub-Event":"workflow_job","X-Hub-Signature-256":signBody(body+" ")}),env);
+  assert.equal(wrong.status,401);assert.equal(calls.length,1);
+});
