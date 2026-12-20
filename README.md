@@ -1,3 +1,15 @@
+# Dedicated secondary workflow executor
+
+This fork supplies overflow capacity for reviewed CodeQL scans only. **It is not a controller or a registry.** The [primary repository](https://github.com/HereLiesAz/workflows) owns routing, releases, signing, deployment and credential issuance. See the authoritative [commissioning and recovery instructions](https://github.com/HereLiesAz/workflows/blob/main/docs/SECONDARY_EXECUTOR.md).
+
+- Only `.github/workflows/codeql-scan.yml` may run; the other inherited workflow files are preserved under `.github/disabled-workflows/`.
+- Do not sync or merge the entire upstream main branch into this fork. Update only the reviewed CodeQL workflow blob by a dedicated commit; a stale or changed blob makes the Worker use primary instead.
+- Do not copy primary secrets. The signed secondary lifecycle webhook and scoped OIDC tokens use the primary controller's authority, and the Worker reports to the original repository's [outcome and progress records](https://github.com/HereLiesAz/workflows/blob/main/docs/WORKFLOW_OUTCOMES.md).
+
+The following inherited README is a historical upstream snapshot, not instructions to operate this executor. Follow the current primary documentation instead.
+
+---
+
 # workflows
 
 Central shared workflow catalog and secure execution gateway for repositories owned by `HereLiesAz`.
