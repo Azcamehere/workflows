@@ -108,6 +108,24 @@ jobs:
     outputs:
       mcpserved_version: ${{ steps.mcpserved-version.outputs.version }}
     steps:
+      - name: Validate target repository and environment binding
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          TARGET_REPOSITORY: ${{ inputs.target_repository }}
+          TARGET_REPOSITORY_ID: ${{ inputs.target_repository_id }}
+          TARGET_REPOSITORY_NAME: ${{ inputs.target_repository_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo_json="$(gh api "repos/${TARGET_REPOSITORY}")"
+          actual_full_name="$(jq -r '.full_name' <<<"$repo_json")"
+          actual_repo_name="$(jq -r '.name' <<<"$repo_json")"
+          actual_repo_id="$(jq -r '.id' <<<"$repo_json")"
+          [[ "${actual_full_name,,}" == "${TARGET_REPOSITORY,,}" ]] || { echo "::error::Repository full-name mismatch" >&2; exit 1; }
+          [[ "$actual_repo_id" == "$TARGET_REPOSITORY_ID" ]] || { echo "::error::Repository ID mismatch" >&2; exit 1; }
+          if [[ -n "${TARGET_REPOSITORY_NAME:-}" ]]; then
+            [[ "${actual_repo_name,,}" == "${TARGET_REPOSITORY_NAME,,}" ]] || { echo "::error::Repository/environment name mismatch" >&2; exit 1; }
+          fi
       - name: Validate immutable target identity
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
@@ -134,7 +152,7 @@ jobs:
       - name: Allocate shared MCPserved version
         id: mcpserved-version
         if: ${{ fromJSON(inputs.purpose_profile_json).version_mode == 'mcpserved' && inputs.target_ref_type == 'branch' && (inputs.target_event_name != 'pull_request' || fromJSON(inputs.target_event_json).pull_request.head.repo.fork != true) }}
-        uses: HereLiesAz/workflows/.github/actions/version-contract@ce4ab5dcbe24754160f61558f85095e3f5d1093c
+        uses: HereLiesAz/workflows/.github/actions/version-contract@f12fd96c62a0992db774a3c6e94c3999ac616469
         with:
           target_repository: ${{ inputs.target_repository }}
           target_sha: ${{ inputs.target_sha }}
@@ -635,7 +653,7 @@ jobs:
           migrate-legacy-build-releases: "false"
 
   central_check_finish:
-    if: ${{ always() }}
+    if: ${{ always() && needs.central_check_start.result == 'success' }}
     needs:
       - central_check_start
       - package
