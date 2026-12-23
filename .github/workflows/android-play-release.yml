@@ -99,6 +99,24 @@ jobs:
   central_check_start:
     runs-on: ubuntu-latest
     steps:
+      - name: Validate target repository and environment binding
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          TARGET_REPOSITORY: ${{ inputs.target_repository }}
+          TARGET_REPOSITORY_ID: ${{ inputs.target_repository_id }}
+          TARGET_REPOSITORY_NAME: ${{ inputs.target_repository_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo_json="$(gh api "repos/${TARGET_REPOSITORY}")"
+          actual_full_name="$(jq -r '.full_name' <<<"$repo_json")"
+          actual_repo_name="$(jq -r '.name' <<<"$repo_json")"
+          actual_repo_id="$(jq -r '.id' <<<"$repo_json")"
+          [[ "${actual_full_name,,}" == "${TARGET_REPOSITORY,,}" ]] || { echo "::error::Repository full-name mismatch" >&2; exit 1; }
+          [[ "$actual_repo_id" == "$TARGET_REPOSITORY_ID" ]] || { echo "::error::Repository ID mismatch" >&2; exit 1; }
+          if [[ -n "${TARGET_REPOSITORY_NAME:-}" ]]; then
+            [[ "${actual_repo_name,,}" == "${TARGET_REPOSITORY_NAME,,}" ]] || { echo "::error::Repository/environment name mismatch" >&2; exit 1; }
+          fi
       - name: Validate immutable target identity
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
@@ -829,7 +847,7 @@ jobs:
 
       - name: Resolve next versionCode
         id: android_version
-        uses: HereLiesAz/workflows/.github/actions/android-version@ce4ab5dcbe24754160f61558f85095e3f5d1093c # main
+        uses: HereLiesAz/workflows/.github/actions/android-version@00e693b6879146566e383d00c7ab883af391e0a5 # main
         with:
           mode: next
           version-file: ${{ fromJSON(inputs.purpose_profile_json).android_version_file || 'version.properties' }}
@@ -1493,7 +1511,7 @@ jobs:
       # access (and the GitHub APK) still starts above it. Never lowers a recorded code.
       - name: Record published versionCode
         if: ${{ env.PUBLISH_PLAY == 'true' && env.ON_DEFAULT_BRANCH == 'true' }}
-        uses: HereLiesAz/workflows/.github/actions/android-version@ce4ab5dcbe24754160f61558f85095e3f5d1093c # main
+        uses: HereLiesAz/workflows/.github/actions/android-version@00e693b6879146566e383d00c7ab883af391e0a5 # main
         with:
           mode: record
           version-file: ${{ fromJSON(inputs.purpose_profile_json).android_version_file || 'version.properties' }}
@@ -1625,7 +1643,7 @@ jobs:
         if: ${{ always() }}
         run: rm -f app/keystore.jks private-key.pem certificate-chain.crt keystore.p12
   central_check_finish:
-    if: ${{ always() }}
+    if: ${{ always() && needs.central_check_start.result == 'success' }}
     needs:
       - central_check_start
       - version_contract
