@@ -122,6 +122,24 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
+      - name: Validate target repository and environment binding
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          TARGET_REPOSITORY: ${{ inputs.target_repository }}
+          TARGET_REPOSITORY_ID: ${{ inputs.target_repository_id }}
+          TARGET_REPOSITORY_NAME: ${{ inputs.target_repository_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo_json="$(gh api "repos/${TARGET_REPOSITORY}")"
+          actual_full_name="$(jq -r '.full_name' <<<"$repo_json")"
+          actual_repo_name="$(jq -r '.name' <<<"$repo_json")"
+          actual_repo_id="$(jq -r '.id' <<<"$repo_json")"
+          [[ "${actual_full_name,,}" == "${TARGET_REPOSITORY,,}" ]] || { echo "::error::Repository full-name mismatch" >&2; exit 1; }
+          [[ "$actual_repo_id" == "$TARGET_REPOSITORY_ID" ]] || { echo "::error::Repository ID mismatch" >&2; exit 1; }
+          if [[ -n "${TARGET_REPOSITORY_NAME:-}" ]]; then
+            [[ "${actual_repo_name,,}" == "${TARGET_REPOSITORY_NAME,,}" ]] || { echo "::error::Repository/environment name mismatch" >&2; exit 1; }
+          fi
       - name: Validate immutable target identity
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
@@ -340,6 +358,7 @@ jobs:
             echo "PERSIST_VERSION=$(jq -r '.persist_version // true' <<<"$PROFILE_JSON")"
             echo "VERSION_MODE=$(jq -r '.version_mode // "version-properties"' <<<"$PROFILE_JSON")"
             echo "ASSET_NAME_MODE=$(jq -r '.asset_name_mode // "normalized"' <<<"$PROFILE_JSON")"
+            echo "ASSET_NAME_TEMPLATE=$(jq -r '.asset_name_template // empty' <<<"$PROFILE_JSON")"
             echo "MOVE_TAG=$(jq -r '.move_tag // true' <<<"$PROFILE_JSON")"
             echo "PRERELEASE=$(jq -r '.prerelease // false' <<<"$PROFILE_JSON")"
             echo "BASE_VERSION=$(jq -r '.base_version // empty' <<<"$PROFILE_JSON")"
@@ -507,7 +526,20 @@ jobs:
         if: ${{ fromJSON(inputs.purpose_profile_json).setup_android == true }}
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
         with:
-          packages: ${{ fromJSON(inputs.purpose_profile_json).android_packages || 'platform-tools' }}
+          accept-android-sdk-licenses: true
+
+      # setup-android's packages input normalizes dotted platform IDs (for example,
+      # platforms;android-37.0) to the major API only. Install the profile's exact package
+      # IDs directly so minor API platforms remain addressable by Gradle.
+      - name: Install profile Android SDK packages
+        if: ${{ fromJSON(inputs.purpose_profile_json).setup_android == true }}
+        env:
+          ANDROID_PACKAGES: ${{ fromJSON(inputs.purpose_profile_json).android_packages || 'platform-tools' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          read -r -a packages <<< "$ANDROID_PACKAGES"
+          sdkmanager "${packages[@]}"
 
       # Read straight from the profile, not $GITHUB_ENV: the command is multi-line, and a
       # plain KEY=value line in $GITHUB_ENV keeps only its first line.
@@ -552,7 +584,7 @@ jobs:
       # Play term is skipped (recorded + 1). A Play query that fails fails the job.
       - name: Resolve next versionCode
         id: android_version
-        uses: HereLiesAz/workflows/.github/actions/android-version@ce4ab5dcbe24754160f61558f85095e3f5d1093c # main
+        uses: HereLiesAz/workflows/.github/actions/android-version@00e693b6879146566e383d00c7ab883af391e0a5 # main
         with:
           mode: next
           version-file: ${{ fromJSON(inputs.purpose_profile_json).android_version_file || 'version.properties' }}
@@ -683,6 +715,18 @@ jobs:
               ASSET="${APP_NAME}-${VERSION}-release.apk"
               cp "$APK" "$ASSET"
               ;;
+            template)
+              # The profile names the file: `${VERSION}` and `${APP_NAME}` are the only placeholders. For a
+              # product whose installed app (or download page) finds its own release asset by file name.
+              [[ -n "$ASSET_NAME_TEMPLATE" ]] || { echo "::error::asset_name_mode template needs asset_name_template" >&2; exit 1; }
+              ASSET="${ASSET_NAME_TEMPLATE//\$\{VERSION\}/$VERSION}"
+              ASSET="${ASSET//\$\{APP_NAME\}/$APP_NAME}"
+              [[ "$ASSET" == *"$VERSION"* && "$ASSET" != */* && "$ASSET" != *'$'* && "$ASSET" == *.apk ]] || {
+                echo "::error::asset_name_template must name one .apk file that contains \${VERSION} and no other placeholder: $ASSET_NAME_TEMPLATE" >&2
+                exit 1
+              }
+              cp "$APK" "$ASSET"
+              ;;
             *)
               echo "::error::Unknown asset_name_mode: $ASSET_NAME_MODE" >&2
               exit 1
@@ -760,7 +804,7 @@ jobs:
         # Tag-triggered QuicLoc releases also consume a versionCode; record it
         # on main, where app/version.properties is the authoritative counter.
         if: ${{ env.ON_DEFAULT_BRANCH == 'true' || fromJSON(inputs.purpose_profile_json).external_versioning == true }}
-        uses: HereLiesAz/workflows/.github/actions/android-version@ce4ab5dcbe24754160f61558f85095e3f5d1093c # main
+        uses: HereLiesAz/workflows/.github/actions/android-version@00e693b6879146566e383d00c7ab883af391e0a5 # main
         with:
           mode: record
           version-file: ${{ fromJSON(inputs.purpose_profile_json).android_version_file || 'version.properties' }}
@@ -794,7 +838,7 @@ jobs:
       target: ${{ fromJSON(inputs.purpose_profile_json).smoke_test_target || 'google_apis' }}
 
   central_check_finish:
-    if: ${{ always() && github.event_name == 'workflow_dispatch' }}
+    if: ${{ always() && github.event_name == 'workflow_dispatch' && needs.central_check_start.result == 'success' }}
     needs:
       - central_check_start
       - version_contract
