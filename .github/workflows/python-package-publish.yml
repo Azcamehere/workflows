@@ -133,6 +133,24 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Validate target repository and environment binding
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          TARGET_REPOSITORY: ${{ inputs.target_repository }}
+          TARGET_REPOSITORY_ID: ${{ inputs.target_repository_id }}
+          TARGET_REPOSITORY_NAME: ${{ inputs.target_repository_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo_json="$(gh api "repos/${TARGET_REPOSITORY}")"
+          actual_full_name="$(jq -r '.full_name' <<<"$repo_json")"
+          actual_repo_name="$(jq -r '.name' <<<"$repo_json")"
+          actual_repo_id="$(jq -r '.id' <<<"$repo_json")"
+          [[ "${actual_full_name,,}" == "${TARGET_REPOSITORY,,}" ]] || { echo "::error::Repository full-name mismatch" >&2; exit 1; }
+          [[ "$actual_repo_id" == "$TARGET_REPOSITORY_ID" ]] || { echo "::error::Repository ID mismatch" >&2; exit 1; }
+          if [[ -n "${TARGET_REPOSITORY_NAME:-}" ]]; then
+            [[ "${actual_repo_name,,}" == "${TARGET_REPOSITORY_NAME,,}" ]] || { echo "::error::Repository/environment name mismatch" >&2; exit 1; }
+          fi
       - name: Validate immutable target identity
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
@@ -261,9 +279,14 @@ jobs:
           set -euo pipefail
           # Exchange this run's OIDC identity for a short-lived PyPI upload token (PyPI trusted publishing).
           # PyPI must list the central controller repository, this workflow file and the environment named after the target repository.
-          oidc="$(curl --fail-with-body -sS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${PYPI_HOST}" | jq -r '.value')"
-          token="$(curl --fail-with-body -sS -X POST -H 'Content-Type: application/json' -d "$(jq -n --arg t "$oidc" '{token:$t}')" "https://${PYPI_HOST}/_/oidc/mint-token" | jq -r '.token')"
-          test -n "$token" && [ "$token" != null ] || { echo "::error::PyPI refused the trusted-publishing exchange; check the trusted publisher entry." >&2; exit 1; }
+          # The audience is specific to the index, not its DNS hostname (pypi.org advertises pypi).
+          audience="$(curl --fail -sS "https://${PYPI_HOST}/_/oidc/audience" | jq -er '.audience | select(type == "string" and length > 0)')"
+          oidc="$(curl --fail -sS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" --get --data-urlencode "audience=${audience}" "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -er '.value | select(type == "string" and length > 0)')"
+          echo "::add-mask::$oidc"
+          if ! token="$(curl --fail -sS -X POST -H 'Content-Type: application/json' -d "$(jq -n --arg t "$oidc" '{token:$t}')" "https://${PYPI_HOST}/_/oidc/mint-token" | jq -er '.token | select(type == "string" and length > 0)')"; then
+            echo "::error::PyPI refused the trusted-publishing exchange; check the trusted publisher entry for this workflow and environment." >&2
+            exit 1
+          fi
           echo "::add-mask::$token"
           # Upload in package_dirs order; --skip-existing makes a retry idempotent.
           while IFS= read -r dir; do
@@ -272,7 +295,7 @@ jobs:
           done < <(jq -r '.package_dirs[]' <<<"$PROFILE_JSON")
 
   central_check_finish:
-    if: ${{ always() }}
+    if: ${{ always() && needs.central_check_start.result == 'success' }}
     needs: [central_check_start, publish]
     runs-on: ubuntu-latest
     permissions:
