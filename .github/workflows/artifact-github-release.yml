@@ -253,7 +253,7 @@ jobs:
           fi
 
   central_check_finish:
-    if: ${{ always() }}
+    if: ${{ always() && needs.central_check_start.result == 'success' }}
     needs: [central_check_start, release]
     runs-on: ubuntu-latest
     steps:
