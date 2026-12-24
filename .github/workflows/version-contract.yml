@@ -77,7 +77,7 @@ jobs:
 
       - name: Advance canonical version
         id: version
-        uses: HereLiesAz/workflows/.github/actions/version-contract@ce4ab5dcbe24754160f61558f85095e3f5d1093c # main
+        uses: HereLiesAz/workflows/.github/actions/version-contract@c2b86200a261e0158e42dcaaf3fd504d1acb2a8e # main
         with:
           target_repository: ${{ inputs.target_repository }}
           target_sha: ${{ inputs.target_sha }}

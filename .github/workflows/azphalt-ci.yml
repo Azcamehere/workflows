@@ -1,7 +1,7 @@
 # Generated for HereLiesAz/azphalt:.github/workflows/ci.yml.
 # Edit the registered source or synchronizer, not this compiled workflow.
 # Generated shared catalog workflow. Do not edit by hand.
-# catalog-source: shared/75ae3fa59c1585f37d6b183fb8ed9a7a89b6bb252818c7616791cc2770f4b989
+# catalog-source: shared/d482f43a879d7d11ccc70d644b22322d8895f3297ca40c326fcaf6f8140ff397
 name: azphalt · CI
 on:
   workflow_dispatch:
@@ -100,10 +100,26 @@ env:
   TARGET_RUN_ATTEMPT: ${{ inputs.target_run_attempt }}
   TARGET_WORKFLOW_REF: ${{ inputs.target_workflow_ref }}
   TARGET_WORKFLOW_NAME: ${{ inputs.target_workflow_name }}
+concurrency:
+  group: ${{ inputs.target_workflow_name }}-${{ inputs.target_event_name == 'pull_request' && inputs.target_ref || inputs.target_sha }}-azphalt
+  cancel-in-progress: ${{ inputs.target_event_name == 'pull_request' }}
 jobs:
   central_check_start:
     runs-on: ubuntu-latest
     steps:
+      - name: Enforce fixed privileged repository identity
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          TARGET_REPOSITORY: ${{ inputs.target_repository }}
+          TARGET_REPOSITORY_ID: ${{ inputs.target_repository_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "${TARGET_REPOSITORY,,}" == "hereliesaz/azphalt" ]] || { echo "::error::This privileged environment is restricted to HereLiesAz/azphalt" >&2; exit 1; }
+          [[ "$TARGET_REPOSITORY_ID" == "1296954472" ]] || { echo "::error::Target repository ID mismatch" >&2; exit 1; }
+          repo_json="$(gh api "repos/${TARGET_REPOSITORY}")"
+          [[ "$(jq -r '.full_name | ascii_downcase' <<<"$repo_json")" == "hereliesaz/azphalt" ]] || { echo "::error::Actual repository identity mismatch" >&2; exit 1; }
+          [[ "$(jq -r '.id' <<<"$repo_json")" == "1296954472" ]] || { echo "::error::Actual repository ID mismatch" >&2; exit 1; }
       - name: Validate immutable target identity
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
@@ -202,7 +218,7 @@ jobs:
     permissions: read-all
     environment: azphalt
   central_check_finish:
-    if: ${{ always() }}
+    if: ${{ always() && needs.central_check_start.result == 'success' }}
     needs:
       - central_check_start
       - build-test
